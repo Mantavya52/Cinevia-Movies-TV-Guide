@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">ReelGood</string>
+
+    <!-- Common -->
+    <string name="action_next">Next</string>
+    <string name="action_done">Done</string>
+    <string name="action_close">Close</string>
+    <string name="action_back">Back</string>
+    <string name="cd_selected">Selected</string>
+    <string name="cd_not_selected">Not selected</string>
+
+    <!-- Onboarding intro -->
+    <string name="intro_services_title">One app.\nEvery service.</string>
+    <string name="intro_services_body">Browse, search, and play TV &amp; Movies from Netflix, Hulu, HBO, Amazon Prime and 50 others.</string>
+    <string name="intro_search_title">Know where to watch everything.</string>
+    <string name="intro_search_body">Search for over 120,000 TV shows and movies to see where they are available.</string>
+    <string name="intro_track_title">Keep track of your shows &amp; movies.</string>
+    <string name="intro_track_body">Queue up all the TV and movies you want to see and never worry about what to watch again!</string>
+    <string name="intro_recommend_title">Recommendations, IMDb &amp; more!</string>
+    <string name="intro_recommend_body">Get personalized picks for what to watch or sort and filter by IMDb &amp; Reelgood scores.</string>
+    <string name="intro_lets_go">Let\'s Go</string>
+    <string name="intro_login">Login</string>
+
+    <!-- Onboarding art labels (placeholders for brand artwork) -->
+    <string name="art_showtime">SHOWTIME</string>
+    <string name="art_prime_video">prime video</string>
+    <string name="art_starz">STARZ</string>
+    <string name="art_hbo">HBO</string>
+    <string name="art_netflix">NETFLIX</string>
+    <string name="art_hulu">hulu</string>
+    <string name="art_and_more">&amp; MORE</string>
+    <string name="art_search_query">The Avengers</string>
+    <string name="art_disney_plus">Disney+</string>
+    <string name="art_track_show">Rick &amp; Morty</string>
+    <string name="art_track_status">New Episode!</string>
+    <string name="art_imdb">IMDb</string>
+    <string name="art_imdb_score">8.9</string>
+    <string name="art_imdb_suffix">/10</string>
+    <string name="art_rg_score">92</string>
+    <string name="art_rg_suffix">/100</string>
+
+    <!-- Select country -->
+    <string name="select_country_title">Select Country</string>
+    <string name="select_country_description">Reelgood will show you services and content available in that country.</string>
+
+    <!-- Selected services -->
+    <string name="select_services_title">Selected Services</string>
+    <string name="select_services_description">Reelgood will show you movies and TV from all of the ones you choose.</string>
+    <string name="select_services_add_installed"><u>+ Add All Your Installed Services</u></string>
+    <string name="select_services_add_all">Add All</string>
+    <string name="section_popular">Popular</string>
+    <string name="section_free">Free</string>
+    <string name="section_subscription">Subscription</string>
+    <string name="section_tv_everywhere">TV Everywhere</string>
+</resources>

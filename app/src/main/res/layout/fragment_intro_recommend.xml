@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Intro page 4: two posters, score bar (IMDb + Reelgood) and a neon thumbs-up. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/intro_body"
+        style="@style/Widget.ReelGood.IntroBody"
+        android:text="@string/intro_recommend_body" />
+
+    <TextView
+        android:id="@+id/intro_title"
+        style="@style/Widget.ReelGood.IntroTitle"
+        android:text="@string/intro_recommend_title" />
+
+    <RelativeLayout
+        android:id="@+id/intro_art_area"
+        style="@style/Widget.ReelGood.IntroArtArea">
+
+        <RelativeLayout
+            android:id="@+id/intro_art"
+            android:layout_width="@dimen/art_recommend_width"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true">
+
+            <ImageView
+                android:id="@+id/art_poster_main"
+                style="@style/Widget.ReelGood.PosterPlaceholder"
+                android:importantForAccessibility="no"
+                android:layout_width="@dimen/art_recommend_poster_main_width"
+                android:layout_height="@dimen/art_recommend_poster_main_height"
+                android:layout_marginTop="@dimen/art_recommend_poster_main_y" />
+
+            <ImageView
+                style="@style/Widget.ReelGood.PosterPlaceholder"
+                android:importantForAccessibility="no"
+                android:layout_width="@dimen/art_recommend_poster_side_width"
+                android:layout_height="@dimen/art_recommend_poster_side_height"
+                android:layout_alignBottom="@id/art_poster_main"
+                android:layout_toEndOf="@id/art_poster_main" />
+
+            <!-- Score bar under both posters -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/art_recommend_score_height"
+                android:layout_below="@id/art_poster_main"
+                android:background="@drawable/bg_score_bar"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/art_recommend_score_padding"
+                android:paddingEnd="@dimen/space_s">
+
+                <TextView style="@style/Widget.ReelGood.ImdbBadge" />
+
+                <TextView
+                    style="@style/Widget.ReelGood.ScoreValue"
+                    android:layout_marginStart="@dimen/space_s"
+                    android:text="@string/art_imdb_score" />
+
+                <TextView
+                    style="@style/Widget.ReelGood.ScoreSuffix"
+                    android:text="@string/art_imdb_suffix" />
+
+                <ImageView
+                    android:layout_width="@dimen/score_icon_size"
+                    android:layout_height="@dimen/score_icon_size"
+                    android:layout_marginStart="@dimen/art_recommend_score_gap"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_reelgood_score" />
+
+                <TextView
+                    style="@style/Widget.ReelGood.ScoreValue"
+                    android:layout_marginStart="@dimen/space_xs"
+                    android:text="@string/art_rg_score" />
+
+                <TextView
+                    style="@style/Widget.ReelGood.ScoreSuffix"
+                    android:text="@string/art_rg_suffix" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="@dimen/art_thumb_width"
+                android:layout_height="@dimen/art_thumb_height"
+                android:id="@+id/art_thumb"
+                android:layout_marginStart="@dimen/art_thumb_x"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_neon_thumb" />
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

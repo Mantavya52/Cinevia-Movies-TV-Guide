@@ -1,0 +1,26 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Reelgood is dark-only, so day and night share the same theme. -->
+    <style name="Base.Theme.ReelGood" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/rg_green</item>
+        <item name="colorOnPrimary">@color/rg_text_on_green</item>
+        <item name="colorSecondary">@color/rg_purple_selected</item>
+        <item name="colorSurface">@color/rg_background</item>
+        <item name="colorOnSurface">@color/rg_text_primary</item>
+        <item name="android:colorBackground">@color/rg_background</item>
+        <item name="android:windowBackground">@color/rg_background</item>
+
+        <!-- Transparent system bars: content draws edge-to-edge, insets are applied in BaseActivity. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+
+        <!-- App-wide font -->
+        <item name="android:fontFamily">@font/figtree</item>
+        <item name="fontFamily">@font/figtree</item>
+        <item name="android:textColorPrimary">@color/rg_text_primary</item>
+        <item name="android:textColorSecondary">@color/rg_text_secondary</item>
+    </style>
+
+    <style name="Theme.ReelGood" parent="Base.Theme.ReelGood" />
+</resources>

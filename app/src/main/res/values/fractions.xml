@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Scale applied to the onboarding artwork so it fits compact phones and grows on tablets. -->
+    <fraction name="intro_art_scale">85%</fraction>
+</resources>

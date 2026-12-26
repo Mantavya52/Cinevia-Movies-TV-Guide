@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Taller phones: values measured directly from the reference screenshots. -->
+<resources>
+    <dimen name="text_intro_title">38sp</dimen>
+    <dimen name="text_intro_body">17sp</dimen>
+    <dimen name="intro_button_margin_bottom">80dp</dimen>
+    <dimen name="intro_text_margin_bottom">161dp</dimen>
+    <dimen name="intro_body_margin_top">24dp</dimen>
+    <dimen name="intro_dots_margin_bottom">34dp</dimen>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Intro page 3: tracked show artwork (shared with the Watch Next empty state). -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/intro_body"
+        style="@style/Widget.ReelGood.IntroBody"
+        android:text="@string/intro_track_body" />
+
+    <TextView
+        android:id="@+id/intro_title"
+        style="@style/Widget.ReelGood.IntroTitle"
+        android:text="@string/intro_track_title" />
+
+    <RelativeLayout
+        android:id="@+id/intro_art_area"
+        style="@style/Widget.ReelGood.IntroArtArea">
+
+        <include
+            android:id="@+id/intro_art"
+            layout="@layout/layout_art_track_show"
+            android:layout_width="@dimen/art_track_width"
+            android:layout_height="@dimen/art_track_height"
+            android:layout_centerInParent="true" />
+    </RelativeLayout>
+</RelativeLayout>

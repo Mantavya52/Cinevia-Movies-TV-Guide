@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Default dimensions (compact phones).
+    values-h720dp  -> taller phones (matches the reference screenshots).
+    values-sw600dp -> tablets.
+-->
+<resources>
+    <!-- Spacing scale -->
+    <dimen name="space_xxs">2dp</dimen>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">12dp</dimen>
+    <dimen name="space_l">16dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+    <dimen name="space_xxl">32dp</dimen>
+
+    <!-- Screen edges -->
+    <dimen name="screen_margin">9dp</dimen>
+    <dimen name="intro_margin">34dp</dimen>
+
+    <!-- Corners -->
+    <dimen name="radius_s">3dp</dimen>
+    <dimen name="radius_m">5dp</dimen>
+    <dimen name="radius_l">8dp</dimen>
+
+    <!-- Text sizes -->
+    <dimen name="text_toolbar">16sp</dimen>
+    <dimen name="text_body">17sp</dimen>
+    <dimen name="text_body_large">18sp</dimen>
+    <dimen name="text_button">17sp</dimen>
+    <dimen name="text_section_header">28sp</dimen>
+    <dimen name="text_intro_title">32sp</dimen>
+    <dimen name="text_intro_body">16sp</dimen>
+    <dimen name="text_caption">15sp</dimen>
+    <dimen name="text_badge">13sp</dimen>
+
+    <!-- Toolbar -->
+    <dimen name="toolbar_height">56dp</dimen>
+    <dimen name="toolbar_icon_button">32dp</dimen>
+    <dimen name="toolbar_icon_padding">8dp</dimen>
+
+    <!-- Buttons -->
+    <dimen name="button_height">44dp</dimen>
+    <dimen name="button_radius">8dp</dimen>
+    <dimen name="intro_button_width">129dp</dimen>
+    <dimen name="done_button_margin_horizontal">74dp</dimen>
+    <dimen name="done_button_margin_bottom">24dp</dimen>
+
+    <!-- Onboarding layout -->
+    <dimen name="intro_button_margin_bottom">40dp</dimen>
+    <!-- Space reserved under the intro text for the activity's button bar
+         (= button_height + intro_button_margin_bottom + gap). -->
+    <dimen name="intro_text_margin_bottom">112dp</dimen>
+    <dimen name="intro_title_margin_end">56dp</dimen>
+    <dimen name="intro_body_margin_end">100dp</dimen>
+    <dimen name="intro_body_margin_top">18dp</dimen>
+    <dimen name="intro_login_margin_start">50dp</dimen>
+    <dimen name="intro_dot_size">13dp</dimen>
+    <dimen name="intro_dot_gap">17dp</dimen>
+    <dimen name="intro_dots_margin_end">17dp</dimen>
+    <dimen name="intro_dots_margin_bottom">26dp</dimen>
+
+    <!-- Onboarding art (designed at phone size, scaled on tablets) -->
+    <dimen name="art_logo_showtime">32sp</dimen>
+    <dimen name="art_logo_prime">28sp</dimen>
+    <dimen name="art_logo_starz">32sp</dimen>
+    <dimen name="art_logo_hbo">38sp</dimen>
+    <dimen name="art_logo_netflix">46sp</dimen>
+    <dimen name="art_logo_hulu">52sp</dimen>
+    <dimen name="art_logo_more">18sp</dimen>
+
+    <!-- Page 2 "search" art: offsets measured from the art's top-left corner.
+         Neon views are ~7dp larger than their visible line on each side (room for the glow). -->
+    <dimen name="art_search_width">256dp</dimen>
+    <dimen name="art_search_height">214dp</dimen>
+    <dimen name="art_search_chip_width">151dp</dimen>
+    <dimen name="art_search_chip_height">31dp</dimen>
+    <dimen name="art_search_icon_size">20dp</dimen>
+    <dimen name="art_search_text">15sp</dimen>
+    <dimen name="art_search_poster_width">125dp</dimen>
+    <dimen name="art_search_poster_height">188dp</dimen>
+    <dimen name="art_search_poster_x">66dp</dimen>
+    <dimen name="art_search_poster_y">26dp</dimen>
+    <dimen name="art_service_chip_width">90dp</dimen>
+    <dimen name="art_service_chip_height">45dp</dimen>
+    <dimen name="art_service_chip_x">166dp</dimen>
+    <dimen name="art_service_chip_y">69dp</dimen>
+    <dimen name="art_service_chip_text">19sp</dimen>
+    <dimen name="art_connector_left_x">17dp</dimen>
+    <dimen name="art_connector_left_width">49dp</dimen>
+    <dimen name="art_connector_left_height">64dp</dimen>
+    <dimen name="art_connector_right_x">185dp</dimen>
+    <dimen name="art_connector_right_y">114dp</dimen>
+    <dimen name="art_connector_right_width">33dp</dimen>
+    <dimen name="art_connector_right_height">90dp</dimen>
+
+    <!-- Page 3 "track" art (re-used by the Watch Next empty state). -->
+    <dimen name="art_track_width">259dp</dimen>
+    <dimen name="art_track_height">200dp</dimen>
+    <dimen name="art_track_frame_x">11dp</dimen>
+    <dimen name="art_track_frame_width">248dp</dimen>
+    <dimen name="art_track_frame_height">196dp</dimen>
+    <dimen name="art_track_poster_x">29dp</dimen>
+    <dimen name="art_track_poster_y">20dp</dimen>
+    <dimen name="art_track_poster_width">210dp</dimen>
+    <dimen name="art_track_poster_height">156dp</dimen>
+    <dimen name="art_track_caption_y">144dp</dimen>
+    <dimen name="art_track_caption_width">135dp</dimen>
+    <dimen name="art_track_caption_height">56dp</dimen>
+    <dimen name="art_track_caption_padding">15dp</dimen>
+
+    <!-- Page 4 "recommend" art -->
+    <dimen name="art_recommend_width">208dp</dimen>
+    <dimen name="art_recommend_poster_main_width">134dp</dimen>
+    <dimen name="art_recommend_poster_main_height">203dp</dimen>
+    <dimen name="art_recommend_poster_main_y">59dp</dimen>
+    <dimen name="art_recommend_poster_side_width">74dp</dimen>
+    <dimen name="art_recommend_poster_side_height">166dp</dimen>
+    <dimen name="art_recommend_score_height">48dp</dimen>
+    <dimen name="art_recommend_score_padding">16dp</dimen>
+    <dimen name="art_recommend_score_gap">18dp</dimen>
+    <dimen name="art_thumb_x">117dp</dimen>
+    <dimen name="art_thumb_width">86dp</dimen>
+    <dimen name="art_thumb_height">104dp</dimen>
+    <dimen name="art_score_value">20sp</dimen>
+    <dimen name="art_score_suffix">14sp</dimen>
+
+    <dimen name="neon_stroke">2.5dp</dimen>
+    <dimen name="neon_dash">10dp</dimen>
+    <dimen name="neon_gap">7dp</dimen>
+    <dimen name="neon_glow">6dp</dimen>
+
+    <!-- Selectable rows (country + service cards) -->
+    <dimen name="row_padding_vertical">17dp</dimen>
+    <dimen name="row_padding_start">17dp</dimen>
+    <dimen name="row_padding_end">18dp</dimen>
+    <dimen name="row_gap">8dp</dimen>
+    <dimen name="row_logo_width">60dp</dimen>
+    <dimen name="row_logo_height">30dp</dimen>
+    <dimen name="row_title_margin_start">17dp</dimen>
+    <dimen name="row_radio_size">20dp</dimen>
+    <dimen name="row_radio_stroke">1.5dp</dimen>
+
+    <!-- List screen spacing -->
+    <dimen name="list_description_margin_top">16dp</dimen>
+    <dimen name="list_top_gap">24dp</dimen>
+    <dimen name="list_bottom_space">96dp</dimen>
+    <dimen name="section_header_padding_top">30dp</dimen>
+    <dimen name="section_header_padding_bottom">20dp</dimen>
+    <dimen name="services_link_margin_bottom">40dp</dimen>
+
+    <!-- Badges -->
+    <dimen name="badge_imdb_padding_h">3dp</dimen>
+    <dimen name="badge_imdb_padding_v">1dp</dimen>
+    <dimen name="badge_imdb_text">10sp</dimen>
+    <dimen name="score_icon_size">18dp</dimen>
+</resources>

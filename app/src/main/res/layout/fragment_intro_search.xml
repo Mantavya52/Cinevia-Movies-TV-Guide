@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Intro page 2: search chip -> poster -> service chip, joined by neon dashed lines. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/intro_body"
+        style="@style/Widget.ReelGood.IntroBody"
+        android:text="@string/intro_search_body" />
+
+    <TextView
+        android:id="@+id/intro_title"
+        style="@style/Widget.ReelGood.IntroTitle"
+        android:text="@string/intro_search_title" />
+
+    <RelativeLayout
+        android:id="@+id/intro_art_area"
+        style="@style/Widget.ReelGood.IntroArtArea">
+
+        <RelativeLayout
+            android:id="@+id/intro_art"
+            android:layout_width="@dimen/art_search_width"
+            android:layout_height="@dimen/art_search_height"
+            android:layout_centerInParent="true">
+
+            <!-- Connectors are drawn first so the poster and chips sit on top. -->
+            <com.example.reelgood.ui.common.NeonDashedView
+                android:layout_width="@dimen/art_connector_left_width"
+                android:layout_height="@dimen/art_connector_left_height"
+                android:layout_marginStart="@dimen/art_connector_left_x"
+                android:layout_marginTop="@dimen/art_search_chip_height"
+                app:neonColor="@color/rg_purple_neon"
+                app:neonShape="cornerLeft" />
+
+            <com.example.reelgood.ui.common.NeonDashedView
+                android:layout_width="@dimen/art_connector_right_width"
+                android:layout_height="@dimen/art_connector_right_height"
+                android:layout_marginStart="@dimen/art_connector_right_x"
+                android:layout_marginTop="@dimen/art_connector_right_y"
+                app:neonColor="@color/rg_purple_neon"
+                app:neonShape="cornerRight" />
+
+            <ImageView
+                style="@style/Widget.ReelGood.PosterPlaceholder"
+                android:importantForAccessibility="no"
+                android:layout_width="@dimen/art_search_poster_width"
+                android:layout_height="@dimen/art_search_poster_height"
+                android:layout_marginStart="@dimen/art_search_poster_x"
+                android:layout_marginTop="@dimen/art_search_poster_y" />
+
+            <LinearLayout
+                android:layout_width="@dimen/art_search_chip_width"
+                android:layout_height="@dimen/art_search_chip_height"
+                android:background="@drawable/bg_chip_search"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/space_m"
+                android:paddingEnd="@dimen/space_s">
+
+                <ImageView
+                    android:layout_width="@dimen/art_search_icon_size"
+                    android:layout_height="@dimen/art_search_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/rg_text_secondary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_s"
+                    android:fontFamily="@font/figtree_medium"
+                    android:maxLines="1"
+                    android:text="@string/art_search_query"
+                    android:textColor="@color/rg_text_caption"
+                    android:textSize="@dimen/art_search_text" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="@dimen/art_service_chip_width"
+                android:layout_height="@dimen/art_service_chip_height"
+                android:layout_marginStart="@dimen/art_service_chip_x"
+                android:layout_marginTop="@dimen/art_service_chip_y"
+                android:background="@drawable/bg_chip_service"
+                android:fontFamily="@font/figtree_bold"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/art_disney_plus"
+                android:textColor="@color/white"
+                android:textSize="@dimen/art_service_chip_text" />
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

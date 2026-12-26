@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- App surfaces (sampled from the reference screenshots) -->
+    <color name="rg_background">#081118</color>
+    <color name="rg_surface">#293036</color>
+    <color name="rg_surface_button">#262D33</color>
+    <color name="rg_surface_circle">#394046</color>
+    <color name="rg_divider">#2E353C</color>
+
+    <!-- Brand accents -->
+    <color name="rg_green">#01DC8A</color>
+    <color name="rg_green_neon">#2FD9A0</color>
+    <color name="rg_purple_selected">#7500DD</color>
+    <color name="rg_purple_neon">#B26CF0</color>
+    <color name="rg_free_badge_start">#402DAD</color>
+    <color name="rg_free_badge_end">#AA68CA</color>
+    <color name="rg_imdb_yellow">#F5C518</color>
+
+    <!-- Text -->
+    <color name="rg_text_primary">#FFFFFF</color>
+    <color name="rg_text_secondary">#A3A8AD</color>
+    <color name="rg_text_tertiary">#8C9197</color>
+    <color name="rg_text_on_green">#081118</color>
+    <color name="rg_text_caption">#D7DCE0</color>
+
+    <!-- Placeholders and onboarding art -->
+    <color name="rg_poster_placeholder_top">#3B434C</color>
+    <color name="rg_poster_placeholder_bottom">#262D33</color>
+    <color name="rg_chip_overlay">#E62D3540</color>
+    <color name="rg_chip_service_overlay">#D93A4350</color>
+    <color name="rg_caption_start">#F21F3040</color>
+    <color name="rg_caption_end">#D9233B40</color>
+    <color name="rg_score_bar_start">#222F42</color>
+    <color name="rg_score_bar_end">#21423F</color>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding step 3 (also reused later for "Edit Services"): pick streaming services. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/services_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.services.SelectServicesActivity">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/toolbar_height"
+        android:layout_alignParentTop="true" />
+
+    <!-- Description, link, section headers and cards all scroll together under the toolbar. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/services_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/toolbar"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingEnd="@dimen/screen_margin"
+        android:paddingBottom="@dimen/list_bottom_space"
+        tools:listitem="@layout/item_selectable_row" />
+
+    <TextView
+        android:id="@+id/services_done"
+        style="@style/Widget.ReelGood.Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="@dimen/done_button_margin_horizontal"
+        android:layout_marginEnd="@dimen/done_button_margin_horizontal"
+        android:layout_marginBottom="@dimen/done_button_margin_bottom"
+        android:text="@string/action_done"
+        android:textSize="@dimen/text_body_large"
+        android:visibility="gone" />
+</RelativeLayout>

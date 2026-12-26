@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Glowing dashed outline used in the onboarding / empty-state artwork. -->
+    <declare-styleable name="NeonDashedView">
+        <attr name="neonColor" format="color" />
+        <attr name="neonStrokeWidth" format="dimension" />
+        <attr name="neonDashLength" format="dimension" />
+        <attr name="neonGapLength" format="dimension" />
+        <attr name="neonGlowRadius" format="dimension" />
+        <attr name="neonCornerRadius" format="dimension" />
+        <attr name="neonShape" format="enum">
+            <!-- Full rounded rectangle -->
+            <enum name="rect" value="0" />
+            <!-- Down the left edge, then along the bottom to the right -->
+            <enum name="cornerLeft" value="1" />
+            <!-- Down the right edge, then along the bottom to the left -->
+            <enum name="cornerRight" value="2" />
+        </attr>
+    </declare-styleable>
+
+    <!-- Vertical dots indicator for the onboarding pager. -->
+    <declare-styleable name="PageIndicatorView">
+        <attr name="dotSize" format="dimension" />
+        <attr name="dotGap" format="dimension" />
+        <attr name="dotColor" format="color" />
+        <attr name="dotSelectedColor" format="color" />
+        <attr name="dotCount" format="integer" />
+    </declare-styleable>
+</resources>

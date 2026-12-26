@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Intro page 1: cluster of service "logos" (text placeholders) + headline. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/intro_body"
+        style="@style/Widget.ReelGood.IntroBody"
+        android:text="@string/intro_services_body" />
+
+    <TextView
+        android:id="@+id/intro_title"
+        style="@style/Widget.ReelGood.IntroTitle"
+        android:text="@string/intro_services_title" />
+
+    <RelativeLayout
+        android:id="@+id/intro_art_area"
+        style="@style/Widget.ReelGood.IntroArtArea">
+
+        <LinearLayout
+            android:id="@+id/intro_art"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Widget.ReelGood.ArtLogo.Condensed"
+                android:layout_marginStart="@dimen/space_xxl"
+                android:text="@string/art_showtime"
+                android:textColor="#E2231A"
+                android:textSize="@dimen/art_logo_showtime" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Widget.ReelGood.ArtLogo"
+                    android:fontFamily="@font/figtree_bold"
+                    android:text="@string/art_prime_video"
+                    android:textColor="#45ABDB"
+                    android:textSize="@dimen/art_logo_prime" />
+
+                <TextView
+                    style="@style/Widget.ReelGood.ArtLogo"
+                    android:layout_marginStart="@dimen/space_xl"
+                    android:text="@string/art_starz"
+                    android:textSize="@dimen/art_logo_starz" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:layout_marginStart="@dimen/space_xl"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Widget.ReelGood.ArtLogo"
+                    android:letterSpacing="-0.06"
+                    android:text="@string/art_hbo"
+                    android:textSize="@dimen/art_logo_hbo" />
+
+                <TextView
+                    style="@style/Widget.ReelGood.ArtLogo.Condensed"
+                    android:layout_marginStart="@dimen/space_xl"
+                    android:text="@string/art_netflix"
+                    android:textColor="#E50914"
+                    android:textSize="@dimen/art_logo_netflix" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xxl"
+                android:layout_marginTop="@dimen/space_s"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Widget.ReelGood.ArtLogo"
+                    android:letterSpacing="-0.03"
+                    android:text="@string/art_hulu"
+                    android:textColor="#1CE783"
+                    android:textSize="@dimen/art_logo_hulu" />
+
+                <TextView
+                    style="@style/Widget.ReelGood.ArtLogo"
+                    android:layout_marginStart="@dimen/space_xl"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:text="@string/art_and_more"
+                    android:textColor="#45ABDB"
+                    android:textSize="@dimen/art_logo_more" />
+            </LinearLayout>
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>

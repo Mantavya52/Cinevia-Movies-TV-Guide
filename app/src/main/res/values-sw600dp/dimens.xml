@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tablets: wider margins keep content readable, text scales up. -->
+<resources>
+    <dimen name="screen_margin">48dp</dimen>
+    <dimen name="intro_margin">72dp</dimen>
+
+    <dimen name="text_toolbar">20sp</dimen>
+    <dimen name="text_body">20sp</dimen>
+    <dimen name="text_body_large">21sp</dimen>
+    <dimen name="text_button">20sp</dimen>
+    <dimen name="text_section_header">34sp</dimen>
+    <dimen name="text_intro_title">52sp</dimen>
+    <dimen name="text_intro_body">22sp</dimen>
+
+    <dimen name="toolbar_height">72dp</dimen>
+    <dimen name="toolbar_icon_button">44dp</dimen>
+    <dimen name="toolbar_icon_padding">11dp</dimen>
+
+    <dimen name="button_height">56dp</dimen>
+    <dimen name="intro_button_width">180dp</dimen>
+    <dimen name="done_button_margin_horizontal">160dp</dimen>
+    <dimen name="done_button_margin_bottom">40dp</dimen>
+
+    <dimen name="intro_button_margin_bottom">96dp</dimen>
+    <dimen name="intro_text_margin_bottom">200dp</dimen>
+    <dimen name="intro_title_margin_end">120dp</dimen>
+    <dimen name="intro_body_margin_end">200dp</dimen>
+    <dimen name="intro_body_margin_top">28dp</dimen>
+    <dimen name="intro_login_margin_start">64dp</dimen>
+    <dimen name="intro_dot_size">16dp</dimen>
+    <dimen name="intro_dot_gap">20dp</dimen>
+    <dimen name="intro_dots_margin_end">32dp</dimen>
+    <dimen name="intro_dots_margin_bottom">44dp</dimen>
+
+    <dimen name="row_padding_vertical">22dp</dimen>
+    <dimen name="row_padding_start">24dp</dimen>
+    <dimen name="row_padding_end">24dp</dimen>
+    <dimen name="row_gap">12dp</dimen>
+    <dimen name="row_logo_width">80dp</dimen>
+    <dimen name="row_logo_height">40dp</dimen>
+    <dimen name="row_title_margin_start">24dp</dimen>
+    <dimen name="row_radio_size">26dp</dimen>
+    <dimen name="text_badge">16sp</dimen>
+</resources>
