@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Search: close button and an underlined field, "TV & Movies" / "Cast & Crew" tabs, then
+    results. With nothing typed it shows a hint and the Search Party / Roulette cards.
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/search_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:id="@+id/search_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/toolbar_height"
+        android:layout_alignParentTop="true"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingEnd="@dimen/screen_margin">
+
+        <ImageButton
+            android:id="@+id/search_close"
+            style="@style/Widget.ReelGood.CircleIconButton"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/action_close"
+            android:src="@drawable/ic_close" />
+
+        <EditText
+            android:id="@+id/search_field"
+            style="@style/Widget.ReelGood.LineInput"
+            android:importantForAutofill="no"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/search_field_margin_start"
+            android:layout_toEndOf="@id/search_close"
+            android:hint="@string/search_hint"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:textSize="@dimen/text_search_field" />
+    </RelativeLayout>
+
+    <include
+        android:id="@+id/search_tabs"
+        layout="@layout/layout_tab_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tab_bar_height"
+        android:layout_below="@id/search_bar" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/search_titles"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/search_tabs"
+        android:clipToPadding="false"
+        android:paddingTop="@dimen/browse_grid_gap"
+        android:paddingBottom="@dimen/list_bottom_space"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/search_people"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/search_tabs"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/list_bottom_space"
+        android:visibility="gone" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/search_intro"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/search_tabs">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/list_bottom_space">
+
+            <TextView
+                android:id="@+id/search_intro_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/search_intro_margin_top"
+                android:layout_marginEnd="@dimen/screen_margin"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.15"
+                android:text="@string/search_intro_titles"
+                android:textColor="@color/rg_text_primary"
+                android:textSize="@dimen/text_search_intro" />
+
+            <include
+                android:id="@+id/search_promo_party"
+                layout="@layout/item_discover_promo_card" />
+
+            <include
+                android:id="@+id/search_promo_roulette"
+                layout="@layout/item_discover_promo_card" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</RelativeLayout>

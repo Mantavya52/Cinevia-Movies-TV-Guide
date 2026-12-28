@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A season on a show's details: name, episodes seen, chevron. Opens its episodes. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/season_row_height"
+    android:layout_marginBottom="@dimen/play_row_gap"
+    android:background="@drawable/bg_play_row"
+    android:clickable="true"
+    android:focusable="true"
+    android:paddingStart="@dimen/space_l"
+    android:paddingEnd="@dimen/space_l">
+
+    <ImageView
+        android:id="@+id/season_chevron"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chevron_right" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_toStartOf="@id/season_chevron"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/season_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/figtree_bold"
+            android:maxLines="1"
+            android:textColor="@color/rg_text_primary"
+            android:textSize="@dimen/text_season_title"
+            tools:text="Season 1" />
+
+        <TextView
+            android:id="@+id/season_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="@color/rg_text_secondary"
+            android:textSize="@dimen/text_season_meta"
+            tools:text="10 episodes · 3 seen" />
+    </LinearLayout>
+</RelativeLayout>

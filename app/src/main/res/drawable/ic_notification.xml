@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Status bar icon: play triangle (must be white on transparent). -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M6,4.4C6,3.6 6.9,3.1 7.6,3.5L19,10.9C19.7,11.4 19.7,12.6 19,13.1L7.6,20.5C6.9,20.9 6,20.4 6,19.6Z" />
+</vector>

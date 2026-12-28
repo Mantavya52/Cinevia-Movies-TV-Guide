@@ -24,6 +24,7 @@ public class SelectServicesViewModel extends ViewModel {
     private final List<ServiceListItem> items;
     private final MutableLiveData<Set<String>> selectedIds =
             new MutableLiveData<>(Collections.emptySet());
+    private boolean preselected;
 
     public SelectServicesViewModel() {
         items = buildItems(ServiceRepository.getInstance().getSections());
@@ -37,6 +38,14 @@ public class SelectServicesViewModel extends ViewModel {
     @NonNull
     public LiveData<Set<String>> getSelectedIds() {
         return selectedIds;
+    }
+
+    /** Starts with the saved services (edit mode); only the first call counts. */
+    public void preselect(@NonNull Set<String> ids) {
+        if (!preselected) {
+            preselected = true;
+            selectedIds.setValue(Collections.unmodifiableSet(new HashSet<>(ids)));
+        }
     }
 
     public void toggle(@NonNull StreamingService service) {

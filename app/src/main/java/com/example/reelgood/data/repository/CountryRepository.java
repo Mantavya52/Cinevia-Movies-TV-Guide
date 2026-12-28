@@ -1,6 +1,7 @@
 package com.example.reelgood.data.repository;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.example.reelgood.R;
 import com.example.reelgood.data.model.Country;
@@ -39,5 +40,16 @@ public final class CountryRepository {
     @NonNull
     public List<Country> getCountries() {
         return countries;
+    }
+
+    /** Country with this ISO code (e.g. "US"), or null. */
+    @Nullable
+    public Country findByCode(@NonNull String code) {
+        for (Country country : countries) {
+            if (country.getCode().equals(code)) {
+                return country;
+            }
+        }
+        return null;
     }
 }

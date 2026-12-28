@@ -118,7 +118,6 @@
     <dimen name="art_recommend_poster_side_height">166dp</dimen>
     <dimen name="art_recommend_score_height">48dp</dimen>
     <dimen name="art_recommend_score_padding">16dp</dimen>
-    <dimen name="art_recommend_score_gap">18dp</dimen>
     <dimen name="art_thumb_x">117dp</dimen>
     <dimen name="art_thumb_width">86dp</dimen>
     <dimen name="art_thumb_height">104dp</dimen>
@@ -150,8 +149,123 @@
     <dimen name="services_link_margin_bottom">40dp</dimen>
 
     <!-- Badges -->
-    <dimen name="badge_imdb_padding_h">3dp</dimen>
-    <dimen name="badge_imdb_padding_v">1dp</dimen>
-    <dimen name="badge_imdb_text">10sp</dimen>
-    <dimen name="score_icon_size">18dp</dimen>
+    <dimen name="badge_rating_padding_h">3dp</dimen>
+    <dimen name="badge_rating_padding_v">1dp</dimen>
+    <dimen name="badge_rating_text">10sp</dimen>
+    <dimen name="divider_height">1dp</dimen>
+
+    <!-- ───── Main screen: bottom navigation ───── -->
+    <dimen name="nav_padding_top">6dp</dimen>
+    <dimen name="nav_padding_bottom">4dp</dimen>
+    <dimen name="nav_item_padding_vertical">2dp</dimen>
+    <dimen name="nav_icon_gap">2dp</dimen>
+    <dimen name="text_nav_label">15sp</dimen>
+
+    <!-- ───── Discover ───── -->
+
+    <!-- Pinned search bar -->
+    <dimen name="search_bar_height">42dp</dimen>
+    <dimen name="search_bar_margin_horizontal">17dp</dimen>
+    <dimen name="search_bar_margin_top">10dp</dimen>
+    <dimen name="search_bar_margin_bottom">3dp</dimen>
+    <dimen name="search_bar_icon_gap">6dp</dimen>
+    <dimen name="text_search_bar">18sp</dimen>
+
+    <!-- Vertical rhythm between sections -->
+    <dimen name="discover_top_gap">38dp</dimen>
+    <dimen name="discover_section_gap">40dp</dimen>
+    <dimen name="discover_header_gap">18dp</dimen>
+    <dimen name="discover_section_bottom">20dp</dimen>
+    <dimen name="discover_collections_header_gap">25dp</dimen>
+    <dimen name="text_rail_title">23sp</dimen>
+    <dimen name="text_view_all">16sp</dimen>
+
+    <!-- Browse Your Services -->
+    <dimen name="text_edit">17sp</dimen>
+    <dimen name="services_edit_margin_start">12dp</dimen>
+    <dimen name="services_flag_width">34dp</dimen>
+    <dimen name="services_box_margin_top">9dp</dimen>
+    <dimen name="services_box_radius">6dp</dimen>
+    <dimen name="services_box_padding_horizontal">11dp</dimen>
+    <dimen name="services_box_padding_vertical">9dp</dimen>
+    <dimen name="services_chip_width">51dp</dimen>
+    <dimen name="services_chip_height">25dp</dimen>
+    <dimen name="services_chip_gap">9dp</dimen>
+    <dimen name="services_divider_margin_top">17dp</dimen>
+
+    <!-- Movies / TV Shows / Recently Added rows -->
+    <dimen name="link_row_height">52dp</dimen>
+    <dimen name="link_icon_margin_start">9dp</dimen>
+    <dimen name="link_text_margin_start">9dp</dimen>
+    <dimen name="link_chevron_margin_end">8dp</dimen>
+    <dimen name="text_link_row">18sp</dimen>
+
+    <!-- Poster cards (poster is 2:3, info strip underneath) -->
+    <dimen name="poster_card_width">137dp</dimen>
+    <dimen name="poster_image_height">206dp</dimen>
+    <dimen name="poster_info_height">42dp</dimen>
+    <dimen name="poster_card_radius">8dp</dimen>
+    <dimen name="poster_card_gap">17dp</dimen>
+    <dimen name="poster_info_padding_start">9dp</dimen>
+    <dimen name="poster_title_margin_top">3dp</dimen>
+    <dimen name="poster_scores_margin_bottom">5dp</dimen>
+    <dimen name="poster_score_gap">4dp</dimen>
+    <dimen name="poster_menu_width">32dp</dimen>
+    <dimen name="poster_menu_height">40dp</dimen>
+    <dimen name="poster_badge_margin">4dp</dimen>
+    <dimen name="poster_badge_radius">4dp</dimen>
+    <dimen name="poster_service_badge_width">34dp</dimen>
+    <dimen name="poster_service_badge_height">17dp</dimen>
+    <dimen name="poster_tv_badge_width">16dp</dimen>
+    <dimen name="poster_tv_badge_height">12dp</dimen>
+    <dimen name="text_poster_title">14sp</dimen>
+    <dimen name="text_poster_score">15sp</dimen>
+    <dimen name="text_poster_service_badge">9sp</dimen>
+    <dimen name="text_poster_tv_badge">7sp</dimen>
+    <dimen name="text_rating_badge_small">8sp</dimen>
+
+    <!-- Promo cards (Search Party / Roulette) -->
+    <dimen name="discover_card_radius">9dp</dimen>
+    <dimen name="promo_margin_top">44dp</dimen>
+    <dimen name="promo_margin_bottom">15dp</dimen>
+    <dimen name="promo_padding">17dp</dimen>
+    <dimen name="promo_padding_top">19dp</dimen>
+    <dimen name="promo_icon_margin_top">6dp</dimen>
+    <dimen name="promo_text_margin_start">11dp</dimen>
+    <dimen name="promo_body_margin_top">7dp</dimen>
+    <dimen name="promo_button_margin_top">23dp</dimen>
+    <dimen name="promo_button_height">42dp</dimen>
+    <dimen name="text_promo_title">18sp</dimen>
+    <dimen name="text_promo_body">19sp</dimen>
+
+    <!-- Popular Actors & Directors -->
+    <dimen name="person_card_width">261dp</dimen>
+    <dimen name="person_card_height">63dp</dimen>
+    <dimen name="person_card_gap">12dp</dimen>
+    <dimen name="person_card_padding">15dp</dimen>
+    <dimen name="person_avatar_size">38dp</dimen>
+    <dimen name="text_person_name">18sp</dimen>
+    <dimen name="text_person_initials">14sp</dimen>
+
+    <!-- Browse by Service -->
+    <dimen name="showcase_padding">18dp</dimen>
+    <dimen name="showcase_padding_bottom">20dp</dimen>
+    <dimen name="showcase_radius">5dp</dimen>
+    <dimen name="showcase_gap">13dp</dimen>
+    <dimen name="showcase_logo_width">51dp</dimen>
+    <dimen name="showcase_logo_height">26dp</dimen>
+    <dimen name="showcase_title_margin_start">17dp</dimen>
+    <dimen name="showcase_posters_margin_top">20dp</dimen>
+    <dimen name="showcase_poster_width">128dp</dimen>
+    <dimen name="showcase_poster_height">192dp</dimen>
+    <dimen name="showcase_poster_gap">13dp</dimen>
+    <dimen name="text_showcase_title">20sp</dimen>
+
+    <!-- Featured Collections -->
+    <dimen name="collection_card_width">148dp</dimen>
+    <dimen name="collection_card_half_width">74dp</dimen>
+    <dimen name="collection_card_height">111dp</dimen>
+    <dimen name="collection_card_gap">17dp</dimen>
+    <dimen name="collection_title_padding">10dp</dimen>
+    <dimen name="text_collection_title">21sp</dimen>
 </resources>

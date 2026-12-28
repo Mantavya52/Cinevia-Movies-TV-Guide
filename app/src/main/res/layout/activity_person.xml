@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An actor's or director's page: photo, name, role, birth, biography, and their titles. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/person_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include
+        android:id="@+id/person_toolbar"
+        layout="@layout/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/toolbar_height"
+        android:layout_alignParentTop="true" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/person_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/person_toolbar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/details_bottom_space">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/screen_margin"
+                android:paddingTop="@dimen/space_l"
+                android:paddingEnd="@dimen/screen_margin">
+
+                <TextView
+                    android:id="@+id/person_initials"
+                    android:layout_width="@dimen/person_photo_size"
+                    android:layout_height="@dimen/person_photo_size"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentTop="true"
+                    android:background="@drawable/bg_avatar_placeholder"
+                    android:fontFamily="@font/figtree_bold"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textColor="@color/rg_text_primary"
+                    android:textSize="@dimen/text_person_initials_large"
+                    tools:text="TC" />
+
+                <ImageView
+                    android:id="@+id/person_photo"
+                    android:layout_width="@dimen/person_photo_size"
+                    android:layout_height="@dimen/person_photo_size"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentTop="true"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignTop="@id/person_photo"
+                    android:layout_alignBottom="@id/person_photo"
+                    android:layout_marginStart="@dimen/space_xl"
+                    android:layout_toEndOf="@id/person_photo"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/person_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/figtree_bold"
+                        android:maxLines="3"
+                        android:textColor="@color/rg_text_primary"
+                        android:textSize="@dimen/text_person_title"
+                        tools:text="Tom Cruise" />
+
+                    <TextView
+                        android:id="@+id/person_department"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:textAppearance="@style/TextAppearance.ReelGood.DetailsInfo"
+                        tools:text="Acting" />
+
+                    <TextView
+                        android:id="@+id/person_born"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:textAppearance="@style/TextAppearance.ReelGood.Overview"
+                        tools:text="Born Jul 3, 1962 in Syracuse, New York, USA" />
+                </LinearLayout>
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/person_bio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/space_xl"
+                android:layout_marginEnd="@dimen/screen_margin"
+                android:ellipsize="end"
+                android:lineSpacingMultiplier="1.15"
+                android:maxLines="5"
+                android:textAppearance="@style/TextAppearance.ReelGood.Overview" />
+
+            <TextView
+                android:id="@+id/person_bio_toggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/space_s"
+                android:background="?attr/selectableItemBackground"
+                android:paddingTop="@dimen/space_xs"
+                android:paddingBottom="@dimen/space_xs"
+                android:text="@string/person_read_more"
+                android:textAppearance="@style/TextAppearance.ReelGood.ViewAll"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/person_known_for"
+                layout="@layout/layout_rail" />
+
+            <include
+                android:id="@+id/person_movies"
+                layout="@layout/layout_rail" />
+
+            <include
+                android:id="@+id/person_shows"
+                layout="@layout/layout_rail" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/person_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="@dimen/status_padding">
+
+        <ProgressBar
+            android:id="@+id/person_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminateTint="@color/rg_green" />
+
+        <TextView
+            android:id="@+id/person_error"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/error_load"
+            android:textAppearance="@style/TextAppearance.ReelGood.Empty"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/person_retry"
+            style="@style/Widget.ReelGood.Button.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:minWidth="@dimen/intro_button_width"
+            android:text="@string/action_retry"
+            android:visibility="gone" />
+    </LinearLayout>
+</RelativeLayout>

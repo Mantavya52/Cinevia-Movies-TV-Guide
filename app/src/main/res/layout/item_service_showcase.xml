@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Browse by Service" card: service badge + title, then two posters from that service. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_showcase_card"
+    android:paddingStart="@dimen/showcase_padding"
+    android:paddingTop="@dimen/showcase_padding"
+    android:paddingEnd="@dimen/showcase_padding"
+    android:paddingBottom="@dimen/showcase_padding_bottom">
+
+    <TextView
+        android:id="@+id/showcase_logo"
+        style="@style/Widget.ReelGood.LogoBadge"
+        android:layout_width="@dimen/showcase_logo_width"
+        android:layout_height="@dimen/showcase_logo_height"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:importantForAccessibility="no"
+        tools:text="FREE" />
+
+    <TextView
+        android:id="@+id/showcase_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@id/showcase_logo"
+        android:layout_alignBottom="@id/showcase_logo"
+        android:layout_alignEnd="@+id/showcase_poster_end"
+        android:layout_marginStart="@dimen/showcase_title_margin_start"
+        android:layout_toEndOf="@id/showcase_logo"
+        android:ellipsize="end"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.ReelGood.ShowcaseTitle"
+        tools:text="Best of What's Free" />
+
+    <FrameLayout
+        android:id="@+id/showcase_poster_start"
+        android:layout_width="@dimen/showcase_poster_width"
+        android:layout_height="@dimen/showcase_poster_height"
+        android:layout_below="@id/showcase_logo"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="@dimen/showcase_posters_margin_top"
+        android:background="@drawable/bg_showcase_poster"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+
+        <ImageView
+            android:id="@+id/showcase_image_start"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+
+        <TextView
+            android:id="@+id/showcase_badge_start"
+            style="@style/Widget.ReelGood.PosterServiceBadge"
+            android:layout_gravity="top|end"
+            android:layout_margin="@dimen/poster_badge_margin"
+            tools:text="tv" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/showcase_poster_end"
+        android:layout_width="@dimen/showcase_poster_width"
+        android:layout_height="@dimen/showcase_poster_height"
+        android:layout_alignTop="@id/showcase_poster_start"
+        android:layout_marginStart="@dimen/showcase_poster_gap"
+        android:layout_toEndOf="@id/showcase_poster_start"
+        android:background="@drawable/bg_showcase_poster"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+
+        <ImageView
+            android:id="@+id/showcase_image_end"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+
+        <TextView
+            android:id="@+id/showcase_badge_end"
+            style="@style/Widget.ReelGood.PosterServiceBadge"
+            android:layout_gravity="top|end"
+            android:layout_margin="@dimen/poster_badge_margin"
+            tools:text="prime video" />
+    </FrameLayout>
+</RelativeLayout>

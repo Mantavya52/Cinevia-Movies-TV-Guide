@@ -10,3 +10,12 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+
+# Gson fills the TMDB response classes by field name (see @SerializedName),
+# so keep their fields and generic signatures if R8 ever processes app code.
+-keepattributes Signature
+-keep class com.example.reelgood.data.remote.dto.** { *; }
+
+# The on-device library (To See, tracked, seen, ratings) is saved as JSON with Gson,
+# field by field, so renaming LibraryEntry's fields would lose saved data.
+-keep class com.example.reelgood.data.model.LibraryEntry { *; }

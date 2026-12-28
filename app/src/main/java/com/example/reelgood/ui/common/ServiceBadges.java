@@ -1,0 +1,45 @@
+package com.example.reelgood.ui.common;
+
+import android.content.res.ColorStateList;
+import android.widget.TextView;
+
+import androidx.annotation.ColorInt;
+import androidx.annotation.DrawableRes;
+import androidx.annotation.NonNull;
+import androidx.core.view.ViewCompat;
+
+import com.example.reelgood.R;
+import com.example.reelgood.data.model.StreamingService;
+
+/**
+ * Draws a service's placeholder logo on a TextView: its label on a box tinted with the
+ * brand colour, or the purple gradient box for the "FREE" bundle.
+ */
+public final class ServiceBadges {
+
+    private ServiceBadges() {
+    }
+
+    /**
+     * @param shapeRes white rounded shape used for regular services (tinted in code)
+     */
+    public static void apply(@NonNull TextView badge, @NonNull StreamingService service,
+                             @DrawableRes int shapeRes) {
+        apply(badge, service.getBadgeLabel(), service.getBadgeColor(),
+                service.getBadgeTextColor(), service.isFreeBundle(), shapeRes);
+    }
+
+    public static void apply(@NonNull TextView badge, @NonNull String label,
+                             @ColorInt int background, @ColorInt int textColor,
+                             boolean freeGradient, @DrawableRes int shapeRes) {
+        badge.setText(label);
+        badge.setTextColor(textColor);
+        if (freeGradient) {
+            badge.setBackgroundResource(R.drawable.bg_free_badge);
+            ViewCompat.setBackgroundTintList(badge, null);
+        } else {
+            badge.setBackgroundResource(shapeRes);
+            ViewCompat.setBackgroundTintList(badge, ColorStateList.valueOf(background));
+        }
+    }
+}

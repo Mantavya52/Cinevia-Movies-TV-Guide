@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Settings tab: Your Services, Notification Settings, Browse Settings, Account (stored on this
+    phone only) and More, with the data credits at the bottom.
+-->
+<!-- The row layouts are included several times; rows are looked up inside each include. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:ignore="DuplicateIncludedIds">
+
+    <include
+        android:id="@+id/settings_toolbar"
+        layout="@layout/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/toolbar_height"
+        android:layout_alignParentTop="true" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/settings_toolbar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_margin"
+            android:paddingEnd="@dimen/screen_margin"
+            android:paddingBottom="@dimen/list_bottom_space">
+
+            <!-- Your Services -->
+            <TextView
+                style="@style/Widget.ReelGood.SettingsHeading"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/settings_your_services" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/settings_body_margin_top"
+                android:text="@string/settings_services_body"
+                android:textColor="@color/rg_text_primary"
+                android:textSize="@dimen/text_settings_body" />
+
+            <HorizontalScrollView
+                android:id="@+id/settings_chips_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/settings_chips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/divider_services_chip"
+                    android:orientation="horizontal"
+                    android:showDividers="middle" />
+            </HorizontalScrollView>
+
+            <TextView
+                android:id="@+id/settings_edit_services"
+                style="@style/Widget.ReelGood.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/settings_section_inner_gap"
+                android:text="@string/settings_edit_services" />
+
+            <!-- Notification Settings -->
+            <TextView
+                style="@style/Widget.ReelGood.SettingsHeading"
+                android:text="@string/settings_notifications" />
+
+            <include
+                android:id="@+id/settings_notify_to_see"
+                layout="@layout/item_setting_dropdown" />
+
+            <include
+                android:id="@+id/settings_notify_episode"
+                layout="@layout/item_setting_dropdown" />
+
+            <TextView
+                android:id="@+id/settings_notifications_blocked"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingTop="@dimen/space_xs"
+                android:paddingBottom="@dimen/space_xs"
+                android:text="@string/settings_notifications_blocked"
+                android:textColor="@color/rg_green"
+                android:textSize="@dimen/text_settings_body"
+                android:visibility="gone" />
+
+            <!-- Browse Settings -->
+            <TextView
+                style="@style/Widget.ReelGood.SettingsHeading"
+                android:text="@string/settings_browse" />
+
+            <include
+                android:id="@+id/settings_watch_next_home"
+                layout="@layout/item_setting_switch" />
+
+            <include
+                android:id="@+id/settings_show_library"
+                layout="@layout/item_setting_switch" />
+
+            <include
+                android:id="@+id/settings_only_services"
+                layout="@layout/item_setting_switch" />
+
+            <!-- Account (kept on this phone) -->
+            <TextView
+                style="@style/Widget.ReelGood.SettingsHeading"
+                android:text="@string/settings_account" />
+
+            <include
+                android:id="@+id/settings_name"
+                layout="@layout/item_account_row" />
+
+            <include
+                android:id="@+id/settings_email"
+                layout="@layout/item_account_row" />
+
+            <include
+                android:id="@+id/settings_country"
+                layout="@layout/item_account_row" />
+
+            <!-- More -->
+            <TextView
+                style="@style/Widget.ReelGood.SettingsHeading"
+                android:text="@string/settings_more" />
+
+            <TextView
+                android:id="@+id/settings_feedback"
+                style="@style/Widget.ReelGood.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/settings_section_inner_gap"
+                android:text="@string/settings_send_feedback" />
+
+            <TextView
+                android:id="@+id/settings_review"
+                style="@style/Widget.ReelGood.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/settings_leave_review" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/settings_section_gap"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.15"
+                android:text="@string/settings_attribution"
+                android:textColor="@color/rg_text_secondary"
+                android:textSize="@dimen/text_footer" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</RelativeLayout>

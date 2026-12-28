@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Featured Collections" card: tinted box (artwork comes later) with a centred title. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/collection_card_width"
+    android:layout_height="@dimen/collection_card_height"
+    android:background="@drawable/bg_collection_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="@drawable/fg_collection_split">
+
+    <TextView
+        android:id="@+id/collection_title"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="2"
+        android:padding="@dimen/collection_title_padding"
+        android:textAppearance="@style/TextAppearance.ReelGood.CollectionTitle"
+        tools:text="Female Directors" />
+</FrameLayout>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Popular Actors & Directors" card: round profile photo (initials until it loads) and the name. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/person_card_width"
+    android:layout_height="@dimen/person_card_height"
+    android:layout_marginEnd="@dimen/person_card_gap"
+    android:layout_marginBottom="@dimen/person_card_gap"
+    android:background="@drawable/bg_person_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:paddingStart="@dimen/person_card_padding"
+    android:paddingEnd="@dimen/person_card_padding">
+
+    <TextView
+        android:id="@+id/person_avatar"
+        android:layout_width="@dimen/person_avatar_size"
+        android:layout_height="@dimen/person_avatar_size"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:background="@drawable/bg_avatar_placeholder"
+        android:fontFamily="@font/figtree_medium"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:textColor="@color/rg_text_primary"
+        android:textSize="@dimen/text_person_initials"
+        tools:text="TC" />
+
+    <!-- Profile photo, drawn over the initials once Glide has loaded it. -->
+    <ImageView
+        android:id="@+id/person_photo"
+        android:layout_width="@dimen/person_avatar_size"
+        android:layout_height="@dimen/person_avatar_size"
+        android:layout_alignStart="@id/person_avatar"
+        android:layout_alignTop="@id/person_avatar"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <TextView
+        android:id="@+id/person_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="@dimen/person_card_padding"
+        android:layout_toEndOf="@id/person_avatar"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.ReelGood.PersonName"
+        tools:text="Tom Cruise" />
+</RelativeLayout>

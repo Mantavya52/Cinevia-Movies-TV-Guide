@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification setting: title on the left, "Push ▾" box on the right, grey text below. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/settings_row_padding_vertical"
+    android:paddingBottom="@dimen/settings_row_padding_vertical">
+
+    <TextView
+        android:id="@+id/setting_dropdown"
+        android:layout_width="@dimen/dropdown_width"
+        android:layout_height="@dimen/dropdown_height"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:background="@drawable/bg_dropdown"
+        android:drawablePadding="@dimen/space_xs"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        android:paddingStart="@dimen/space_m"
+        android:paddingEnd="@dimen/space_s"
+        android:textColor="@color/rg_text_primary"
+        android:textSize="@dimen/text_dropdown"
+        app:drawableEndCompat="@drawable/ic_chevron_down"
+        tools:text="Push" />
+
+    <TextView
+        android:id="@+id/setting_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginEnd="@dimen/space_m"
+        android:layout_toStartOf="@id/setting_dropdown"
+        android:textAppearance="@style/TextAppearance.ReelGood.SettingTitle"
+        tools:text="New Episode" />
+
+    <TextView
+        android:id="@+id/setting_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/setting_dropdown"
+        android:layout_marginTop="@dimen/space_xs"
+        android:textAppearance="@style/TextAppearance.ReelGood.SettingBody"
+        tools:text="Get an alert when a new episode of a show you're tracking is available to stream" />
+</RelativeLayout>

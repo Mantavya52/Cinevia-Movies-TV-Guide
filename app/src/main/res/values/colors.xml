@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Base -->
-    <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
     <!-- App surfaces (sampled from the reference screenshots) -->
@@ -9,7 +8,6 @@
     <color name="rg_surface">#293036</color>
     <color name="rg_surface_button">#262D33</color>
     <color name="rg_surface_circle">#394046</color>
-    <color name="rg_divider">#2E353C</color>
 
     <!-- Brand accents -->
     <color name="rg_green">#01DC8A</color>
@@ -18,7 +16,9 @@
     <color name="rg_purple_neon">#B26CF0</color>
     <color name="rg_free_badge_start">#402DAD</color>
     <color name="rg_free_badge_end">#AA68CA</color>
-    <color name="rg_imdb_yellow">#F5C518</color>
+    <!-- TMDB rating badge (TMDB light blue, navy text). -->
+    <color name="rg_rating_badge">#01B4E4</color>
+    <color name="rg_rating_badge_text">#0D253F</color>
 
     <!-- Text -->
     <color name="rg_text_primary">#FFFFFF</color>
@@ -36,4 +36,49 @@
     <color name="rg_caption_end">#D9233B40</color>
     <color name="rg_score_bar_start">#222F42</color>
     <color name="rg_score_bar_end">#21423F</color>
+
+    <!-- Discover (sampled from the reference screenshots) -->
+    <color name="rg_line">#394046</color>
+    <color name="rg_text_soft">#E2E3E7</color>
+    <color name="rg_nav_inactive">#CFD0D4</color>
+    <color name="rg_card_button">#40474D</color>
+    <color name="rg_person_card">#54595F</color>
+    <color name="rg_showcase_card">#30373D</color>
+    <color name="rg_poster_loading">#ACB0B3</color>
+    <color name="rg_poster_info">#5B6066</color>
+    <color name="rg_tv_badge">#E6081118</color>
+    <color name="rg_collection_shade">#26000000</color>
+    <color name="rg_avatar_start">#2B5DB8</color>
+    <color name="rg_avatar_end">#7A3D9E</color>
+
+    <!-- Neon artwork on the Search Party / Roulette cards -->
+    <color name="rg_neon_green_glow">#19C487</color>
+    <color name="rg_neon_green_core">#A8FFDF</color>
+    <color name="rg_neon_purple_glow">#9B45E6</color>
+    <color name="rg_neon_purple_core">#E2C2FF</color>
+    <color name="rg_neon_purple_fill">#E6CCFF</color>
+    <color name="rg_neon_purple_dot">#5A0FA8</color>
+
+    <!-- Screens after Discover (sampled from the reference screenshots) -->
+    <color name="rg_panel">#474644</color>
+    <!-- Stacked choice buttons on the notification panel dialog. -->
+    <color name="rg_panel_button">#5D5C5A</color>
+    <color name="rg_sheet">#CECFD1</color>
+    <color name="rg_sheet_divider">#808388</color>
+    <color name="rg_sheet_text">#081118</color>
+    <color name="rg_sheet_text_secondary">#3A4047</color>
+    <color name="rg_dropdown">#42494F</color>
+    <color name="rg_input_line">#DEE3E6</color>
+    <color name="rg_slider_inactive">#DADADA</color>
+    <color name="rg_tab_line">#3A3F45</color>
+    <color name="rg_share_pill">#E9EBEA</color>
+    <color name="rg_switch_thumb_off">#B9B9B9</color>
+    <color name="rg_switch_track_off">#54595F</color>
+    <color name="rg_switch_thumb_on">#00D885</color>
+    <color name="rg_switch_track_on">#064E3A</color>
+    <color name="rg_party_start">#079563</color>
+    <color name="rg_party_center">#2E4C8A</color>
+    <color name="rg_party_end">#6B1FB5</color>
+    <color name="rg_translucent_button">#33FFFFFF</color>
+    <color name="rg_dislike">#E25A5A</color>
 </resources>

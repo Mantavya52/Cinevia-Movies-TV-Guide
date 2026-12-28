@@ -1,8 +1,14 @@
 package com.example.reelgood.ui.base;
 
+import android.Manifest;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,12 +17,22 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.reelgood.data.local.UserPreferences;
+import com.example.reelgood.notifications.Notifications;
+
 /**
  * Common parent for every screen.
  * Turns on edge-to-edge drawing and offers {@link #applySystemBarPadding(View)} so content
- * never hides behind the status bar or the gesture/navigation bar.
+ * never hides behind the status bar or the gesture/navigation bar. Also asks for the
+ * notification permission (Android 13+) the first time the user starts following a title.
  */
 public abstract class BaseActivity extends AppCompatActivity {
+
+    private final ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(),
+                    granted -> {
+                        // Nothing to do: alerts are sent only when allowed.
+                    });
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -33,11 +49,42 @@ public abstract class BaseActivity extends AppCompatActivity {
         final int startRight = root.getPaddingRight();
         final int startBottom = root.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
-            Insets bars = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
             view.setPadding(startLeft + bars.left, startTop + bars.top,
                     startRight + bars.right, startBottom + bars.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
+    }
+
+    /** Asks for the notification permission once (Android 13+), if not granted yet. */
+    public void askNotificationsOnce() {
+        UserPreferences prefs = UserPreferences.getInstance();
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+                || Notifications.canNotify(this) || prefs.wasNotificationPermissionAsked()) {
+            return;
+        }
+        prefs.setNotificationPermissionAsked();
+        notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+    }
+
+    /** Asks for the notification permission right now (Android 13+), e.g. from Settings. */
+    public void askNotificationsNow() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !Notifications.canNotify(this)) {
+            UserPreferences.getInstance().setNotificationPermissionAsked();
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
+    }
+
+    /** {@link #askNotificationsOnce()} for the screen that {@code context} belongs to. */
+    public static void askNotificationsFrom(@NonNull Context context) {
+        Context current = context;
+        while (current instanceof ContextWrapper) {
+            if (current instanceof BaseActivity) {
+                ((BaseActivity) current).askNotificationsOnce();
+                return;
+            }
+            current = ((ContextWrapper) current).getBaseContext();
+        }
     }
 }

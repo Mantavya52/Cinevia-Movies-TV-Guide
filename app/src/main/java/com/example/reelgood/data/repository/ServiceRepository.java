@@ -3,6 +3,7 @@ package com.example.reelgood.data.repository;
 import android.graphics.Color;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.example.reelgood.R;
 import com.example.reelgood.data.model.ServiceSection;
@@ -47,6 +48,19 @@ public final class ServiceRepository {
     @NonNull
     public List<ServiceSection> getSections() {
         return sections;
+    }
+
+    /** First service with this exact display name (e.g. "Tubi (Free)"), or null. */
+    @Nullable
+    public StreamingService findByName(@NonNull String name) {
+        for (ServiceSection section : sections) {
+            for (StreamingService service : section.getServices()) {
+                if (service.getName().equals(name)) {
+                    return service;
+                }
+            }
+        }
+        return null;
     }
 
     // region Section data

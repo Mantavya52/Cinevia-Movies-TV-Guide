@@ -1,0 +1,24 @@
+<!-- Clapperboard outline for the "Movies" row. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="19dp"
+    android:height="17dp"
+    android:viewportWidth="50"
+    android:viewportHeight="44">
+    <path
+        android:pathData="M3,18h44v22.5a1.5,1.5 0,0 1,-1.5 1.5h-41a1.5,1.5 0,0 1,-1.5 -1.5z"
+        android:strokeWidth="2.6"
+        android:strokeColor="@color/white"
+        android:strokeLineJoin="round" />
+    <group
+        android:pivotX="3"
+        android:pivotY="16"
+        android:rotation="-6">
+        <path
+            android:fillColor="@color/white"
+            android:pathData="M3,8h44v8h-44z" />
+        <path
+            android:pathData="M12,8l-4,8M21,8l-4,8M30,8l-4,8M39,8l-4,8"
+            android:strokeWidth="2.4"
+            android:strokeColor="@color/rg_background" />
+    </group>
+</vector>

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Swipe tab. One of: the gradient message card (intro, pass the phone, everyone's done),
+    the swipe card with 👎 / 👍 buttons, or a loading / message state.
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/screen_margin"
+    android:paddingTop="@dimen/space_xl"
+    android:paddingEnd="@dimen/screen_margin">
+
+    <!-- Gradient message card. -->
+    <LinearLayout
+        android:id="@+id/party_message_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_party_gradient"
+        android:minHeight="@dimen/party_card_min_height"
+        android:orientation="vertical"
+        android:padding="@dimen/party_card_padding">
+
+        <TextView
+            android:id="@+id/party_message_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/figtree_semibold"
+            android:lineSpacingMultiplier="1.15"
+            android:text="@string/party_intro"
+            android:textColor="@color/rg_text_primary"
+            android:textSize="@dimen/text_party_intro" />
+
+        <TextView
+            android:id="@+id/party_message_bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:fontFamily="@font/figtree_bold"
+            android:lineSpacingMultiplier="1.15"
+            android:text="@string/party_intro_bold"
+            android:textColor="@color/rg_text_primary"
+            android:textSize="@dimen/text_party_intro" />
+
+        <!-- Pushes the buttons to the bottom of the card. -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/party_message_button"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/party_start_height"
+            android:layout_marginTop="@dimen/party_card_padding"
+            android:background="@drawable/bg_translucent_button"
+            android:fontFamily="@font/figtree_bold"
+            android:gravity="center"
+            android:text="@string/party_start"
+            android:textColor="@color/rg_text_primary"
+            android:textSize="@dimen/text_button" />
+
+        <TextView
+            android:id="@+id/party_message_second_button"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/party_start_height"
+            android:layout_marginTop="@dimen/space_m"
+            android:background="@drawable/bg_translucent_button"
+            android:fontFamily="@font/figtree_bold"
+            android:gravity="center"
+            android:text="@string/party_new_round"
+            android:textColor="@color/rg_text_primary"
+            android:textSize="@dimen/text_button"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Swiping: whose turn, the card, and the vote buttons. -->
+    <RelativeLayout
+        android:id="@+id/party_swipe_area"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/party_turn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginEnd="@dimen/space_m"
+            android:layout_toStartOf="@+id/party_progress"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:fontFamily="@font/figtree_bold"
+            android:textColor="@color/rg_text_primary"
+            android:textSize="@dimen/text_party_label"
+            tools:text="You is swiping" />
+
+        <TextView
+            android:id="@+id/party_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBaseline="@id/party_turn"
+            android:layout_alignParentEnd="true"
+            android:textAppearance="@style/TextAppearance.ReelGood.DetailsInfo"
+            tools:text="3 / 20" />
+
+        <LinearLayout
+            android:id="@+id/party_card"
+            android:layout_width="@dimen/swipe_card_width"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/party_turn"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="@dimen/space_l"
+            android:background="@drawable/bg_swipe_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:padding="@dimen/space_m">
+
+            <com.example.reelgood.ui.common.RatioImageView
+                android:id="@+id/party_card_poster"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_showcase_poster"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+
+            <TextView
+                android:id="@+id/party_card_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:ellipsize="end"
+                android:fontFamily="@font/figtree_bold"
+                android:maxLines="2"
+                android:textColor="@color/rg_text_primary"
+                android:textSize="@dimen/text_swipe_title"
+                tools:text="The Holdovers" />
+
+            <TextView
+                android:id="@+id/party_card_meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xxs"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.ReelGood.DetailsInfo"
+                tools:text="Movie · 2023 · 89/100" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/party_card"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="@dimen/space_xl"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/party_dislike"
+                android:layout_width="@dimen/swipe_button_size"
+                android:layout_height="@dimen/swipe_button_size"
+                android:background="@drawable/bg_action_circle"
+                android:contentDescription="@string/cd_dislike"
+                android:gravity="center"
+                android:text="@string/party_dislike"
+                android:textSize="@dimen/text_swipe_button" />
+
+            <TextView
+                android:id="@+id/party_like"
+                android:layout_width="@dimen/swipe_button_size"
+                android:layout_height="@dimen/swipe_button_size"
+                android:layout_marginStart="@dimen/swipe_button_gap"
+                android:background="@drawable/bg_action_circle"
+                android:contentDescription="@string/cd_like"
+                android:gravity="center"
+                android:text="@string/party_like"
+                android:textSize="@dimen/text_swipe_button" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- Loading the deck, or nothing to swipe. -->
+    <LinearLayout
+        android:id="@+id/party_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="@dimen/status_padding"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:id="@+id/party_status_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminateTint="@color/rg_green" />
+
+        <TextView
+            android:id="@+id/party_status_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.ReelGood.Empty" />
+
+        <TextView
+            android:id="@+id/party_status_retry"
+            style="@style/Widget.ReelGood.Button.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:minWidth="@dimen/intro_button_width"
+            android:text="@string/action_retry" />
+    </LinearLayout>
+</RelativeLayout>

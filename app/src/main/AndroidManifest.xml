@@ -3,8 +3,40 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- New-episode and To See alerts (asked the first time a title is followed). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+        Streaming apps that "Play On ..." can open directly when installed (see ServiceApps).
+        Anything else opens the title's TMDB watch page in the browser.
+    -->
+    <queries>
+        <package android:name="com.netflix.mediaclient" />
+        <package android:name="com.amazon.avod.thirdpartyclient" />
+        <package android:name="com.hulu.plus" />
+        <package android:name="com.disney.disneyplus" />
+        <package android:name="com.wbd.stream" />
+        <package android:name="com.peacocktv.peacockandroid" />
+        <package android:name="com.cbs.app" />
+        <package android:name="com.tubitv" />
+        <package android:name="tv.pluto.android" />
+        <package android:name="com.plexapp.android" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.crunchyroll.crunchyroid" />
+        <package android:name="com.philo.philo.google" />
+        <package android:name="com.sling" />
+        <package android:name="com.kanopy" />
+        <package android:name="com.roku.trc" />
+
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
 
     <application
+        android:name=".ReelGoodApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -13,7 +45,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ReelGood">
-        <!-- Entry point: onboarding (intro pages -> country -> services). -->
+        <!-- Entry point: onboarding (intro pages -> country -> services), then home. -->
         <activity
             android:name=".ui.onboarding.OnboardingActivity"
             android:exported="true">
@@ -29,9 +61,36 @@
         <activity
             android:name=".ui.services.SelectServicesActivity"
             android:exported="false" />
-        <!-- Placeholder home until the Discover screen is built. -->
+        <!-- Home: Discover / Watch Next / Settings tabs. -->
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.main.MainActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.browse.BrowseActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.details.DetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.details.EpisodesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.person.PersonActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.search.SearchActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateVisible|adjustResize" />
+        <activity
+            android:name=".ui.roulette.RouletteActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.party.SearchPartyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.feedback.FeedbackActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Search Party / Roulette card: neon artwork, title, description and a full-width button. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/screen_margin"
+    android:layout_marginTop="@dimen/promo_margin_top"
+    android:layout_marginEnd="@dimen/screen_margin"
+    android:layout_marginBottom="@dimen/promo_margin_bottom"
+    android:background="@drawable/bg_discover_card"
+    android:paddingStart="@dimen/promo_padding"
+    android:paddingTop="@dimen/promo_padding_top"
+    android:paddingEnd="@dimen/promo_padding"
+    android:paddingBottom="@dimen/promo_padding">
+
+    <RelativeLayout
+        android:id="@+id/promo_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true">
+
+        <ImageView
+            android:id="@+id/promo_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="@dimen/promo_icon_margin_top"
+            android:importantForAccessibility="no"
+            tools:src="@drawable/ic_promo_roulette" />
+
+        <TextView
+            android:id="@+id/promo_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_marginStart="@dimen/promo_text_margin_start"
+            android:layout_toEndOf="@id/promo_icon"
+            android:textAppearance="@style/TextAppearance.ReelGood.PromoTitle"
+            tools:text="Still Looking?" />
+
+        <TextView
+            android:id="@+id/promo_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/promo_title"
+            android:layout_alignStart="@id/promo_title"
+            android:layout_marginTop="@dimen/promo_body_margin_top"
+            android:lineSpacingMultiplier="1.1"
+            android:textAppearance="@style/TextAppearance.ReelGood.PromoBody"
+            tools:text="Let chaos take control with Reelgood Roulette" />
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/promo_button"
+        style="@style/Widget.ReelGood.Button.Card"
+        android:layout_width="match_parent"
+        android:layout_below="@id/promo_content"
+        android:layout_marginTop="@dimen/promo_button_margin_top"
+        tools:text="Reelgood Roulette" />
+</RelativeLayout>

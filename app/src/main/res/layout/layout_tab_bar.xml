@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Two equal tabs over a thin grey line; a green bar slides under the selected one
+    (TV / Movies, TV & Movies / Cast & Crew, Swipe / Matches). Driven by TabBarController.
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/tab_bar_height">
+
+    <LinearLayout
+        android:id="@+id/tab_labels"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/tab_line"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tab_first"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.ReelGood.Tab"
+            tools:text="TV" />
+
+        <TextView
+            android:id="@+id/tab_second"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.ReelGood.Tab"
+            tools:text="Movies" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/tab_line"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tab_line_height"
+        android:layout_alignParentBottom="true"
+        android:background="@color/rg_tab_line" />
+
+    <!-- Width is set to half the bar in code. -->
+    <View
+        android:id="@+id/tab_indicator"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tab_indicator_height"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/bg_tab_indicator" />
+</RelativeLayout>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Person row: round photo (initials until it loads), name, role, chevron. Cast & crew, search. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/person_row_height"
+    android:background="@drawable/bg_row_ripple"
+    android:clickable="true"
+    android:focusable="true"
+    android:paddingStart="@dimen/screen_margin"
+    android:paddingEnd="@dimen/screen_margin">
+
+    <TextView
+        android:id="@+id/person_row_initials"
+        android:layout_width="@dimen/person_row_photo"
+        android:layout_height="@dimen/person_row_photo"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:background="@drawable/bg_avatar_placeholder"
+        android:fontFamily="@font/figtree_bold"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:textColor="@color/rg_text_primary"
+        android:textSize="@dimen/text_person_initials"
+        tools:text="BL" />
+
+    <ImageView
+        android:id="@+id/person_row_photo"
+        android:layout_width="@dimen/person_row_photo"
+        android:layout_height="@dimen/person_row_photo"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <ImageView
+        android:id="@+id/person_row_chevron"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chevron_right" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="@dimen/person_row_text_gap"
+        android:layout_marginEnd="@dimen/space_s"
+        android:layout_toStartOf="@id/person_row_chevron"
+        android:layout_toEndOf="@id/person_row_photo"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/person_row_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.ReelGood.PersonRowName"
+            tools:text="Brian Levant" />
+
+        <TextView
+            android:id="@+id/person_row_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xxs"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.ReelGood.PersonRowSubtitle"
+            tools:text="Director" />
+    </LinearLayout>
+</RelativeLayout>

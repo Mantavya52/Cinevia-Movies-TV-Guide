@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Poster card: 2:3 poster with a "TV" tag and the service badge on top,
+    then a strip with the title, IMDb rating, Reelgood score and a menu button.
+    Corners are clipped to the background outline in PosterAdapter.
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/poster_card_width"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_poster_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+
+    <!-- Grey while the TMDB poster loads (and for placeholder cards). -->
+    <ImageView
+        android:id="@+id/poster_image"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/poster_image_height"
+        android:layout_alignParentTop="true"
+        android:background="@color/rg_poster_loading"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <TextView
+        android:id="@+id/poster_tv_badge"
+        style="@style/Widget.ReelGood.PosterTvBadge"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_margin="@dimen/poster_badge_margin" />
+
+    <TextView
+        android:id="@+id/poster_service_badge"
+        style="@style/Widget.ReelGood.PosterServiceBadge"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="@dimen/poster_badge_margin"
+        tools:text="tubi" />
+
+    <RelativeLayout
+        android:id="@+id/poster_info"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/poster_info_height"
+        android:layout_below="@id/poster_image">
+
+        <ImageView
+            android:id="@+id/poster_menu"
+            android:layout_width="@dimen/poster_menu_width"
+            android:layout_height="@dimen/poster_menu_height"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_more_options"
+            android:scaleType="center"
+            android:src="@drawable/ic_more_vert" />
+
+        <TextView
+            android:id="@+id/poster_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginStart="@dimen/poster_info_padding_start"
+            android:layout_marginTop="@dimen/poster_title_margin_top"
+            android:layout_toStartOf="@id/poster_menu"
+            android:ellipsize="end"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.ReelGood.PosterTitle"
+            tools:text="Jingle All the Way" />
+
+        <LinearLayout
+            android:id="@+id/poster_scores"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="@dimen/poster_info_padding_start"
+            android:layout_marginBottom="@dimen/poster_scores_margin_bottom"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="horizontal">
+
+            <TextView style="@style/Widget.ReelGood.RatingBadge.Small" />
+
+            <TextView
+                android:id="@+id/poster_rating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/poster_score_gap"
+                android:includeFontPadding="false"
+                android:text="@string/poster_no_rating"
+                android:textAppearance="@style/TextAppearance.ReelGood.PosterScore" />
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>

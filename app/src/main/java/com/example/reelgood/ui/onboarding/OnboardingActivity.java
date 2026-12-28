@@ -9,15 +9,17 @@ import androidx.annotation.Nullable;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.reelgood.R;
+import com.example.reelgood.data.local.UserPreferences;
 import com.example.reelgood.ui.base.BaseActivity;
 import com.example.reelgood.ui.common.PageIndicatorView;
 import com.example.reelgood.ui.common.ViewAnimations;
 import com.example.reelgood.ui.country.SelectCountryActivity;
+import com.example.reelgood.ui.main.MainActivity;
 
 /**
  * First screen of the app: 4 intro pages (one Fragment each) in a vertical ViewPager2.
  * Users move with the "Next" button or by swiping up/down. The last page swaps "Next" for
- * "Let's Go" (-> Select Country) and "Login".
+ * "Let's Go" (-> Select Country) and "Login". Once onboarding is done it opens home directly.
  */
 public class OnboardingActivity extends BaseActivity {
 
@@ -31,6 +33,12 @@ public class OnboardingActivity extends BaseActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (UserPreferences.getInstance().isOnboarded()) {
+            // Picks are saved: go straight home.
+            startActivity(new Intent(this, MainActivity.class));
+            finish();
+            return;
+        }
         setContentView(R.layout.activity_onboarding);
         applySystemBarPadding(findViewById(R.id.onboarding_root));
 

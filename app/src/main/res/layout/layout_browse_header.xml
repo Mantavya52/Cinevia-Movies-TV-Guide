@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Top of a browse list: Genres row, Sort button / panel, Filters button / panel. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/browse_header_top"
+    android:paddingBottom="@dimen/browse_grid_margin_top">
+
+    <TextView
+        android:id="@+id/browse_genres_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginEnd="@dimen/screen_margin"
+        android:text="@string/browse_genres"
+        android:textAppearance="@style/TextAppearance.ReelGood.RailTitle" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/browse_genres"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/discover_collections_header_gap"
+        android:clipToPadding="false"
+        android:nestedScrollingEnabled="false"
+        android:overScrollMode="never"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingEnd="@dimen/screen_margin" />
+
+    <TextView
+        android:id="@+id/browse_sort"
+        style="@style/Widget.ReelGood.Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginTop="@dimen/browse_sort_margin_top"
+        android:layout_marginEnd="@dimen/screen_margin"
+        android:text="@string/browse_sort" />
+
+    <include
+        android:id="@+id/browse_sort_panel"
+        layout="@layout/layout_sort_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginTop="@dimen/browse_sort_margin_top"
+        android:layout_marginEnd="@dimen/screen_margin" />
+
+    <TextView
+        android:id="@+id/browse_filters"
+        style="@style/Widget.ReelGood.Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginTop="@dimen/browse_button_gap"
+        android:layout_marginEnd="@dimen/screen_margin"
+        android:text="@string/browse_filters" />
+
+    <include
+        android:id="@+id/browse_filter_panel"
+        layout="@layout/layout_filter_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginTop="@dimen/browse_button_gap"
+        android:layout_marginEnd="@dimen/screen_margin" />
+</LinearLayout>

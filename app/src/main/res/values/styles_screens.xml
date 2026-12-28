@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text appearances and widget styles for the screens after Discover. -->
+<resources>
+
+    <!-- ───── Panels (Sort By / Filters) ───── -->
+
+    <style name="TextAppearance.ReelGood.PanelTitle" parent="">
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:textSize">@dimen/text_panel_title</item>
+        <item name="android:textColor">@color/rg_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.SortOption" parent="">
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:textSize">@dimen/text_sort_option</item>
+        <item name="android:textColor">@color/rg_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.FilterLabel" parent="TextAppearance.ReelGood.SortOption">
+        <item name="android:textSize">@dimen/text_filter_label</item>
+    </style>
+
+    <!-- Range sliders: white thumbs on a green / light grey track, no value bubble. -->
+    <style name="Widget.ReelGood.RangeSlider" parent="Widget.MaterialComponents.Slider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/filter_slider_height</item>
+        <item name="trackColorActive">@color/rg_green</item>
+        <item name="trackColorInactive">@color/rg_slider_inactive</item>
+        <item name="thumbColor">@color/white</item>
+        <item name="haloColor">@color/rg_translucent_button</item>
+        <item name="labelBehavior">gone</item>
+        <item name="tickVisible">false</item>
+        <item name="trackHeight">@dimen/slider_track_height</item>
+        <item name="thumbRadius">@dimen/slider_thumb_radius</item>
+    </style>
+
+    <!-- Movies & TV / Movies / TV choice -->
+    <style name="Widget.ReelGood.TypeOption" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/filter_type_height</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_type_option</item>
+        <item name="android:textColor">@color/type_option_text</item>
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:textSize">@dimen/text_view_all</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- ───── Tabs ───── -->
+
+    <style name="TextAppearance.ReelGood.Tab" parent="">
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:textSize">@dimen/text_tab</item>
+        <item name="android:textColor">@color/tab_text</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.SubTab" parent="TextAppearance.ReelGood.Tab">
+        <item name="android:textSize">@dimen/text_sub_tab</item>
+    </style>
+
+    <!-- ───── Details ───── -->
+
+    <style name="TextAppearance.ReelGood.DetailsTitle" parent="">
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:textSize">@dimen/text_details_title</item>
+        <item name="android:textColor">@color/rg_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.DetailsInfo" parent="">
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_details_info</item>
+        <item name="android:textColor">@color/rg_text_soft</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.Overview" parent="">
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_overview</item>
+        <item name="android:textColor">@color/rg_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.ActionLabel" parent="">
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_action_label</item>
+        <item name="android:textColor">@color/rg_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.PlayRow" parent="">
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_play_row</item>
+        <item name="android:textColor">@color/rg_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.PlayOffer" parent="">
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_play_offer</item>
+        <item name="android:textColor">@color/rg_text_tertiary</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.Credit" parent="">
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_credit</item>
+        <item name="android:textColor">@color/rg_text_tertiary</item>
+    </style>
+
+    <!-- Round To See / Seen It / Rate It / Trailer button; icon turns green when activated. -->
+    <style name="Widget.ReelGood.ActionCircle" parent="">
+        <item name="android:layout_width">@dimen/action_circle</item>
+        <item name="android:layout_height">@dimen/action_circle</item>
+        <item name="android:padding">@dimen/action_icon_padding</item>
+        <item name="android:background">@drawable/bg_action_circle</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">@color/action_tint</item>
+    </style>
+
+    <!-- ───── People rows ───── -->
+
+    <style name="TextAppearance.ReelGood.PersonRowName" parent="">
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:textSize">@dimen/text_person_row_name</item>
+        <item name="android:textColor">@color/rg_text_soft</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.PersonRowSubtitle" parent="">
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_person_row_subtitle</item>
+        <item name="android:textColor">@color/rg_text_secondary</item>
+    </style>
+
+    <!-- ───── Settings ───── -->
+
+    <style name="TextAppearance.ReelGood.SettingTitle" parent="">
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_setting_title</item>
+        <item name="android:textColor">@color/rg_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.SettingBody" parent="">
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_setting_body</item>
+        <item name="android:textColor">@color/rg_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.Account" parent="">
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_account</item>
+        <item name="android:textColor">@color/rg_text_primary</item>
+    </style>
+
+    <!-- Settings switch: small grey/green thumb on a thin track. -->
+    <style name="Widget.ReelGood.Switch" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="thumbTint">@color/switch_thumb</item>
+        <item name="trackTint">@color/switch_track</item>
+    </style>
+
+    <!-- Section heading in Settings ("Your Services", "Account", ...). -->
+    <style name="Widget.ReelGood.SettingsHeading" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/settings_section_gap</item>
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:textSize">@dimen/text_settings_heading</item>
+        <item name="android:textColor">@color/rg_text_primary</item>
+    </style>
+
+    <!-- Thin divider line between rows. -->
+    <style name="Widget.ReelGood.Divider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/divider_height</item>
+        <item name="android:background">@color/rg_line</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <!-- ───── Empty / error states ───── -->
+
+    <style name="TextAppearance.ReelGood.Empty" parent="">
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_empty</item>
+        <item name="android:textColor">@color/rg_text_primary</item>
+    </style>
+
+    <!-- Label at the start of a Send Feedback row. -->
+    <style name="Widget.ReelGood.FeedbackLabel" parent="">
+        <item name="android:layout_width">@dimen/feedback_label_width</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_alignParentStart">true</item>
+        <item name="android:layout_centerVertical">true</item>
+        <item name="android:textColor">@color/rg_text_primary</item>
+        <item name="android:textSize">@dimen/text_feedback_label</item>
+    </style>
+
+    <!-- Underlined text field (Send Feedback, Search). -->
+    <style name="Widget.ReelGood.LineInput" parent="">
+        <item name="android:background">@drawable/bg_input_line</item>
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_feedback_input</item>
+        <item name="android:textColor">@color/rg_text_primary</item>
+        <item name="android:textColorHint">@color/rg_text_tertiary</item>
+        <item name="android:paddingTop">@dimen/space_s</item>
+        <item name="android:paddingBottom">@dimen/space_s</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:importantForAutofill">no</item>
+    </style>
+</resources>

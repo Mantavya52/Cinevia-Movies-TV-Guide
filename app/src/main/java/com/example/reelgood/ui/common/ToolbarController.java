@@ -15,14 +15,31 @@ public final class ToolbarController {
 
     private final TextView title;
     private final ImageButton navButton;
+    private final ImageButton action;
 
     public ToolbarController(@NonNull View toolbar) {
         title = toolbar.findViewById(R.id.toolbar_title);
         navButton = toolbar.findViewById(R.id.toolbar_nav);
+        action = toolbar.findViewById(R.id.toolbar_action);
     }
 
     public ToolbarController setTitle(@StringRes int titleRes) {
         title.setText(titleRes);
+        return this;
+    }
+
+    /** Shows the icon button on the right (e.g. Search Party). */
+    public ToolbarController setAction(@DrawableRes int iconRes, @StringRes int contentDescriptionRes,
+                                       @NonNull View.OnClickListener onClick) {
+        action.setImageResource(iconRes);
+        action.setContentDescription(action.getContext().getString(contentDescriptionRes));
+        action.setOnClickListener(onClick);
+        action.setVisibility(View.VISIBLE);
+        return this;
+    }
+
+    public ToolbarController setTitle(@NonNull CharSequence text) {
+        title.setText(text);
         return this;
     }
 

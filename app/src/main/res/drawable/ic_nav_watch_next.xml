@@ -1,0 +1,10 @@
+<!-- Bottom nav "Watch Next" icon: rounded play triangle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="30dp"
+    android:height="30dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M3.8,3.4C3.8,2.2 5.1,1.5 6.1,2.1L21.3,10.8C22.3,11.4 22.3,12.6 21.3,13.2L6.1,21.9C5.1,22.5 3.8,21.8 3.8,20.6Z" />
+</vector>

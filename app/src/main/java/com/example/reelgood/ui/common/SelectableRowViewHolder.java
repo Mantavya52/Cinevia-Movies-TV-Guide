@@ -1,6 +1,5 @@
 package com.example.reelgood.ui.common;
 
-import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,7 +11,6 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StyleRes;
-import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.reelgood.R;
@@ -66,15 +64,7 @@ public class SelectableRowViewHolder extends RecyclerView.ViewHolder {
                           boolean gradient) {
         flag.setVisibility(View.GONE);
         badge.setVisibility(View.VISIBLE);
-        badge.setText(label);
-        badge.setTextColor(textColor);
-        if (gradient) {
-            badge.setBackgroundResource(R.drawable.bg_free_badge);
-            ViewCompat.setBackgroundTintList(badge, null);
-        } else {
-            badge.setBackgroundResource(R.drawable.bg_logo_badge);
-            ViewCompat.setBackgroundTintList(badge, ColorStateList.valueOf(background));
-        }
+        ServiceBadges.apply(badge, label, background, textColor, gradient, R.drawable.bg_logo_badge);
     }
 
     /** Selected state drives the purple card + check mark via drawable selectors. */
