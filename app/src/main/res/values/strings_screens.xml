@@ -142,7 +142,7 @@
 
     <!-- Settings -->
     <string name="settings_your_services">Your Services</string>
-    <string name="settings_services_body">Reelgood filters all movies and TV shows based on the selection below:</string>
+    <string name="settings_services_body">Cinevia filters all movies and TV shows based on the selection below:</string>
     <string name="settings_edit_services">Edit Services</string>
     <string name="settings_notifications">Notification Settings</string>
     <string name="settings_notify_to_see">To See Movie Available</string>
@@ -160,7 +160,7 @@
     <string name="settings_watch_next_home">Make Watch Next Home</string>
     <string name="settings_watch_next_home_body">When this is on, opening the app will bring you to your watch next tab instead of the discover tab</string>
     <string name="settings_show_library">Show Seen, Tracked, To See in browse</string>
-    <string name="settings_show_library_body">When this is on, Reelgood will no longer hide seen and to-see movies or tracked TV shows from browse page on discover</string>
+    <string name="settings_show_library_body">When this is on, Cinevia will no longer hide seen and to-see movies or tracked TV shows from browse page on discover</string>
     <string name="settings_only_services">Only Show Episodes on Services</string>
     <string name="settings_only_services_body">On the watch next tab, only show episodes to watch available on your services (i.e. available for free to you.) Turn this off to show all content.</string>
     <string name="settings_account">Account</string>

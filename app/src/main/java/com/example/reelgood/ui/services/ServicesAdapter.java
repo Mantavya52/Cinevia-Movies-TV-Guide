@@ -19,17 +19,24 @@ import java.util.Set;
 /** Multi-type adapter: intro block, section headers and selectable service cards. */
 public class ServicesAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    public interface OnServiceClickListener {
+    /** Taps on the list; handled by SelectServicesActivity. */
+    public interface Listener {
         void onServiceClick(@NonNull StreamingService service);
+
+        /** A section's "+ Add All". */
+        void onAddAll(@NonNull List<StreamingService> services);
+
+        /** "+ Add All Your Installed Services". */
+        void onAddInstalled();
     }
 
     private static final Object PAYLOAD_SELECTION = new Object();
 
     private final List<ServiceListItem> items;
-    private final OnServiceClickListener listener;
+    private final Listener listener;
     private Set<String> selectedIds = Collections.emptySet();
 
-    public ServicesAdapter(@NonNull List<ServiceListItem> items, @NonNull OnServiceClickListener listener) {
+    public ServicesAdapter(@NonNull List<ServiceListItem> items, @NonNull Listener listener) {
         this.items = items;
         this.listener = listener;
     }
@@ -58,7 +65,8 @@ public class ServicesAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         LayoutInflater inflater = LayoutInflater.from(parent.getContext());
         switch (viewType) {
             case ServiceListItem.TYPE_INTRO:
-                return new SimpleHolder(inflater.inflate(R.layout.item_services_intro, parent, false));
+                return new IntroHolder(
+                        inflater.inflate(R.layout.item_services_intro, parent, false), listener);
             case ServiceListItem.TYPE_HEADER:
                 return new HeaderHolder(inflater.inflate(R.layout.item_section_header, parent, false));
             case ServiceListItem.TYPE_SERVICE:
@@ -71,7 +79,9 @@ public class ServicesAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         ServiceListItem item = items.get(position);
         if (holder instanceof HeaderHolder) {
-            ((HeaderHolder) holder).title.setText(item.getHeaderTitleRes());
+            HeaderHolder header = (HeaderHolder) holder;
+            header.title.setText(item.getHeaderTitleRes());
+            header.addAll.setOnClickListener(v -> listener.onAddAll(item.getSectionServices()));
         } else if (holder instanceof SelectableRowViewHolder) {
             bindService((SelectableRowViewHolder) holder, item.getService());
         }
@@ -103,19 +113,23 @@ public class ServicesAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         return items.size();
     }
 
-    /** Static content, nothing to bind. */
-    static class SimpleHolder extends RecyclerView.ViewHolder {
-        SimpleHolder(@NonNull View itemView) {
+    /** Static text; only the "installed services" link is tappable. */
+    static class IntroHolder extends RecyclerView.ViewHolder {
+        IntroHolder(@NonNull View itemView, @NonNull Listener listener) {
             super(itemView);
+            itemView.findViewById(R.id.services_add_installed)
+                    .setOnClickListener(v -> listener.onAddInstalled());
         }
     }
 
     static class HeaderHolder extends RecyclerView.ViewHolder {
         final TextView title;
+        final View addAll;
 
         HeaderHolder(@NonNull View itemView) {
             super(itemView);
             title = itemView.findViewById(R.id.section_title);
+            addAll = itemView.findViewById(R.id.section_add_all);
         }
     }
 }

@@ -89,6 +89,9 @@ class DiscoverAdapter extends ListAdapter<DiscoverItem, RecyclerView.ViewHolder>
             case DiscoverItem.TYPE_PROMO:
                 return new PromoHolder(
                         inflater.inflate(R.layout.item_discover_promo_card, parent, false), actions);
+            case DiscoverItem.TYPE_ERROR:
+                return new ErrorHolder(inflater.inflate(R.layout.item_status, parent, false),
+                        actions);
             case DiscoverItem.TYPE_RAIL:
             case DiscoverItem.TYPE_PEOPLE:
             case DiscoverItem.TYPE_SHOWCASES:
@@ -111,6 +114,9 @@ class DiscoverAdapter extends ListAdapter<DiscoverItem, RecyclerView.ViewHolder>
                 break;
             case DiscoverItem.TYPE_PROMO:
                 ((PromoHolder) holder).bind((DiscoverItem.Promo) item);
+                break;
+            case DiscoverItem.TYPE_ERROR:
+                // Static content, nothing to bind.
                 break;
             default:
                 RowHolder row = (RowHolder) holder;
@@ -183,6 +189,16 @@ class DiscoverAdapter extends ListAdapter<DiscoverItem, RecyclerView.ViewHolder>
             icon.setImageResource(item.iconRes);
             title.setText(item.titleRes);
             itemView.setOnClickListener(v -> actions.onLink(item.titleRes));
+        }
+    }
+
+    /** Error message with a Retry button. */
+    static final class ErrorHolder extends RecyclerView.ViewHolder {
+        ErrorHolder(@NonNull View itemView, @NonNull DiscoverActions actions) {
+            super(itemView);
+            itemView.findViewById(R.id.status_progress).setVisibility(View.GONE);
+            ((TextView) itemView.findViewById(R.id.status_message)).setText(R.string.error_load);
+            itemView.findViewById(R.id.status_retry).setOnClickListener(v -> actions.onRetry());
         }
     }
 

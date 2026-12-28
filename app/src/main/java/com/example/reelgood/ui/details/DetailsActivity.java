@@ -42,6 +42,7 @@ import com.example.reelgood.ui.common.PersonRowAdapter;
 import com.example.reelgood.ui.common.PosterAdapter;
 import com.example.reelgood.ui.common.PosterMenu;
 import com.example.reelgood.ui.common.Ratings;
+import com.example.reelgood.ui.common.ServiceApps;
 import com.example.reelgood.ui.common.ServiceBadges;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -319,14 +320,8 @@ public class DetailsActivity extends BaseActivity implements PosterAdapter.Liste
         for (int i = 0; i < seasons.getChildCount(); i++) {
             View row = seasons.getChildAt(i);
             SeasonSummary season = (SeasonSummary) row.getTag();
-            int seen = 0;
-            if (entry != null) {
-                for (int episode = 1; episode <= season.episodeCount; episode++) {
-                    if (entry.isEpisodeWatched(season.number, episode)) {
-                        seen++;
-                    }
-                }
-            }
+            int seen = entry != null
+                    ? Math.min(entry.getWatchedCount(season.number), season.episodeCount) : 0;
             ((TextView) row.findViewById(R.id.season_title)).setText(
                     TextUtils.isEmpty(season.name)
                             ? getString(R.string.details_season_name, season.number)

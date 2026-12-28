@@ -243,6 +243,7 @@ public class SearchPartyActivity extends NavActivity implements PosterAdapter.Li
                     add.run();
                     viewModel.setPlayers(names);
                     tabs.select(0, true);
+                    showTab(0);
                 })
                 .show();
     }
@@ -254,6 +255,7 @@ public class SearchPartyActivity extends NavActivity implements PosterAdapter.Li
             SearchPartyViewModel.Round round = viewModel.getRound().getValue();
             if (round != null && round.phase == SearchPartyViewModel.Phase.DONE) {
                 tabs.select(TAB_MATCHES, true);
+                showTab(TAB_MATCHES);
             } else {
                 viewModel.start();
             }

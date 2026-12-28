@@ -91,6 +91,14 @@ public class RouletteActivity extends NavActivity {
         viewModel.getState().observe(this, this::render);
     }
 
+    @Override
+    protected void onDestroy() {
+        // Leaving mid-spin: without this the wheel would keep starting new turns.
+        turning = false;
+        wheel.animate().setListener(null).cancel();
+        super.onDestroy();
+    }
+
     private void render(@NonNull RouletteViewModel.State state) {
         spin.setEnabled(state.phase != RouletteViewModel.Phase.SPINNING);
         spin.setText(state.phase == RouletteViewModel.Phase.RESULT

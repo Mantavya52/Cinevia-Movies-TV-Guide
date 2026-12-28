@@ -81,4 +81,11 @@
     <color name="rg_party_end">#6B1FB5</color>
     <color name="rg_translucent_button">#33FFFFFF</color>
     <color name="rg_dislike">#E25A5A</color>
+
+    <!-- Cinevia brand (sampled from the logo) -->
+    <color name="cinevia_navy">#0B0B1E</color>
+    <color name="cinevia_navy_light">#1E2040</color>
+    <color name="cinevia_maroon">#33041F</color>
+    <color name="cinevia_magenta">#F0148C</color>
+    <color name="cinevia_orange">#FF9A1F</color>
 </resources>

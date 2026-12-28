@@ -23,4 +23,11 @@
     </style>
 
     <style name="Theme.ReelGood" parent="Base.Theme.ReelGood" />
+
+    <!-- Splash: the brand background shows from the first frame. -->
+    <style name="Base.Theme.ReelGood.Splash" parent="Theme.ReelGood">
+        <item name="android:windowBackground">@drawable/bg_splash</item>
+    </style>
+
+    <style name="Theme.ReelGood.Splash" parent="Base.Theme.ReelGood.Splash" />
 </resources>

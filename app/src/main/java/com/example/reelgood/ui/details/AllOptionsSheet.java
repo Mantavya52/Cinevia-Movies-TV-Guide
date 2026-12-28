@@ -16,6 +16,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.reelgood.R;
 import com.example.reelgood.data.model.MediaDetails;
 import com.example.reelgood.data.model.WatchOption;
+import com.example.reelgood.ui.common.ServiceApps;
 import com.example.reelgood.ui.common.ServiceBadges;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;

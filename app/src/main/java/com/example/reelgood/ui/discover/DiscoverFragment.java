@@ -32,6 +32,8 @@ import com.example.reelgood.ui.common.PosterMenu;
  */
 public class DiscoverFragment extends Fragment implements DiscoverActions {
 
+    private DiscoverViewModel viewModel;
+
     public DiscoverFragment() {
         super(R.layout.fragment_discover);
     }
@@ -40,7 +42,7 @@ public class DiscoverFragment extends Fragment implements DiscoverActions {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        DiscoverViewModel viewModel = new ViewModelProvider(this).get(DiscoverViewModel.class);
+        viewModel = new ViewModelProvider(this).get(DiscoverViewModel.class);
 
         view.findViewById(R.id.discover_search_bar)
                 .setOnClickListener(v -> Navigator.search(requireContext()));
@@ -133,5 +135,10 @@ public class DiscoverFragment extends Fragment implements DiscoverActions {
         } else {
             Navigator.roulette(requireContext());
         }
+    }
+
+    @Override
+    public void onRetry() {
+        viewModel.retry();
     }
 }

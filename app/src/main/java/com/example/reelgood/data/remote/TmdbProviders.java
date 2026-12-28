@@ -30,7 +30,7 @@ public final class TmdbProviders {
         // Popular / subscription
         map("Netflix", 8, 175);
         map("Netflix with Ads", 1796);
-        map("Prime Video", 9, 2100);
+        map("Prime Video", 9, 119, 2100); // 119: AU, CA, NZ, ...
         map("Hulu", 15);
         map("Disney+", 337);
         map("HBO MAX", 1899, 1825);

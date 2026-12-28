@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Animated Cinevia logo. The ribbon and play triangle are separate images of the same size,
+    so they line up when stacked and can move on their own. Sparks are drawn behind them.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:background="@drawable/bg_splash"
+    tools:ignore="MergeRootFrame"
+    tools:context=".ui.splash.SplashActivity">
+
+    <com.example.reelgood.ui.splash.SparksView
+        android:id="@+id/splash_sparks"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
+
+    <RelativeLayout
+        android:id="@+id/splash_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false">
+
+        <LinearLayout
+            android:id="@+id/splash_brand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:clipChildren="false"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/splash_logo"
+                android:layout_width="@dimen/splash_logo_size"
+                android:layout_height="@dimen/splash_logo_size"
+                android:clipChildren="false"
+                android:contentDescription="@string/cd_splash_logo">
+
+                <ImageView
+                    android:id="@+id/splash_mark"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/splash_mark" />
+
+                <ImageView
+                    android:id="@+id/splash_play"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/splash_play" />
+            </FrameLayout>
+
+            <ImageView
+                android:id="@+id/splash_wordmark"
+                android:layout_width="@dimen/splash_wordmark_width"
+                android:layout_height="@dimen/splash_wordmark_height"
+                android:layout_marginTop="@dimen/space_s"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/splash_wordmark" />
+
+            <TextView
+                android:id="@+id/splash_tagline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/splash_tagline"
+                android:textAppearance="@style/TextAppearance.ReelGood.SplashTagline" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/splash_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:layout_marginBottom="@dimen/splash_hint_margin_bottom"
+            android:text="@string/splash_hint"
+            android:textAppearance="@style/TextAppearance.ReelGood.SplashHint" />
+    </RelativeLayout>
+</FrameLayout>

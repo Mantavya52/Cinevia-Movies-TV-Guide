@@ -177,10 +177,15 @@ public final class DetailsRepository {
         return anyTrailer != null ? anyTrailer : teaser;
     }
 
-    /** Directors and writers first (jobs joined, each person once), then the cast. */
+    /** Creators, directors and writers first (jobs joined, each person once), then the cast. */
     private static List<CreditPerson> credits(TmdbDetails details) {
         Map<Integer, List<String>> jobs = new LinkedHashMap<>();
         Map<Integer, TmdbDetails.CrewMember> crew = new LinkedHashMap<>();
+        for (TmdbDetails.CrewMember member : details.getCreators()) {
+            if (member.getName() != null) {
+                addJob(jobs, crew, member, "Creator");
+            }
+        }
         for (TmdbDetails.CrewMember member : details.getCrew()) {
             String job = member.getJob();
             if (member.getName() == null
@@ -188,15 +193,7 @@ public final class DetailsRepository {
                     || "Writer".equals(job) || "Creator".equals(job))) {
                 continue;
             }
-            crew.put(member.getId(), member);
-            List<String> list = jobs.get(member.getId());
-            if (list == null) {
-                list = new ArrayList<>();
-                jobs.put(member.getId(), list);
-            }
-            if (!list.contains(job)) {
-                list.add(job);
-            }
+            addJob(jobs, crew, member, job);
         }
         List<CreditPerson> people = new ArrayList<>();
         for (TmdbDetails.CrewMember member : crew.values()) {
@@ -213,6 +210,20 @@ public final class DetailsRepository {
             cast++;
         }
         return people;
+    }
+
+    private static void addJob(Map<Integer, List<String>> jobs,
+                               Map<Integer, TmdbDetails.CrewMember> crew,
+                               TmdbDetails.CrewMember member, String job) {
+        List<String> list = jobs.get(member.getId());
+        if (list == null) {
+            list = new ArrayList<>();
+            jobs.put(member.getId(), list);
+            crew.put(member.getId(), member);
+        }
+        if (!list.contains(job)) {
+            list.add(job);
+        }
     }
 
     @Nullable

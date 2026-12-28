@@ -206,4 +206,18 @@
         <item name="android:maxLines">1</item>
         <item name="android:importantForAutofill">no</item>
     </style>
+
+    <!-- Splash -->
+    <style name="TextAppearance.ReelGood.SplashTagline" parent="">
+        <item name="android:fontFamily">@font/figtree_medium</item>
+        <item name="android:textSize">@dimen/text_splash_tagline</item>
+        <item name="android:textColor">@color/rg_text_caption</item>
+        <item name="android:letterSpacing">0.2</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.SplashHint" parent="">
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:textSize">@dimen/text_splash_hint</item>
+        <item name="android:textColor">@color/rg_text_secondary</item>
+    </style>
 </resources>

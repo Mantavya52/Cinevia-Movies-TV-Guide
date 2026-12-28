@@ -99,8 +99,7 @@ public final class WatchNextRepository {
 
             EpisodeInfo next = nextUnwatched(show, entry);
             if (next != null && (!onlyOnServices || onServices)) {
-                continueWatching.add(new EpisodeCard(item, withDetails(show.getId(), next),
-                        service));
+                continueWatching.add(new EpisodeCard(item, next, service));
             }
             EpisodeInfo upcoming = upcoming(show.getNextEpisodeToAir());
             if (upcoming != null) {
@@ -118,10 +117,11 @@ public final class WatchNextRepository {
 
     /**
      * The first aired episode the user hasn't marked seen, in season order (specials skipped).
+     * Uses each season's real episode numbers: some shows (One Piece) don't restart at 1.
      * Null when they're caught up or nothing has aired.
      */
     @Nullable
-    static EpisodeInfo nextUnwatched(@NonNull TmdbDetails show, @NonNull LibraryEntry entry) {
+    private EpisodeInfo nextUnwatched(@NonNull TmdbDetails show, @NonNull LibraryEntry entry) {
         TmdbDetails.Episode last = show.getLastEpisodeToAir();
         if (last == null) {
             return null;
@@ -130,32 +130,54 @@ public final class WatchNextRepository {
         Collections.sort(seasons, Comparator.comparingInt(TmdbDetails.Season::getSeasonNumber));
         for (TmdbDetails.Season season : seasons) {
             int number = season.getSeasonNumber();
-            if (number <= 0 || number > last.getSeasonNumber()) {
+            if (number <= 0 || number > last.getSeasonNumber()
+                    || entry.getWatchedCount(number) >= season.getEpisodeCount()) {
                 continue;
             }
-            int aired = number == last.getSeasonNumber() ? last.getEpisodeNumber()
-                    : season.getEpisodeCount();
-            for (int episode = 1; episode <= aired; episode++) {
-                if (!entry.isEpisodeWatched(number, episode)) {
-                    return new EpisodeInfo(number, episode, null, null, null, null);
+            boolean lastSeason = number == last.getSeasonNumber();
+            EpisodeInfo next;
+            try {
+                next = null;
+                for (EpisodeInfo episode : details.fetchSeason(show.getId(), number)) {
+                    if ((!lastSeason || episode.number <= last.getEpisodeNumber())
+                            && !entry.isEpisodeWatched(number, episode.number)) {
+                        next = episode;
+                        break;
+                    }
                 }
+            } catch (IOException e) {
+                return guessNext(seasons, season, last, entry);
+            }
+            if (next != null) {
+                return next;
             }
         }
         return null;
     }
 
-    /** Adds the episode's name, date and still from its season, when TMDB has them. */
-    private EpisodeInfo withDetails(int tvId, EpisodeInfo episode) {
-        try {
-            for (EpisodeInfo info : details.fetchSeason(tvId, episode.season)) {
-                if (info.number == episode.number) {
-                    return info;
-                }
+    /**
+     * When a season can't be loaded the card still shows "S1 E5" without the name, but only
+     * for shows whose seasons start at episode 1; otherwise the number would be made up.
+     */
+    @Nullable
+    private static EpisodeInfo guessNext(List<TmdbDetails.Season> seasons,
+                                         TmdbDetails.Season season, TmdbDetails.Episode last,
+                                         LibraryEntry entry) {
+        for (TmdbDetails.Season other : seasons) {
+            if (other.getSeasonNumber() == last.getSeasonNumber()
+                    && last.getEpisodeNumber() > other.getEpisodeCount()) {
+                return null;
             }
-        } catch (IOException ignored) {
-            // The card still shows "S1 E5" without the name.
         }
-        return episode;
+        int number = season.getSeasonNumber();
+        int aired = number == last.getSeasonNumber() ? last.getEpisodeNumber()
+                : season.getEpisodeCount();
+        for (int episode = 1; episode <= aired; episode++) {
+            if (!entry.isEpisodeWatched(number, episode)) {
+                return new EpisodeInfo(number, episode, null, null, null, null);
+            }
+        }
+        return null;
     }
 
     /** The announced next episode, unless TMDB still lists one that has already aired. */

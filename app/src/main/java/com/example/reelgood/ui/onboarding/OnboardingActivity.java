@@ -17,9 +17,9 @@ import com.example.reelgood.ui.country.SelectCountryActivity;
 import com.example.reelgood.ui.main.MainActivity;
 
 /**
- * First screen of the app: 4 intro pages (one Fragment each) in a vertical ViewPager2.
+ * First screen for new users: 4 intro pages (one Fragment each) in a vertical ViewPager2.
  * Users move with the "Next" button or by swiping up/down. The last page swaps "Next" for
- * "Let's Go" (-> Select Country) and "Login". Once onboarding is done it opens home directly.
+ * "Let's Go" (-> Select Country). Once onboarding is done it opens home directly.
  */
 public class OnboardingActivity extends BaseActivity {
 
@@ -28,7 +28,6 @@ public class OnboardingActivity extends BaseActivity {
     private PageIndicatorView dots;
     private View nextButton;
     private View letsGoButton;
-    private View loginButton;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -46,7 +45,6 @@ public class OnboardingActivity extends BaseActivity {
         dots = findViewById(R.id.intro_dots);
         nextButton = findViewById(R.id.intro_btn_next);
         letsGoButton = findViewById(R.id.intro_btn_lets_go);
-        loginButton = findViewById(R.id.intro_btn_login);
 
         setUpPager();
         setUpButtons();
@@ -75,8 +73,6 @@ public class OnboardingActivity extends BaseActivity {
     private void setUpButtons() {
         nextButton.setOnClickListener(v -> pager.setCurrentItem(pager.getCurrentItem() + 1, true));
         letsGoButton.setOnClickListener(v -> startActivity(new Intent(this, SelectCountryActivity.class)));
-        // Login has no screen yet (agreed for the UI phase); the link is shown but does nothing.
-        loginButton.setOnClickListener(v -> { });
     }
 
     /** Back on pages 2-4 goes to the previous page instead of closing the app. */
@@ -95,14 +91,12 @@ public class OnboardingActivity extends BaseActivity {
         });
     }
 
-    /** Cross-fades between "Next" and "Let's Go + Login". */
+    /** Cross-fades between "Next" and "Let's Go". */
     private void showLastPageButtons(boolean lastPage) {
         if (lastPage) {
             ViewAnimations.crossFade(letsGoButton, nextButton);
-            ViewAnimations.fadeIn(loginButton);
         } else {
             ViewAnimations.crossFade(nextButton, letsGoButton);
-            ViewAnimations.fadeOut(loginButton);
         }
     }
 }

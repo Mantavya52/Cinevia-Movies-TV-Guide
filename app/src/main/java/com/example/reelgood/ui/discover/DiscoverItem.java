@@ -28,6 +28,7 @@ public abstract class DiscoverItem {
     public static final int TYPE_SHOWCASES = 4;
     public static final int TYPE_COLLECTIONS = 5;
     public static final int TYPE_PROMO = 6;
+    public static final int TYPE_ERROR = 7;
 
     private DiscoverItem() {
     }
@@ -276,6 +277,25 @@ public abstract class DiscoverItem {
                     && titleRes == ((Promo) other).titleRes
                     && bodyRes == ((Promo) other).bodyRes
                     && buttonRes == ((Promo) other).buttonRes;
+        }
+    }
+
+    /** "Couldn't load" message with Retry, shown where the first failed section would be. */
+    public static final class LoadError extends DiscoverItem {
+        @Override
+        public int getType() {
+            return TYPE_ERROR;
+        }
+
+        @NonNull
+        @Override
+        public String getKey() {
+            return "error";
+        }
+
+        @Override
+        public boolean hasSameContent(@NonNull DiscoverItem other) {
+            return other instanceof LoadError;
         }
     }
 }

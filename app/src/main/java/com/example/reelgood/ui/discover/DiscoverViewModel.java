@@ -27,7 +27,7 @@ import java.util.Map;
 /**
  * Builds the Discover sections, in the same order as the reference app, and loads their
  * content from TMDB. Every section loads on its own: it shows placeholders until its data
- * arrives, and is left out if it fails or comes back empty.
+ * arrives, and is left out if it comes back empty. If any fail, one error with Retry shows.
  */
 public class DiscoverViewModel extends ViewModel {
 
@@ -40,6 +40,8 @@ public class DiscoverViewModel extends ViewModel {
     private DiscoverItem.ServicesHeader header;
     /** Showcase cards with empty poster slots, shown while their titles load. */
     private List<ServiceShowcase> showcasePlaceholders = Collections.emptyList();
+    private List<StreamingService> showcaseServices = Collections.emptyList();
+    private String region = "";
     /** Bumped on every reload; answers for an older load are dropped. */
     private int generation;
     /** Country / services version the sections were loaded for. */
@@ -66,33 +68,62 @@ public class DiscoverViewModel extends ViewModel {
         }
         loadedVersion = selectionVersion;
         generation++;
-        people = Section.loading();
-        showcases = Section.loading();
         List<StreamingService> selectedServices = repository.getSelectedServices();
         Country country = repository.getSelectedCountry();
         header = new DiscoverItem.ServicesHeader(selectedServices, country);
 
-        List<StreamingService> showcaseServices = repository.getShowcaseServices(selectedServices);
+        showcaseServices = repository.getShowcaseServices(selectedServices);
         List<ServiceShowcase> placeholders = new ArrayList<>();
         for (StreamingService service : showcaseServices) {
             placeholders.add(new ServiceShowcase(service, Collections.emptyList()));
         }
         showcasePlaceholders = Collections.unmodifiableList(placeholders);
 
-        String region = country.getCode();
+        region = country.getCode();
         for (DiscoverRail rail : DiscoverRail.values()) {
-            rails.put(rail, Section.loading());
-            repository.loadRail(rail, region, store(section -> rails.put(rail, section)));
+            loadRail(rail);
         }
-        repository.loadPopularPeople(store(section -> people = section));
-        if (showcaseServices.isEmpty()) {
-            showcases = Section.loaded(Collections.emptyList());
-        } else {
-            repository.loadServiceShowcases(showcaseServices, region,
-                    store(section -> showcases = section));
-        }
+        loadPeople();
+        loadShowcases();
 
         publish();
+    }
+
+    /** Loads only the sections that failed again, e.g. once the phone is back online. */
+    public void retry() {
+        for (DiscoverRail rail : DiscoverRail.values()) {
+            Section<MediaItem> section = rails.get(rail);
+            if (section != null && section.isFailed()) {
+                loadRail(rail);
+            }
+        }
+        if (people.isFailed()) {
+            loadPeople();
+        }
+        if (showcases.isFailed()) {
+            loadShowcases();
+        }
+        publish();
+    }
+
+    private void loadRail(DiscoverRail rail) {
+        rails.put(rail, Section.loading());
+        repository.loadRail(rail, region, store(section -> rails.put(rail, section)));
+    }
+
+    private void loadPeople() {
+        people = Section.loading();
+        repository.loadPopularPeople(store(section -> people = section));
+    }
+
+    private void loadShowcases() {
+        if (showcaseServices.isEmpty()) {
+            showcases = Section.loaded(Collections.emptyList());
+            return;
+        }
+        showcases = Section.loading();
+        repository.loadServiceShowcases(showcaseServices, region,
+                store(section -> showcases = section));
     }
 
     @NonNull
@@ -155,6 +186,8 @@ public class DiscoverViewModel extends ViewModel {
                     Collections.emptyList(), true));
         } else if (people.hasItems()) {
             list.add(new DiscoverItem.People(R.string.discover_popular_people, people.data, false));
+        } else if (people.isFailed()) {
+            addError(list);
         }
 
         if (showcases.isLoading()) {
@@ -163,6 +196,8 @@ public class DiscoverViewModel extends ViewModel {
         } else if (showcases.hasItems()) {
             list.add(new DiscoverItem.Showcases(R.string.discover_browse_by_service,
                     showcases.data, false));
+        } else if (showcases.isFailed()) {
+            addError(list);
         }
 
         list.add(collections);
@@ -182,7 +217,19 @@ public class DiscoverViewModel extends ViewModel {
             list.add(new DiscoverItem.Rail(rail, Collections.emptyList(), true));
         } else if (section.hasItems()) {
             list.add(new DiscoverItem.Rail(rail, section.data, false));
+        } else if (section.isFailed()) {
+            addError(list);
         }
+    }
+
+    /** One error for the whole list, in the place of the first section that failed. */
+    private static void addError(List<DiscoverItem> list) {
+        for (DiscoverItem item : list) {
+            if (item.getType() == DiscoverItem.TYPE_ERROR) {
+                return;
+            }
+        }
+        list.add(new DiscoverItem.LoadError());
     }
 
     /** Load state of one section's list. */
@@ -213,6 +260,10 @@ public class DiscoverViewModel extends ViewModel {
 
         boolean isLoading() {
             return state == State.LOADING;
+        }
+
+        boolean isFailed() {
+            return state == State.FAILED;
         }
 
         boolean hasItems() {

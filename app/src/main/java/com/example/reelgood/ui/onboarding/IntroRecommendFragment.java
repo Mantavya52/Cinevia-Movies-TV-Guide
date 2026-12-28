@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 
 import com.example.reelgood.R;
 
-/** Intro page 4 – "Recommendations, ratings & more!" (last page, shows Let's Go + Login). */
+/** Intro page 4 – "Recommendations, ratings & more!" (last page, shows Let's Go). */
 public class IntroRecommendFragment extends BaseIntroFragment {
 
     private static final long THUMB_DELAY = 350L;

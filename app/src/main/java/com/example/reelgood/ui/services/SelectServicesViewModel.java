@@ -35,6 +35,18 @@ public class SelectServicesViewModel extends ViewModel {
         return items;
     }
 
+    /** Every listed service in list order; one in several sections appears several times. */
+    @NonNull
+    public List<StreamingService> getServices() {
+        List<StreamingService> services = new ArrayList<>();
+        for (ServiceListItem item : items) {
+            if (item.getService() != null) {
+                services.add(item.getService());
+            }
+        }
+        return services;
+    }
+
     @NonNull
     public LiveData<Set<String>> getSelectedIds() {
         return selectedIds;
@@ -57,11 +69,23 @@ public class SelectServicesViewModel extends ViewModel {
         selectedIds.setValue(Collections.unmodifiableSet(updated));
     }
 
+    /** Picks all of {@code services}, keeping what is already picked. */
+    public void addAll(@NonNull List<StreamingService> services) {
+        Set<String> current = selectedIds.getValue();
+        Set<String> updated = current == null ? new HashSet<>() : new HashSet<>(current);
+        for (StreamingService service : services) {
+            updated.add(service.getId());
+        }
+        if (!updated.equals(current)) {
+            selectedIds.setValue(Collections.unmodifiableSet(updated));
+        }
+    }
+
     private static List<ServiceListItem> buildItems(List<ServiceSection> sections) {
         List<ServiceListItem> list = new ArrayList<>();
         list.add(ServiceListItem.intro());
         for (ServiceSection section : sections) {
-            list.add(ServiceListItem.header(section.getTitleRes()));
+            list.add(ServiceListItem.header(section.getTitleRes(), section.getServices()));
             for (StreamingService service : section.getServices()) {
                 list.add(ServiceListItem.service(service));
             }

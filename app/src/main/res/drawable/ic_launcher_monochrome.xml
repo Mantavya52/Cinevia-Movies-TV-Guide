@@ -1,0 +1,16 @@
+<!-- One-colour Cinevia mark for themed icons (Android 13+): the "C" ribbon and play triangle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M70,43L50,32C44,29 37,33 37,40V68C37,75 44,79 50,76L70,65"
+        android:strokeWidth="9"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M51,47.5C51,46 52.6,45.1 53.9,45.9L63.6,52.3C64.8,53.1 64.8,54.9 63.6,55.7L53.9,62.1C52.6,62.9 51,62 51,60.5Z" />
+</vector>

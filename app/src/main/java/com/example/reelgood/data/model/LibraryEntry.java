@@ -178,6 +178,17 @@ public final class LibraryEntry {
                 && watchedEpisodes.contains(EpisodeInfo.keyOf(season, episode));
     }
 
+    /** How many episodes of a season are marked seen. */
+    public int getWatchedCount(int season) {
+        int count = 0;
+        for (String episodeKey : getWatchedEpisodes()) {
+            if (episodeKey.startsWith(season + ":")) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     public void setEpisodeWatched(int season, int episode, boolean watched) {
         if (watchedEpisodes == null) {
             watchedEpisodes = new HashSet<>();

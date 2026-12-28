@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -13,13 +14,16 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.reelgood.R;
 import com.example.reelgood.data.local.UserPreferences;
+import com.example.reelgood.data.model.StreamingService;
 import com.example.reelgood.data.repository.SelectionRepository;
 import com.example.reelgood.ui.base.BaseActivity;
+import com.example.reelgood.ui.common.ServiceApps;
 import com.example.reelgood.ui.common.ToolbarController;
 import com.example.reelgood.ui.common.ViewAnimations;
 import com.example.reelgood.ui.main.MainActivity;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -28,7 +32,7 @@ import java.util.Set;
  * country screen. Opened from Settings or Discover (edit mode) it starts with the saved picks,
  * and "Done" saves and goes back.
  */
-public class SelectServicesActivity extends BaseActivity {
+public class SelectServicesActivity extends BaseActivity implements ServicesAdapter.Listener {
 
     private static final String EXTRA_EDIT = "edit";
 
@@ -69,8 +73,26 @@ public class SelectServicesActivity extends BaseActivity {
     private void setUpList() {
         RecyclerView list = findViewById(R.id.services_list);
         list.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new ServicesAdapter(viewModel.getItems(), viewModel::toggle);
+        adapter = new ServicesAdapter(viewModel.getItems(), this);
         list.setAdapter(adapter);
+    }
+
+    @Override
+    public void onServiceClick(@NonNull StreamingService service) {
+        viewModel.toggle(service);
+    }
+
+    @Override
+    public void onAddAll(@NonNull List<StreamingService> services) {
+        viewModel.addAll(services);
+    }
+
+    @Override
+    public void onAddInstalled() {
+        List<StreamingService> installed = ServiceApps.installed(this, viewModel.getServices());
+        viewModel.addAll(installed);
+        Toast.makeText(this, installed.isEmpty() ? R.string.select_services_none_installed
+                : R.string.select_services_installed_added, Toast.LENGTH_SHORT).show();
     }
 
     private void render(@NonNull Set<String> selectedIds) {

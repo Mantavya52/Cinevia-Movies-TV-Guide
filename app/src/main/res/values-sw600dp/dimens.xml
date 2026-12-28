@@ -26,7 +26,6 @@
     <dimen name="intro_title_margin_end">120dp</dimen>
     <dimen name="intro_body_margin_end">200dp</dimen>
     <dimen name="intro_body_margin_top">28dp</dimen>
-    <dimen name="intro_login_margin_start">64dp</dimen>
     <dimen name="intro_dot_size">16dp</dimen>
     <dimen name="intro_dot_gap">20dp</dimen>
     <dimen name="intro_dots_margin_end">32dp</dimen>
@@ -92,4 +91,13 @@
     <dimen name="collection_card_half_width">100dp</dimen>
     <dimen name="collection_card_height">150dp</dimen>
     <dimen name="text_collection_title">25sp</dimen>
+
+    <!-- Splash -->
+    <dimen name="splash_logo_size">260dp</dimen>
+    <dimen name="splash_wordmark_width">328dp</dimen>
+    <dimen name="splash_wordmark_height">90dp</dimen>
+    <dimen name="splash_hint_margin_bottom">56dp</dimen>
+    <dimen name="splash_glow_radius">340dp</dimen>
+    <dimen name="text_splash_tagline">18sp</dimen>
+    <dimen name="text_splash_hint">18sp</dimen>
 </resources>

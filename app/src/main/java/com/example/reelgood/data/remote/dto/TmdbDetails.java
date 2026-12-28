@@ -53,6 +53,9 @@ public final class TmdbDetails {
     private Episode lastEpisodeToAir;
     @SerializedName("next_episode_to_air")
     private Episode nextEpisodeToAir;
+    /** Creators of a TV show; TMDB leaves them out of the crew list. */
+    @SerializedName("created_by")
+    private List<CrewMember> createdBy;
     @SerializedName("credits")
     private Credits credits;
     @SerializedName("watch/providers")
@@ -155,6 +158,11 @@ public final class TmdbDetails {
     @NonNull
     public List<CastMember> getCast() {
         return credits != null ? orEmpty(credits.cast) : Collections.emptyList();
+    }
+
+    @NonNull
+    public List<CrewMember> getCreators() {
+        return orEmpty(createdBy);
     }
 
     @NonNull

@@ -186,8 +186,11 @@ public class SearchViewModel extends ViewModel {
         }
 
         Results<T> snapshot() {
+            // Before the first page arrives (also during the typing pause) nothing is known yet,
+            // so it counts as loading instead of "No results".
+            boolean waiting = page == 0 && !failed && !query.isEmpty();
             return new Results<>(query, Collections.unmodifiableList(new ArrayList<>(items)),
-                    loading, failed);
+                    loading || waiting, failed);
         }
 
         LoadCallback<PageResult<T>> callback(String forQuery, Runnable publish) {

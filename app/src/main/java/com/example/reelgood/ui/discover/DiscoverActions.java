@@ -31,4 +31,7 @@ interface DiscoverActions extends PosterAdapter.Listener {
 
     /** The Search Party or Roulette card's button. */
     void onPromo(@StringRes int titleRes, @NonNull View button);
+
+    /** Loads the sections that failed again. */
+    void onRetry();
 }
