@@ -10,6 +10,7 @@
         android:layout_marginStart="@dimen/art_track_frame_x" />
 
     <ImageView
+        android:id="@+id/art_poster"
         style="@style/Widget.ReelGood.PosterPlaceholder"
         android:importantForAccessibility="no"
         android:layout_width="@dimen/art_track_poster_width"

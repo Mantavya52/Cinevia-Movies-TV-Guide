@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Discover movies": a fan of cards that shuffles when tapped. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/welcome_margin"
+        android:paddingEnd="@dimen/welcome_margin"
+        android:paddingBottom="@dimen/space_l">
+
+        <FrameLayout
+            android:id="@+id/discover_art"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/welcome_art_height"
+            android:background="@drawable/bg_welcome_glow"
+            android:clipChildren="false"
+            android:contentDescription="@string/cd_welcome_cards">
+
+            <ImageView
+                android:id="@+id/discover_card_left"
+                android:layout_width="@dimen/welcome_art_card_width"
+                android:layout_height="@dimen/welcome_art_card_height"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/art_welcome_card_side" />
+
+            <ImageView
+                android:id="@+id/discover_card_right"
+                android:layout_width="@dimen/welcome_art_card_width"
+                android:layout_height="@dimen/welcome_art_card_height"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/art_welcome_card_side" />
+
+            <ImageView
+                android:id="@+id/discover_card_main"
+                android:layout_width="@dimen/welcome_art_card_width"
+                android:layout_height="@dimen/welcome_art_card_height"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/art_welcome_card_main" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/welcome_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:accessibilityHeading="true"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.ReelGood.WelcomeTitle"
+            tools:targetApi="28"
+            tools:text="@string/welcome_genres_title" />
+
+        <TextView
+            android:id="@+id/welcome_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.ReelGood.IntroBody"
+            tools:text="@string/welcome_genres_body" />
+    </LinearLayout>
+</ScrollView>

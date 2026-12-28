@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="welcome_margin">72dp</dimen>
+    <dimen name="welcome_gap">18dp</dimen>
+    <dimen name="welcome_button_height">60dp</dimen>
+    <dimen name="welcome_icon">34dp</dimen>
+    <dimen name="welcome_icon_box_size">68dp</dimen>
+    <dimen name="welcome_card_padding">26dp</dimen>
+    <dimen name="welcome_date_height">240dp</dimen>
+    <dimen name="welcome_art_height">400dp</dimen>
+    <dimen name="welcome_art_card_width">188dp</dimen>
+    <dimen name="welcome_art_card_height">274dp</dimen>
+    <dimen name="welcome_art_fan">110dp</dimen>
+    <dimen name="welcome_logo">220dp</dimen>
+    <dimen name="text_welcome_title">38sp</dimen>
+</resources>

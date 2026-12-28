@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sizes, colours and styles used only by the 13 welcome screens. -->
+<resources>
+    <color name="welcome_icon_box">#1FFFFFFF</color>
+    <color name="welcome_glow">#667500DD</color>
+
+    <dimen name="welcome_margin">16dp</dimen>
+    <dimen name="welcome_radius">14dp</dimen>
+    <dimen name="welcome_stroke">1dp</dimen>
+    <dimen name="welcome_gap">12dp</dimen>
+    <dimen name="welcome_button_height">52dp</dimen>
+    <dimen name="welcome_icon">26dp</dimen>
+    <dimen name="welcome_icon_box_size">52dp</dimen>
+    <dimen name="welcome_card_padding">18dp</dimen>
+    <dimen name="welcome_date_height">190dp</dimen>
+    <dimen name="welcome_art_height">280dp</dimen>
+    <dimen name="welcome_art_card_width">132dp</dimen>
+    <dimen name="welcome_art_card_height">192dp</dimen>
+    <dimen name="welcome_art_fan">70dp</dimen>
+    <dimen name="welcome_logo">150dp</dimen>
+    <dimen name="text_welcome_title">27sp</dimen>
+
+    <style name="TextAppearance.ReelGood.WelcomeTitle" parent="TextAppearance.ReelGood.IntroTitle">
+        <item name="android:textSize">@dimen/text_welcome_title</item>
+    </style>
+
+    <style name="TextAppearance.ReelGood.WelcomeSubtitle" parent="TextAppearance.ReelGood.RowSubtitle">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/welcome_subtitle_text</item>
+    </style>
+
+    <!-- Tappable answer -->
+    <style name="Widget.ReelGood.WelcomeOption" parent="">
+        <item name="android:background">@drawable/bg_welcome_option</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Date wheels: white numbers, green lines. -->
+    <style name="ThemeOverlay.ReelGood.DateWheel" parent="">
+        <item name="colorControlNormal">@color/rg_green</item>
+        <item name="android:colorControlNormal">@color/rg_green</item>
+        <item name="android:textColorPrimary">@color/rg_text_primary</item>
+    </style>
+</resources>

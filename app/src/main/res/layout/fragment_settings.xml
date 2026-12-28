@@ -133,18 +133,25 @@
                 android:text="@string/settings_more" />
 
             <TextView
-                android:id="@+id/settings_feedback"
+                android:id="@+id/settings_share"
                 style="@style/Widget.ReelGood.Button.Secondary"
                 android:layout_width="match_parent"
                 android:layout_marginTop="@dimen/settings_section_inner_gap"
-                android:text="@string/settings_send_feedback" />
+                android:text="@string/settings_share_app" />
 
             <TextView
-                android:id="@+id/settings_review"
+                android:id="@+id/settings_rate"
                 style="@style/Widget.ReelGood.Button.Secondary"
                 android:layout_width="match_parent"
                 android:layout_marginTop="@dimen/space_m"
-                android:text="@string/settings_leave_review" />
+                android:text="@string/settings_rate_us" />
+
+            <TextView
+                android:id="@+id/settings_privacy"
+                style="@style/Widget.ReelGood.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/settings_privacy_policy" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -152,7 +159,7 @@
                 android:layout_marginTop="@dimen/settings_section_gap"
                 android:gravity="center"
                 android:lineSpacingMultiplier="1.15"
-                android:text="@string/settings_attribution"
+                android:text="@string/settings_version"
                 android:textColor="@color/rg_text_secondary"
                 android:textSize="@dimen/text_footer" />
         </LinearLayout>

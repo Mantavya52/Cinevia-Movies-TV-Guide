@@ -19,7 +19,7 @@ import com.example.reelgood.R;
 import com.example.reelgood.data.local.UserPreferences;
 import com.example.reelgood.ui.base.BaseActivity;
 import com.example.reelgood.ui.main.MainActivity;
-import com.example.reelgood.ui.onboarding.OnboardingActivity;
+import com.example.reelgood.ui.welcome.WelcomeActivity;
 
 /**
  * Animated, touchable logo shown when the app starts. Dragging tilts the logo and leaves
@@ -208,7 +208,7 @@ public class SplashActivity extends BaseActivity {
 
     // endregion
 
-    /** Home when onboarding is done, else the intro pages. */
+    /** Home when onboarding is done, else the welcome screens. */
     private void openApp() {
         if (opened || isFinishing()) {
             return;
@@ -216,7 +216,7 @@ public class SplashActivity extends BaseActivity {
         opened = true;
         handler.removeCallbacksAndMessages(null);
         Class<?> next = UserPreferences.getInstance().isOnboarded()
-                ? MainActivity.class : OnboardingActivity.class;
+                ? MainActivity.class : WelcomeActivity.class;
         startActivity(new Intent(this, next), ActivityOptions.makeCustomAnimation(this,
                 android.R.anim.fade_in, android.R.anim.fade_out).toBundle());
         finish();

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the 13 welcome screens. Answers are never saved, so no text promises otherwise. -->
+<resources>
+    <string name="welcome_continue">Continue</string>
+    <string name="welcome_get_started">Get Started</string>
+    <plurals name="welcome_pick_more">
+        <item quantity="one">Pick %1$d to continue</item>
+        <item quantity="other">Pick %1$d to continue</item>
+    </plurals>
+    <string name="welcome_not_saved">Just to say hello. Your answer is not saved or shared.</string>
+
+    <string name="welcome_language_title">Which languages do you watch in?</string>
+    <string name="welcome_language_body">Pick as many as you like.</string>
+    <string-array name="welcome_languages">
+        <item>English</item>
+        <item>Hindi</item>
+        <item>Tamil</item>
+        <item>Telugu</item>
+        <item>Malayalam</item>
+        <item>Kannada</item>
+        <item>Bengali</item>
+        <item>Marathi</item>
+        <item>Spanish</item>
+        <item>French</item>
+        <item>Arabic</item>
+        <item>Portuguese</item>
+        <item>German</item>
+        <item>Korean</item>
+        <item>Japanese</item>
+    </string-array>
+    <string-array name="welcome_languages_native" translatable="false">
+        <item>English</item>
+        <item>हिन्दी</item>
+        <item>தமிழ்</item>
+        <item>తెలుగు</item>
+        <item>മലയാളം</item>
+        <item>ಕನ್ನಡ</item>
+        <item>বাংলা</item>
+        <item>मराठी</item>
+        <item>Español</item>
+        <item>Français</item>
+        <item>العربية</item>
+        <item>Português</item>
+        <item>Deutsch</item>
+        <item>한국어</item>
+        <item>日本語</item>
+    </string-array>
+
+    <string name="welcome_gender_title">Choose your gender</string>
+    <string name="welcome_gender_body">Select one option.</string>
+    <string-array name="welcome_genders">
+        <item>Female</item>
+        <item>Male</item>
+        <item>Non-binary</item>
+        <item>Prefer not to say</item>
+    </string-array>
+
+    <string name="welcome_birth_title">Your birth date</string>
+    <string name="welcome_birth_body">Scroll the wheels to set it.</string>
+    <string name="welcome_birth_month">Month</string>
+    <string name="welcome_birth_day">Day</string>
+    <string name="welcome_birth_year">Year</string>
+
+    <string name="welcome_age_title">Select your age range</string>
+    <string name="welcome_age_body">Which group are you in?</string>
+    <string-array name="welcome_ages">
+        <item>Under 18</item>
+        <item>18–24</item>
+        <item>25–34</item>
+        <item>35–44</item>
+        <item>45–54</item>
+        <item>55+</item>
+    </string-array>
+
+    <string name="welcome_type_title">What do you watch most?</string>
+    <string name="welcome_type_body">Pick one. You can explore everything either way.</string>
+    <string-array name="welcome_types">
+        <item>Movies</item>
+        <item>TV shows</item>
+        <item>Both equally</item>
+    </string-array>
+    <string-array name="welcome_types_about">
+        <item>Feature films and big-screen stories</item>
+        <item>Shows you can binge episode by episode</item>
+        <item>A mix of movies and TV shows</item>
+    </string-array>
+
+    <string name="welcome_genres_title">What do you enjoy watching?</string>
+    <string name="welcome_genres_body">Pick at least 2 genres.</string>
+    <string-array name="welcome_genres">
+        <item>Action</item>
+        <item>Comedy</item>
+        <item>Drama</item>
+        <item>Thriller</item>
+        <item>Horror</item>
+        <item>Sci-Fi</item>
+        <item>Fantasy</item>
+        <item>Romance</item>
+        <item>Crime</item>
+        <item>Mystery</item>
+        <item>Adventure</item>
+        <item>Animation</item>
+        <item>Documentary</item>
+        <item>Family</item>
+    </string-array>
+
+    <string name="welcome_where_title">Where do you watch?</string>
+    <string name="welcome_where_body">Pick all the screens you use.</string>
+    <string-array name="welcome_devices">
+        <item>Phone</item>
+        <item>TV</item>
+        <item>Tablet</item>
+        <item>Laptop</item>
+    </string-array>
+
+    <string name="welcome_find_title">How do you find something to watch?</string>
+    <string name="welcome_find_body">Pick the one you do most.</string>
+    <string-array name="welcome_finds">
+        <item>I search for it</item>
+        <item>Friends tell me</item>
+        <item>What\'s trending</item>
+        <item>Surprise me</item>
+    </string-array>
+    <string-array name="welcome_finds_about">
+        <item>I already know the title</item>
+        <item>I trust their taste</item>
+        <item>I watch what everyone is watching</item>
+        <item>I leave it to luck</item>
+    </string-array>
+
+    <string name="welcome_when_title">When do you usually watch?</string>
+    <string name="welcome_when_body">Pick your favorite time.</string>
+    <string-array name="welcome_times">
+        <item>Morning</item>
+        <item>Afternoon</item>
+        <item>Night</item>
+        <item>Weekends</item>
+    </string-array>
+
+    <string name="welcome_with_title">Who do you watch with?</string>
+    <string name="welcome_with_body">Pick all that apply.</string>
+    <string-array name="welcome_company">
+        <item>Just me</item>
+        <item>My partner</item>
+        <item>Family</item>
+        <item>Friends</item>
+    </string-array>
+
+    <string name="welcome_discover_title">Discover movies</string>
+    <string name="welcome_discover_body">Explore movies and TV shows across genres and services. Tap the cards to shuffle them.</string>
+    <string name="cd_welcome_cards">Shuffle the movie cards</string>
+
+    <string name="welcome_swipe_title">Would you watch it?</string>
+    <string name="welcome_swipe_body">Swipe right for yes, left for no.</string>
+    <string name="welcome_swipe_yes">YES</string>
+    <string name="welcome_swipe_no">NO</string>
+    <string name="welcome_swipe_liked">Liked: %1$d</string>
+    <string-array name="welcome_swipe_movies" translatable="false">
+        <item>Avengers: Endgame</item>
+        <item>Inception</item>
+        <item>Coco</item>
+        <item>The Dark Knight</item>
+        <item>Interstellar</item>
+        <item>Toy Story</item>
+        <item>The Matrix</item>
+    </string-array>
+
+    <string name="welcome_ready_title">Your entertainment journey starts here!</string>
+    <string name="welcome_ready_body">Next, a quick tour, then pick your country and services.</string>
+</resources>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One movie card. The name sits behind the poster, so it shows when there is no internet. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_swipe_card">
+
+    <TextView
+        android:id="@+id/swipe_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="@dimen/space_l"
+        android:textAppearance="@style/TextAppearance.ReelGood.WelcomeTitle" />
+
+    <ImageView
+        android:id="@+id/swipe_poster"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <TextView
+        android:id="@+id/swipe_yes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="@dimen/space_l"
+        android:alpha="0"
+        android:background="@drawable/bg_welcome_stamp"
+        android:fontFamily="@font/figtree_extrabold"
+        android:importantForAccessibility="no"
+        android:paddingStart="@dimen/space_m"
+        android:paddingTop="@dimen/space_xs"
+        android:paddingEnd="@dimen/space_m"
+        android:paddingBottom="@dimen/space_xs"
+        android:text="@string/welcome_swipe_yes"
+        android:textColor="@color/rg_green"
+        android:textSize="@dimen/text_welcome_title" />
+
+    <TextView
+        android:id="@+id/swipe_no"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="@dimen/space_l"
+        android:alpha="0"
+        android:background="@drawable/bg_welcome_stamp"
+        android:fontFamily="@font/figtree_extrabold"
+        android:importantForAccessibility="no"
+        android:paddingStart="@dimen/space_m"
+        android:paddingTop="@dimen/space_xs"
+        android:paddingEnd="@dimen/space_m"
+        android:paddingBottom="@dimen/space_xs"
+        android:text="@string/welcome_swipe_no"
+        android:textColor="@color/rg_dislike"
+        android:textSize="@dimen/text_welcome_title" />
+</FrameLayout>

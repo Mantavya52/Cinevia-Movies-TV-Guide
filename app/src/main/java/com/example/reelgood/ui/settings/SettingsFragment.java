@@ -2,7 +2,10 @@ package com.example.reelgood.ui.settings;
 
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
@@ -20,12 +23,14 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.content.res.AppCompatResources;
+import androidx.core.content.FileProvider;
 import androidx.core.util.Consumer;
 import androidx.fragment.app.Fragment;
 
@@ -42,6 +47,9 @@ import com.example.reelgood.ui.common.ToolbarController;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.materialswitch.MaterialSwitch;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -110,9 +118,11 @@ public class SettingsFragment extends Fragment {
                 }));
         country.setOnClickListener(v -> Navigator.editCountry(requireContext()));
 
-        view.findViewById(R.id.settings_feedback)
-                .setOnClickListener(v -> Navigator.feedback(requireContext()));
-        view.findViewById(R.id.settings_review).setOnClickListener(v -> openPlayStore());
+        view.findViewById(R.id.settings_share).setOnClickListener(v -> shareApp());
+        view.findViewById(R.id.settings_rate).setOnClickListener(v -> rateApp());
+        view.findViewById(R.id.settings_privacy).setOnClickListener(v ->
+                Toast.makeText(requireContext(), R.string.settings_privacy_soon,
+                        Toast.LENGTH_SHORT).show());
 
         SelectionRepository.getInstance().getVersion().observe(getViewLifecycleOwner(),
                 version -> {
@@ -313,13 +323,38 @@ public class SettingsFragment extends Fragment {
 
     // ---- More ----
 
-    private void openPlayStore() {
-        String packageName = requireContext().getPackageName();
+    /** Shares the app banner with the Play Store link. */
+    private void shareApp() {
+        Context context = requireContext();
+        File folder = new File(context.getCacheDir(), "shared");
+        File image = new File(folder, "banner.png");
+        folder.mkdirs();
+        Bitmap banner = BitmapFactory.decodeResource(getResources(), R.mipmap.banner);
+        try (FileOutputStream out = new FileOutputStream(image)) {
+            banner.compress(Bitmap.CompressFormat.PNG, 100, out);
+        } catch (IOException e) {
+            Toast.makeText(context, R.string.settings_share_failed, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Uri uri = FileProvider.getUriForFile(context, context.getPackageName() + ".provider",
+                image);
+        Intent share = new Intent(Intent.ACTION_SEND)
+                .setType("image/*")
+                .putExtra(Intent.EXTRA_TEXT, PLAY_STORE_WEB + context.getPackageName())
+                .putExtra(Intent.EXTRA_STREAM, uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        startActivity(Intent.createChooser(share, getString(R.string.settings_share_app)));
+    }
+
+    /** Opens the app's Play Store page. */
+    private void rateApp() {
+        Context context = requireContext();
         try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(PLAY_STORE_APP + packageName)));
+            startActivity(new Intent(Intent.ACTION_VIEW,
+                    Uri.parse(PLAY_STORE_APP + context.getPackageName()))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (ActivityNotFoundException e) {
-            Navigator.openUrl(requireContext(), PLAY_STORE_WEB + packageName,
-                    getString(R.string.settings_leave_review));
+            Toast.makeText(context, R.string.settings_rate_failed, Toast.LENGTH_LONG).show();
         }
     }
 }

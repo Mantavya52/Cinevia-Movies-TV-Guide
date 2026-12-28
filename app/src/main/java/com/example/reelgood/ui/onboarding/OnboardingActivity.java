@@ -54,6 +54,8 @@ public class OnboardingActivity extends BaseActivity {
     private void setUpPager() {
         adapter = new OnboardingPagerAdapter(this);
         pager.setAdapter(adapter);
+        // All pages are ready up front, so their pictures don't pop in after a slide.
+        pager.setOffscreenPageLimit(adapter.getItemCount() - 1);
         pager.setPageTransformer(new IntroPageTransformer());
         dots.setDotCount(adapter.getItemCount());
 

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Last page: Cinevia logo; tapping it throws sparks. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.example.reelgood.ui.splash.SparksView
+        android:id="@+id/ready_sparks"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/welcome_margin"
+        android:paddingEnd="@dimen/welcome_margin">
+
+        <FrameLayout
+            android:id="@+id/ready_logo"
+            android:layout_width="@dimen/welcome_logo"
+            android:layout_height="@dimen/welcome_logo"
+            android:contentDescription="@string/app_name">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:src="@drawable/splash_mark" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:src="@drawable/splash_play" />
+        </FrameLayout>
+
+        <ImageView
+            android:layout_width="@dimen/splash_wordmark_width"
+            android:layout_height="@dimen/splash_wordmark_height"
+            android:layout_marginBottom="@dimen/space_l"
+            android:importantForAccessibility="no"
+            android:src="@drawable/splash_wordmark" />
+
+        <TextView
+            android:id="@+id/welcome_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:accessibilityHeading="true"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.ReelGood.WelcomeTitle"
+            tools:targetApi="28"
+            tools:text="@string/welcome_genres_title" />
+
+        <TextView
+            android:id="@+id/welcome_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.ReelGood.IntroBody"
+            tools:text="@string/welcome_genres_body" />
+    </LinearLayout>
+</FrameLayout>

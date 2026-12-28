@@ -34,6 +34,7 @@
                 android:layout_marginTop="@dimen/art_recommend_poster_main_y" />
 
             <ImageView
+                android:id="@+id/art_poster_side"
                 style="@style/Widget.ReelGood.PosterPlaceholder"
                 android:importantForAccessibility="no"
                 android:layout_width="@dimen/art_recommend_poster_side_width"

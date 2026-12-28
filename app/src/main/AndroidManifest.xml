@@ -78,6 +78,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- 13 welcome screens for new users, then the onboarding below. -->
+        <activity
+            android:name=".ui.welcome.WelcomeActivity"
+            android:exported="false" />
         <!-- Onboarding: intro pages -> country -> services, then home. -->
         <activity
             android:name=".ui.onboarding.OnboardingActivity"
@@ -126,6 +130,16 @@
             android:name=".ui.feedback.FeedbackActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Lets other apps read the banner sent by "Share with Friends". -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 
 </manifest>

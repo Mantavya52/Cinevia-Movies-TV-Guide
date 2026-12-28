@@ -173,8 +173,13 @@
     <string name="settings_invalid_email">Enter a valid email address.</string>
     <string name="settings_more">More</string>
     <string name="settings_send_feedback">Send Feedback</string>
-    <string name="settings_leave_review">Leave Review</string>
-    <string name="settings_attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.\nStreaming data from JustWatch.</string>
+    <string name="settings_share_app">Share with Friends</string>
+    <string name="settings_share_failed">Couldn\'t share the app</string>
+    <string name="settings_rate_us">Rate Us</string>
+    <string name="settings_rate_failed">Please check your internet connection</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_privacy_soon">Privacy Policy coming soon</string>
+    <string name="settings_version">Version 1.0</string>
 
     <!-- Send Feedback -->
     <string name="feedback_title">Send Feedback</string>
