@@ -9,7 +9,7 @@
 
     <!--
         Streaming apps that "Play On ..." can open directly when installed (see ServiceApps).
-        Anything else opens the title's TMDB watch page in the browser.
+        Anything else opens the title's TMDB watch page in an in-app browser tab.
     -->
     <queries>
         <package android:name="com.netflix.mediaclient" />
@@ -47,6 +47,10 @@
         <package android:name="com.pbs.video" />
         <package android:name="com.cw.fullepisodes.android" />
 
+        <!-- Finds a browser that can show pages inside the app (Custom Tabs). -->
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="https" />
@@ -99,6 +103,12 @@
         <activity
             android:name=".ui.details.EpisodesActivity"
             android:exported="false" />
+        <!-- Full-screen trailer; rotating must not restart the video. -->
+        <activity
+            android:name=".ui.trailer.TrailerActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
         <activity
             android:name=".ui.person.PersonActivity"
             android:exported="false" />

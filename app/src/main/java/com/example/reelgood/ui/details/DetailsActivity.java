@@ -417,8 +417,7 @@ public class DetailsActivity extends BaseActivity implements PosterAdapter.Liste
             Toast.makeText(this, R.string.details_no_trailer, Toast.LENGTH_SHORT).show();
             return;
         }
-        Navigator.openUrl(this, "https://www.youtube.com/watch?v=" + key,
-                getString(R.string.details_trailer));
+        Navigator.trailer(this, key);
     }
 
     private void share() {

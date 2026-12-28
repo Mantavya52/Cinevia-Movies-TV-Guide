@@ -9,6 +9,10 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.browser.customtabs.CustomTabColorSchemeParams;
+import androidx.browser.customtabs.CustomTabsClient;
+import androidx.browser.customtabs.CustomTabsIntent;
+import androidx.core.content.ContextCompat;
 
 import com.example.reelgood.R;
 import com.example.reelgood.data.model.BrowseQuery;
@@ -28,6 +32,7 @@ import com.example.reelgood.ui.person.PersonActivity;
 import com.example.reelgood.ui.roulette.RouletteActivity;
 import com.example.reelgood.ui.search.SearchActivity;
 import com.example.reelgood.ui.services.SelectServicesActivity;
+import com.example.reelgood.ui.trailer.TrailerActivity;
 
 /** One place that opens every screen, so taps behave the same wherever they happen. */
 public final class Navigator {
@@ -86,6 +91,36 @@ public final class Navigator {
     /** Back to the home screen on {@code tab}, closing the screens opened on top of it. */
     public static void tab(@NonNull Context context, @NonNull MainTab tab) {
         context.startActivity(MainActivity.intent(context, tab));
+    }
+
+    /** Plays a YouTube trailer full screen inside the app. */
+    public static void trailer(@NonNull Context context, @NonNull String youtubeKey) {
+        context.startActivity(TrailerActivity.intent(context, youtubeKey));
+    }
+
+    /** Shows a web page on top of the app, in its colours; Close returns to the same screen. */
+    public static void webPage(@NonNull Context context, @NonNull String url,
+                               @NonNull String what) {
+        String browser = CustomTabsClient.getPackageName(context, null);
+        if (browser == null) {
+            openUrl(context, url, what);
+            return;
+        }
+        int background = ContextCompat.getColor(context, R.color.rg_background);
+        CustomTabsIntent page = new CustomTabsIntent.Builder()
+                .setColorScheme(CustomTabsIntent.COLOR_SCHEME_DARK)
+                .setDefaultColorSchemeParams(new CustomTabColorSchemeParams.Builder()
+                        .setToolbarColor(background)
+                        .setNavigationBarColor(background)
+                        .build())
+                .setShowTitle(true)
+                .build();
+        page.intent.setPackage(browser);
+        try {
+            page.launchUrl(context, Uri.parse(url));
+        } catch (ActivityNotFoundException e) {
+            openUrl(context, url, what);
+        }
     }
 
     /** Opens a web page or app link; shows a short message when nothing can open it. */

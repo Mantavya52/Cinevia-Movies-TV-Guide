@@ -90,6 +90,8 @@
     <string name="details_feedback_prompt">Found a problem with any of the data above?</string>
     <string name="details_no_trailer">No trailer available for this title.</string>
     <string name="details_cant_open">Couldn\'t open %1$s.</string>
+    <string name="trailer_error">This trailer can\'t play here.</string>
+    <string name="trailer_open_youtube">Open in YouTube</string>
     <string name="share_chooser">Share</string>
     <string name="share_text">%1$s\n%2$s</string>
     <string name="rate_title">Rate %1$s</string>

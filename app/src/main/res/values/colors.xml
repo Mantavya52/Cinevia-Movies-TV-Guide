@@ -81,6 +81,8 @@
     <color name="rg_party_end">#6B1FB5</color>
     <color name="rg_translucent_button">#33FFFFFF</color>
     <color name="rg_dislike">#E25A5A</color>
+    <!-- Behind the full-screen trailer, same as YouTube's own black bars. -->
+    <color name="rg_player_background">#000000</color>
 
     <!-- Cinevia brand (sampled from the logo) -->
     <color name="cinevia_navy">#0B0B1E</color>

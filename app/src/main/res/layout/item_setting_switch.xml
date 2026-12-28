@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Browse setting: title and switch on one line, grey text below, divider under the row. -->
+<!-- Browse setting: title and switch on one line, grey text below, divider under the row.
+     The row is included several times, so the switches share one id: saveEnabled is off, or
+     Android would restore the last switch's state into all of them. UserPreferences keeps it. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -9,6 +11,7 @@
     <com.google.android.material.materialswitch.MaterialSwitch
         android:id="@+id/setting_switch"
         style="@style/Widget.ReelGood.Switch"
+        android:saveEnabled="false"
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true" />
 

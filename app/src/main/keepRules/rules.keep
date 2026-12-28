@@ -19,3 +19,8 @@
 # The on-device library (To See, tracked, seen, ratings) is saved as JSON with Gson,
 # field by field, so renaming LibraryEntry's fields would lose saved data.
 -keep class com.example.reelgood.data.model.LibraryEntry { *; }
+
+# The trailer page calls these methods from JavaScript, by name.
+-keepclassmembers class com.example.reelgood.ui.trailer.TrailerActivity$Bridge {
+    @android.webkit.JavascriptInterface <methods>;
+}

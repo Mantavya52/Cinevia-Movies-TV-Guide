@@ -19,7 +19,7 @@ import java.util.Set;
 /**
  * "Play On ...": opens the service's app when it's installed (packages are listed under
  * {@code <queries>} in the manifest). TMDB has no deep links to titles, so otherwise the
- * title's TMDB watch page opens, which links out to every service.
+ * title's TMDB watch page opens inside the app, which links out to every service.
  * Also finds which services' apps are installed ("Add All Your Installed Services").
  */
 public final class ServiceApps {
@@ -80,7 +80,7 @@ public final class ServiceApps {
             }
         }
         if (watchLink != null) {
-            Navigator.openUrl(context, watchLink, service.getName());
+            Navigator.webPage(context, watchLink, service.getName());
         }
     }
 

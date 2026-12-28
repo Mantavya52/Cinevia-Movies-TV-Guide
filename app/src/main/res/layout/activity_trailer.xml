@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Full-screen trailer. Close sits beside the video, not on top of it: YouTube doesn't allow
+    anything to cover its player.
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/trailer_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rg_player_background">
+
+    <ImageButton
+        android:id="@+id/trailer_close"
+        style="@style/Widget.ReelGood.CircleIconButton"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginTop="@dimen/space_m"
+        android:layout_marginEnd="@dimen/screen_margin"
+        android:contentDescription="@string/action_close"
+        android:src="@drawable/ic_close" />
+
+    <WebView
+        android:id="@+id/trailer_player"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_toEndOf="@id/trailer_close" />
+
+    <ProgressBar
+        android:id="@+id/trailer_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:indeterminateTint="@color/rg_green" />
+
+    <LinearLayout
+        android:id="@+id/trailer_error"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="@dimen/status_padding"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/trailer_error"
+            android:textAppearance="@style/TextAppearance.ReelGood.Empty" />
+
+        <TextView
+            android:id="@+id/trailer_open_youtube"
+            style="@style/Widget.ReelGood.Button.Primary"
+            android:layout_width="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:minWidth="@dimen/intro_button_width"
+            android:text="@string/trailer_open_youtube" />
+    </LinearLayout>
+</RelativeLayout>

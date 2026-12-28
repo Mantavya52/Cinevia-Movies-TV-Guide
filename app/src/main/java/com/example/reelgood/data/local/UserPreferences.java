@@ -27,7 +27,8 @@ public final class UserPreferences {
     private static final String KEY_EMAIL = "email";
     private static final String KEY_PUSH_TO_SEE = "push_to_see";
     private static final String KEY_PUSH_EPISODES = "push_new_episode";
-    private static final String KEY_WATCH_NEXT_HOME = "watch_next_home";
+    /** New key: "watch_next_home" could be switched on by mistake, so its old value is ignored. */
+    private static final String KEY_WATCH_NEXT_HOME = "watch_next_is_home";
     private static final String KEY_SHOW_LIBRARY_IN_BROWSE = "show_library_in_browse";
     private static final String KEY_ONLY_ON_SERVICES = "only_episodes_on_services";
     private static final String KEY_ASKED_NOTIFICATIONS = "asked_notifications";
