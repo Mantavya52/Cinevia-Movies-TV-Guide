@@ -42,9 +42,11 @@ import com.example.reelgood.data.model.StreamingService;
 import com.example.reelgood.data.repository.SelectionRepository;
 import com.example.reelgood.notifications.Notifications;
 import com.example.reelgood.ui.base.BaseActivity;
+import com.example.reelgood.ui.common.Labels;
 import com.example.reelgood.ui.common.Navigator;
 import com.example.reelgood.ui.common.ServiceBadges;
 import com.example.reelgood.ui.common.ToolbarController;
+import com.example.reelgood.ui.language.AppLanguage;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.io.File;
@@ -117,6 +119,11 @@ public class SettingsFragment extends Fragment {
                     bindAccount();
                 }));
         country.setOnClickListener(v -> Navigator.editCountry(requireContext()));
+        View language = view.findViewById(R.id.settings_language);
+        ((TextView) language.findViewById(R.id.account_label)).setText(R.string.settings_language);
+        ((TextView) language.findViewById(R.id.account_value)).setText(getResources()
+                .getStringArray(R.array.language_natives)[AppLanguage.currentIndex(requireContext())]);
+        language.setOnClickListener(v -> Navigator.language(requireContext()));
 
         view.findViewById(R.id.settings_share).setOnClickListener(v -> shareApp());
         view.findViewById(R.id.settings_rate).setOnClickListener(v -> rateApp());
@@ -260,7 +267,7 @@ public class SettingsFragment extends Fragment {
         Country country = SelectionRepository.getInstance().getCountry();
         TextView countryValue = view.findViewById(R.id.settings_country)
                 .findViewById(R.id.account_value);
-        countryValue.setText(country.getName());
+        countryValue.setText(Labels.of(requireContext(), country.getName()));
         // The flag sits just before the country name, at the flag's own proportions.
         Drawable flag = AppCompatResources.getDrawable(requireContext(), country.getFlagRes());
         if (flag != null) {

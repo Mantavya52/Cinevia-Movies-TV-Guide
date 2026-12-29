@@ -7,6 +7,7 @@ import androidx.annotation.Nullable;
 
 import com.example.reelgood.R;
 import com.example.reelgood.data.model.EpisodeInfo;
+import com.example.reelgood.ui.language.AppLanguage;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -32,6 +33,6 @@ public final class EpisodeDates {
             return context.getString(R.string.episode_airs_today);
         }
         return context.getString(date.isBefore(today) ? R.string.episode_aired
-                : R.string.episode_airs, FORMAT.format(date));
+                : R.string.episode_airs, FORMAT.withLocale(AppLanguage.locale(context)).format(date));
     }
 }

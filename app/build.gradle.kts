@@ -58,6 +58,13 @@ android {
     buildFeatures {
         buildConfig = true
     }
+
+    bundle {
+        // The language is picked in the app, so every install needs all of them.
+        language {
+            enableSplit = false
+        }
+    }
 }
 
 dependencies {

@@ -6,6 +6,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import java.time.LocalDate;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -13,7 +14,8 @@ import java.util.Set;
 
 /**
  * Answers of the welcome screens. Kept in memory only, so rotation and "back" remember them;
- * they are never saved and nothing else in the app reads them.
+ * they are never saved and nothing else in the app reads them. Only the language is used
+ * (see AppLanguage).
  */
 public class WelcomeViewModel extends ViewModel {
 
@@ -42,6 +44,16 @@ public class WelcomeViewModel extends ViewModel {
         }
         Integer version = changes.getValue();
         changes.setValue(version == null ? 1 : version + 1);
+    }
+
+    /** Picks {@code index} at first; ignored when the page already has an answer. */
+    public void startWith(@NonNull WelcomeStep step, int index) {
+        picks.computeIfAbsent(step, key -> new HashSet<>(Collections.singleton(index)));
+    }
+
+    /** The answer of a single-choice page. */
+    public int firstPick(@NonNull WelcomeStep step) {
+        return picksOf(step).iterator().next();
     }
 
     boolean isPicked(@NonNull WelcomeStep step, int index) {

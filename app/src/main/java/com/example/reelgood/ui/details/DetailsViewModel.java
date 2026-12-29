@@ -11,14 +11,17 @@ import androidx.lifecycle.ViewModel;
 
 import com.example.reelgood.data.model.Genre;
 import com.example.reelgood.data.model.LibraryEntry;
+import com.example.reelgood.data.model.MediaCollection;
 import com.example.reelgood.data.model.MediaDetails;
 import com.example.reelgood.data.model.MediaItem;
 import com.example.reelgood.data.repository.DetailsRepository;
 import com.example.reelgood.data.repository.LibraryRepository;
 import com.example.reelgood.data.repository.LoadCallback;
 import com.example.reelgood.data.repository.SelectionRepository;
+import com.example.reelgood.ui.common.CollectionPosters;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Loads one title's details (and its "More X" row) and applies the user's
@@ -44,6 +47,7 @@ public class DetailsViewModel extends ViewModel {
     private final LibraryRepository library = LibraryRepository.getInstance();
     private final MutableLiveData<State> state = new MutableLiveData<>();
     private final MutableLiveData<List<MediaItem>> moreOfGenre = new MutableLiveData<>();
+    private final CollectionPosters relatedPosters = new CollectionPosters();
     @Nullable
     private LiveData<LibraryEntry> entry;
     @Nullable
@@ -128,6 +132,16 @@ public class DetailsViewModel extends ViewModel {
     @NonNull
     public LiveData<List<MediaItem>> getMoreOfGenre() {
         return moreOfGenre;
+    }
+
+    /** Posters for the Related Collections cards, by collection id. */
+    @NonNull
+    public LiveData<Map<String, String>> getRelatedPosters() {
+        return relatedPosters.get();
+    }
+
+    public void loadRelatedPosters(@NonNull List<MediaCollection> collections) {
+        relatedPosters.load(collections);
     }
 
     /** The title's library entry; null value while it isn't in the library. */

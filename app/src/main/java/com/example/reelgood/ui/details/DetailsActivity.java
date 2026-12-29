@@ -37,6 +37,7 @@ import com.example.reelgood.ui.common.CollectionAdapter;
 import com.example.reelgood.ui.common.DefaultPosterLookup;
 import com.example.reelgood.ui.common.HorizontalSpaceDecoration;
 import com.example.reelgood.ui.common.ItemExtras;
+import com.example.reelgood.ui.common.Labels;
 import com.example.reelgood.ui.common.Navigator;
 import com.example.reelgood.ui.common.PersonRowAdapter;
 import com.example.reelgood.ui.common.PosterAdapter;
@@ -114,6 +115,7 @@ public class DetailsActivity extends BaseActivity implements PosterAdapter.Liste
         bindBasics(item);
 
         viewModel.getState().observe(this, this::render);
+        viewModel.getRelatedPosters().observe(this, related::setPosters);
         viewModel.getEntry().observe(this, this::bindEntry);
         viewModel.getMoreOfGenre().observe(this, items -> {
             more.submit(items);
@@ -172,6 +174,9 @@ public class DetailsActivity extends BaseActivity implements PosterAdapter.Liste
         RecyclerView list = rail.findViewById(R.id.rail_list);
         list.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
         list.addItemDecoration(new HorizontalSpaceDecoration(gap));
+        if (adapter == related) {
+            list.setItemAnimator(null); // Posters fade in by themselves.
+        }
         list.setAdapter(adapter);
     }
 
@@ -220,7 +225,7 @@ public class DetailsActivity extends BaseActivity implements PosterAdapter.Liste
 
         List<String> genreNames = new ArrayList<>();
         for (Genre genre : details.genres) {
-            genreNames.add(genre.name);
+            genreNames.add(Labels.of(this, genre.name));
         }
         ((TextView) findViewById(R.id.details_genres)).setText(TextUtils.join(", ", genreNames));
 
@@ -291,7 +296,7 @@ public class DetailsActivity extends BaseActivity implements PosterAdapter.Liste
         boolean none = details.watchOptions.isEmpty();
         notStreaming.setVisibility(none ? View.VISIBLE : View.GONE);
         notStreaming.setText(getString(R.string.details_not_streaming,
-                SelectionRepository.getInstance().getCountry().getName()));
+                Labels.of(this, SelectionRepository.getInstance().getCountry().getName())));
         findViewById(R.id.details_streaming_credit).setVisibility(none ? View.GONE : View.VISIBLE);
     }
 
@@ -341,13 +346,14 @@ public class DetailsActivity extends BaseActivity implements PosterAdapter.Liste
             }
         }
         related.submit(cards);
+        viewModel.loadRelatedPosters(cards);
         relatedRail.setVisibility(cards.isEmpty() ? View.GONE : View.VISIBLE);
 
         recommended.submit(details.recommendations);
         recommendedRail.setVisibility(details.recommendations.isEmpty() ? View.GONE : View.VISIBLE);
 
         if (!details.genres.isEmpty()) {
-            String genre = details.genres.get(0).name;
+            String genre = Labels.of(this, details.genres.get(0).name);
             ((TextView) moreRail.findViewById(R.id.rail_title)).setText(details.item.isTvShow()
                     ? getString(R.string.details_more_shows, genre)
                     : getString(R.string.details_more_movies, genre));

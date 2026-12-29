@@ -3,6 +3,7 @@ package com.example.reelgood.notifications;
 import android.content.Context;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.work.Constraints;
 import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.NetworkType;
@@ -112,7 +113,7 @@ public class UpdatesWorker extends Worker {
         LocalDate aired = EpisodeInfo.parseDate(last.getAirDate());
         boolean fresh = aired != null && !aired.isBefore(LocalDate.now().minusDays(NEW_EPISODE_DAYS));
         if (notified != null && fresh) {
-            Context context = getApplicationContext();
+            Context context = ContextCompat.getContextForLanguage(getApplicationContext());
             Notifications.show(context, entry.toMediaItem(),
                     context.getString(R.string.notification_new_episode_title, entry.getTitle()),
                     context.getString(R.string.notification_new_episode_text,
@@ -133,7 +134,7 @@ public class UpdatesWorker extends Worker {
         boolean available = WatchOptions.isOnServices(providers.getRegion(region), picked);
         Boolean before = entry.getAvailableOnServices();
         if (before != null && !before && available) {
-            Context context = getApplicationContext();
+            Context context = ContextCompat.getContextForLanguage(getApplicationContext());
             Notifications.show(context, entry.toMediaItem(),
                     context.getString(R.string.notification_available_title),
                     context.getString(R.string.notification_available_text, entry.getTitle()));

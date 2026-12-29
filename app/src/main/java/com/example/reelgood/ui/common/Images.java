@@ -1,5 +1,8 @@
 package com.example.reelgood.ui.common;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.ContextWrapper;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -23,6 +26,9 @@ public final class Images {
             clear(view);
             return;
         }
+        if (isScreenDestroyed(view)) {
+            return;
+        }
         Glide.with(view)
                 .load(url)
                 .transition(DrawableTransitionOptions.withCrossFade())
@@ -35,6 +41,9 @@ public final class Images {
             clear(view);
             return;
         }
+        if (isScreenDestroyed(view)) {
+            return;
+        }
         Glide.with(view)
                 .load(url)
                 .circleCrop()
@@ -44,6 +53,23 @@ public final class Images {
 
     /** Cancels any pending load and releases the image (call when a card is recycled). */
     public static void clear(@NonNull ImageView view) {
-        Glide.with(view).clear(view);
+        if (!isScreenDestroyed(view)) {
+            Glide.with(view).clear(view);
+        }
+    }
+
+    /**
+     * Lists still recycle their cards while a screen is being destroyed (e.g. after a language
+     * change). Glide has already released that screen's images by then and throws if asked again.
+     */
+    private static boolean isScreenDestroyed(@NonNull ImageView view) {
+        Context context = view.getContext();
+        while (context instanceof ContextWrapper) {
+            if (context instanceof Activity) {
+                return ((Activity) context).isDestroyed();
+            }
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        return false;
     }
 }

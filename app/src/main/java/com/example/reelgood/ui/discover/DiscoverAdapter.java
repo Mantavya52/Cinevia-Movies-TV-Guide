@@ -23,6 +23,7 @@ import com.example.reelgood.R;
 import com.example.reelgood.data.model.StreamingService;
 import com.example.reelgood.ui.common.CollectionAdapter;
 import com.example.reelgood.ui.common.HorizontalSpaceDecoration;
+import com.example.reelgood.ui.common.Labels;
 import com.example.reelgood.ui.common.PosterAdapter;
 import com.example.reelgood.ui.common.PosterLookup;
 import com.example.reelgood.ui.common.ServiceBadges;
@@ -158,7 +159,8 @@ class DiscoverAdapter extends ListAdapter<DiscoverItem, RecyclerView.ViewHolder>
             Context context = itemView.getContext();
             flag.setImageResource(item.country.getFlagRes());
             flag.setContentDescription(
-                    context.getString(R.string.cd_selected_country, item.country.getName()));
+                    context.getString(R.string.cd_selected_country,
+                            Labels.of(context, item.country.getName())));
 
             chips.removeAllViews();
             LayoutInflater inflater = LayoutInflater.from(context);

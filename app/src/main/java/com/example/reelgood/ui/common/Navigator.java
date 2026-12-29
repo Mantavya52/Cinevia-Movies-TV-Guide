@@ -29,6 +29,7 @@ import com.example.reelgood.ui.browse.BrowseActivity;
 import com.example.reelgood.ui.country.SelectCountryActivity;
 import com.example.reelgood.ui.details.DetailsActivity;
 import com.example.reelgood.ui.feedback.FeedbackActivity;
+import com.example.reelgood.ui.language.SelectLanguageActivity;
 import com.example.reelgood.ui.main.MainActivity;
 import com.example.reelgood.ui.main.MainTab;
 import com.example.reelgood.ui.party.SearchPartyActivity;
@@ -63,7 +64,8 @@ public final class Navigator {
     /** A genre card or a Featured Collection. */
     public static void collection(@NonNull Context context, @NonNull MediaCollection collection) {
         String region = SelectionRepository.getInstance().getRegion();
-        browse(context, TmdbQueries.forCollection(collection, region), collection.getName());
+        browse(context, TmdbQueries.forCollection(collection, region),
+                Labels.of(context, collection.getName()));
     }
 
     public static void trackedTv(@NonNull Context context) {
@@ -92,6 +94,10 @@ public final class Navigator {
 
     public static void editCountry(@NonNull Context context) {
         context.startActivity(SelectCountryActivity.editIntent(context));
+    }
+
+    public static void language(@NonNull Context context) {
+        context.startActivity(new Intent(context, SelectLanguageActivity.class));
     }
 
     /** Back to the home screen on {@code tab}, closing the screens opened on top of it. */

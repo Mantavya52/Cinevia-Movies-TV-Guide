@@ -132,6 +132,10 @@
                 android:id="@+id/settings_country"
                 layout="@layout/item_account_row" />
 
+            <include
+                android:id="@+id/settings_language"
+                layout="@layout/item_account_row" />
+
             <!-- More -->
             <TextView
                 style="@style/Widget.ReelGood.SettingsHeading"

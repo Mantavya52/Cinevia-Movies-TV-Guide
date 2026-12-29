@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Language picker opened from Settings; the list is the onboarding page. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/language_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.language.SelectLanguageActivity">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/toolbar_height"
+        android:layout_alignParentTop="true" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/language_list"
+        android:name="com.example.reelgood.ui.welcome.LanguageFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/language_done"
+        android:layout_below="@id/toolbar"
+        android:layout_marginBottom="@dimen/space_m"
+        tools:layout="@layout/fragment_welcome_choice" />
+
+    <TextView
+        android:id="@+id/language_done"
+        style="@style/Widget.ReelGood.Button.Primary.Onboarding"
+        android:text="@string/action_done" />
+</RelativeLayout>

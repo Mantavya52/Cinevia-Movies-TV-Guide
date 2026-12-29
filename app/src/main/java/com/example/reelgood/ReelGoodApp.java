@@ -2,6 +2,8 @@ package com.example.reelgood;
 
 import android.app.Application;
 
+import androidx.core.content.ContextCompat;
+
 import com.example.reelgood.data.local.UserPreferences;
 import com.example.reelgood.data.remote.RetrofitClient;
 import com.example.reelgood.data.repository.LibraryRepository;
@@ -17,7 +19,7 @@ public class ReelGoodApp extends Application {
         UserPreferences.init(this);
         LibraryRepository.init(this);
         RetrofitClient.init(this);
-        Notifications.createChannels(this);
+        Notifications.createChannels(ContextCompat.getContextForLanguage(this));
         UpdatesWorker.schedule(this);
     }
 }

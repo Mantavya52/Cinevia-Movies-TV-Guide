@@ -13,10 +13,12 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.example.reelgood.R;
 import com.example.reelgood.ui.base.BaseActivity;
 import com.example.reelgood.ui.country.SelectCountryActivity;
+import com.example.reelgood.ui.language.AppLanguage;
 
 /**
  * The 12 welcome screens shown to new users, followed by Select Country. Pages move only with the
- * button and the phone's back, because some need an answer first. The answers change nothing in the app.
+ * button and the phone's back, because some need an answer first. Only the
+ * language changes the app; the other answers do nothing.
  */
 public class WelcomeActivity extends BaseActivity {
 
@@ -32,6 +34,7 @@ public class WelcomeActivity extends BaseActivity {
         applySystemBarPadding(findViewById(R.id.welcome_root));
 
         viewModel = new ViewModelProvider(this).get(WelcomeViewModel.class);
+        viewModel.startWith(WelcomeStep.LANGUAGE, AppLanguage.currentIndex(this));
         pager = findViewById(R.id.welcome_pager);
         button = findViewById(R.id.welcome_button);
 
@@ -65,6 +68,13 @@ public class WelcomeActivity extends BaseActivity {
     private void goNext() {
         WelcomeStep step = currentStep();
         if (!viewModel.isComplete(step)) {
+            return;
+        }
+        if (step == WelcomeStep.LANGUAGE
+                && viewModel.firstPick(step) != AppLanguage.currentIndex(this)) {
+            // The screen restarts in the new language, already on the next page.
+            pager.setCurrentItem(pager.getCurrentItem() + 1, false);
+            AppLanguage.apply(this, viewModel.firstPick(step));
             return;
         }
         if (pager.getCurrentItem() < WelcomeStep.values().length - 1) {

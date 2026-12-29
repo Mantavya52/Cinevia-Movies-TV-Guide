@@ -81,12 +81,13 @@ public class PersonRowAdapter extends ListAdapter<CreditPerson, PersonRowAdapter
 
         public void bind(@NonNull CreditPerson person) {
             name.setText(person.name);
-            subtitle.setText(person.subtitle);
-            subtitle.setVisibility(person.subtitle == null ? View.GONE : View.VISIBLE);
+            String line = Labels.ofPerson(itemView.getContext(), person.subtitle);
+            subtitle.setText(line);
+            subtitle.setVisibility(line == null ? View.GONE : View.VISIBLE);
             initials.setText(Initials.of(person.name));
             Images.loadCircle(photo, TmdbImages.profile(person.profilePath, photoSizePx));
-            itemView.setContentDescription(person.subtitle == null ? person.name
-                    : person.name + ", " + person.subtitle);
+            itemView.setContentDescription(line == null ? person.name
+                    : person.name + ", " + line);
         }
     }
 }

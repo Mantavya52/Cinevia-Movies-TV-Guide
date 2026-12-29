@@ -26,7 +26,9 @@ import com.example.reelgood.ui.common.HorizontalSpaceDecoration;
 import com.example.reelgood.ui.common.Images;
 import com.example.reelgood.ui.common.Initials;
 import com.example.reelgood.ui.common.Navigator;
+import com.example.reelgood.ui.common.Labels;
 import com.example.reelgood.ui.common.PosterAdapter;
+import com.example.reelgood.ui.language.AppLanguage;
 import com.example.reelgood.ui.common.PosterMenu;
 import com.example.reelgood.ui.common.ToolbarController;
 
@@ -89,7 +91,7 @@ public class PersonActivity extends BaseActivity implements PosterAdapter.Listen
                 getResources().getDimensionPixelSize(R.dimen.person_photo_size)));
 
         TextView department = findViewById(R.id.person_department);
-        department.setText(person.department);
+        department.setText(Labels.ofPerson(this, person.department));
         department.setVisibility(TextUtils.isEmpty(person.department) ? View.GONE : View.VISIBLE);
 
         TextView born = findViewById(R.id.person_born);
@@ -125,7 +127,8 @@ public class PersonActivity extends BaseActivity implements PosterAdapter.Listen
         if (birthday == null) {
             return null;
         }
-        DateTimeFormatter format = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM);
+        DateTimeFormatter format = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+                .withLocale(AppLanguage.locale(this));
         String born = TextUtils.isEmpty(person.placeOfBirth)
                 ? getString(R.string.person_born, format.format(birthday))
                 : getString(R.string.person_born_in, format.format(birthday), person.placeOfBirth);

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Cinevia</string>
+    <string name="app_name" translatable="false">Cinevia Movies &amp; TV Guide</string>
 
     <!-- Common -->
     <string name="action_done">Done</string>
@@ -7,7 +7,7 @@
     <string name="cd_not_selected">Not selected</string>
 
     <!-- Splash -->
-    <string name="splash_tagline">MOVIES &amp; TV SHOWS</string>
+    <string name="splash_tagline" translatable="false">MOVIES &amp; TV GUIDE</string>
     <string name="splash_hint">Tap the logo to start</string>
     <string name="cd_splash_logo">Start Cinevia</string>
 
@@ -22,21 +22,21 @@
     <string name="intro_recommend_body">Get personalized picks for what to watch or sort and filter by TMDB rating.</string>
 
     <!-- Onboarding art labels (placeholders for brand artwork) -->
-    <string name="art_showtime">SHOWTIME</string>
-    <string name="art_prime_video">prime video</string>
-    <string name="art_starz">STARZ</string>
-    <string name="art_hbo">HBO</string>
-    <string name="art_netflix">NETFLIX</string>
-    <string name="art_hulu">hulu</string>
+    <string name="art_showtime" translatable="false">SHOWTIME</string>
+    <string name="art_prime_video" translatable="false">prime video</string>
+    <string name="art_starz" translatable="false">STARZ</string>
+    <string name="art_hbo" translatable="false">HBO</string>
+    <string name="art_netflix" translatable="false">NETFLIX</string>
+    <string name="art_hulu" translatable="false">hulu</string>
     <string name="art_and_more">&amp; MORE</string>
-    <string name="art_search_query">The Avengers</string>
-    <string name="art_disney_plus">Disney+</string>
-    <string name="art_track_show">Rick &amp; Morty</string>
-    <string name="art_track_show_soon">Stranger Things</string>
+    <string name="art_search_query" translatable="false">The Avengers</string>
+    <string name="art_disney_plus" translatable="false">Disney+</string>
+    <string name="art_track_show" translatable="false">Rick &amp; Morty</string>
+    <string name="art_track_show_soon" translatable="false">Stranger Things</string>
     <string name="art_track_status">New Episode!</string>
-    <string name="rating_badge">TMDB</string>
-    <string name="art_rating_score">8.2</string>
-    <string name="art_rating_suffix">/10</string>
+    <string name="rating_badge" translatable="false">TMDB</string>
+    <string name="art_rating_score" translatable="false">8.2</string>
+    <string name="art_rating_suffix" translatable="false">/10</string>
 
     <!-- Select country -->
     <string name="select_country_title">Select Country</string>
@@ -94,7 +94,7 @@
 
     <!-- Poster cards -->
     <string name="poster_tv_badge">TV</string>
-    <string name="poster_no_rating">- -</string>
+    <string name="poster_no_rating" translatable="false">- -</string>
     <string name="cd_poster">%1$s, TMDB rating %2$s</string>
     <string name="cd_more_options">More options</string>
     <string name="cd_country_flag">Country</string>

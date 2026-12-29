@@ -31,8 +31,8 @@
     <string name="filter_title">Filters</string>
     <string name="filter_score">TMDB Rating</string>
     <string name="filter_year">Release Year</string>
-    <string name="filter_range">%1$d – %2$d</string>
-    <string name="filter_rating_range">%1$s – %2$s</string>
+    <string name="filter_range" translatable="false">%1$d – %2$d</string>
+    <string name="filter_rating_range" translatable="false">%1$s – %2$s</string>
     <string name="filter_type_all">Movies &amp; TV</string>
     <string name="filter_type_movies">Movies</string>
     <string name="filter_type_tv">TV</string>
@@ -54,7 +54,7 @@
     <string name="details_rate">Rate It</string>
     <string name="details_rated">Rated %1$d★</string>
     <string name="details_trailer">Trailer</string>
-    <string name="rating_meta">TMDB %1$s</string>
+    <string name="rating_meta" translatable="false">TMDB %1$s</string>
     <string name="details_runtime_hm">%1$dhr%2$dm</string>
     <string name="details_runtime_h">%1$dhr</string>
     <string name="details_runtime_m">%1$dm</string>
@@ -93,14 +93,14 @@
     <string name="trailer_error">This trailer can\'t play here.</string>
     <string name="trailer_open_youtube">Open in YouTube</string>
     <string name="share_chooser">Share</string>
-    <string name="share_text">%1$s\n%2$s</string>
+    <string name="share_text" translatable="false">%1$s\n%2$s</string>
     <string name="rate_title">Rate %1$s</string>
 
     <!-- Episodes -->
     <string name="episodes_mark_all">Mark Season Seen</string>
     <string name="episodes_unmark_all">Mark Season Not Seen</string>
-    <string name="episode_code">S%1$d E%2$d</string>
-    <string name="episode_title">%1$d. %2$s</string>
+    <string name="episode_code" translatable="false">S%1$d E%2$d</string>
+    <string name="episode_title" translatable="false">%1$d. %2$s</string>
     <string name="episode_title_untitled">Episode %1$d</string>
     <string name="episode_airs">Airs %1$s</string>
     <string name="episode_airs_today">Airs today</string>
@@ -210,7 +210,7 @@
     <string name="party_intro_bold">We\'ll alert you when there\'s a match!</string>
     <string name="party_start">👍 Start Swiping</string>
     <string name="party_now_swiping">%1$s is swiping</string>
-    <string name="party_progress">%1$d / %2$d</string>
+    <string name="party_progress" translatable="false">%1$d / %2$d</string>
     <string name="party_pass_title">Pass the phone to %1$s</string>
     <string name="party_pass_body">It\'s %1$s\'s turn to swipe through the same titles.</string>
     <string name="party_done_title">Everyone\'s done!</string>
@@ -227,8 +227,8 @@
     <string name="party_deck_empty">No titles match these settings. Try changing Sort &amp; Filter.</string>
     <string name="cd_like">Would watch</string>
     <string name="cd_dislike">Won\'t watch</string>
-    <string name="party_like">👍</string>
-    <string name="party_dislike">👎</string>
+    <string name="party_like" translatable="false">👍</string>
+    <string name="party_dislike" translatable="false">👎</string>
 
     <!-- Notifications -->
     <string name="notification_channel_updates">Episodes &amp; availability</string>

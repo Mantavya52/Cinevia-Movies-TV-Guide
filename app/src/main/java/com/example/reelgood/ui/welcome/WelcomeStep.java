@@ -10,7 +10,7 @@ import java.util.function.Supplier;
 
 /** The 12 welcome screens in order, with their texts and how many picks each one needs. */
 public enum WelcomeStep {
-    LANGUAGE(R.string.welcome_language_title, R.string.welcome_language_body, 1, true, LanguageFragment::new),
+    LANGUAGE(R.string.welcome_language_title, R.string.welcome_language_body, 1, false, LanguageFragment::new),
     GENDER(R.string.welcome_gender_title, R.string.welcome_gender_body, 1, false, GenderFragment::new),
     BIRTH_DATE(R.string.welcome_birth_title, R.string.welcome_birth_body, 0, false, BirthDateFragment::new),
     AGE_RANGE(R.string.welcome_age_title, R.string.welcome_age_body, 1, false, AgeRangeFragment::new),

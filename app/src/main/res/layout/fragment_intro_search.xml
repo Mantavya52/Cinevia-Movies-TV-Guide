@@ -23,7 +23,8 @@
             android:id="@+id/intro_art"
             android:layout_width="@dimen/art_search_width"
             android:layout_height="@dimen/art_search_height"
-            android:layout_centerInParent="true">
+            android:layout_centerInParent="true"
+            android:layoutDirection="ltr">
 
             <!-- Connectors are drawn first so the poster and chips sit on top. -->
             <com.example.reelgood.ui.common.NeonDashedView

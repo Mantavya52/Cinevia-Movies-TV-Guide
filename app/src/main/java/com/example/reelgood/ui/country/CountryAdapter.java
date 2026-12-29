@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.reelgood.R;
 import com.example.reelgood.data.model.Country;
+import com.example.reelgood.ui.common.Labels;
 import com.example.reelgood.ui.common.SelectableRowViewHolder;
 
 import java.util.List;
@@ -52,7 +53,8 @@ public class CountryAdapter extends RecyclerView.Adapter<SelectableRowViewHolder
     @Override
     public void onBindViewHolder(@NonNull SelectableRowViewHolder holder, int position) {
         Country country = countries.get(position);
-        holder.bindText(country.getName(), null, R.style.TextAppearance_ReelGood_RowTitle);
+        holder.bindText(Labels.of(holder.itemView.getContext(), country.getName()), null,
+                R.style.TextAppearance_ReelGood_RowTitle);
         holder.showFlag(country.getFlagRes());
         holder.setChecked(country.getCode().equals(selectedCode));
         holder.itemView.setOnClickListener(v -> listener.onCountryClick(country));

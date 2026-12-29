@@ -68,7 +68,7 @@ public class CollectionAdapter extends RecyclerView.Adapter<CollectionAdapter.Co
     @Override
     public void onBindViewHolder(@NonNull CollectionViewHolder holder, int position) {
         MediaCollection collection = collections.get(position);
-        holder.title.setText(collection.getName());
+        holder.title.setText(Labels.of(holder.itemView.getContext(), collection.getName()));
         String poster = posters.get(collection.getId());
         // A poster sits on a dark card instead of the colour, so the title stays readable.
         ViewCompat.setBackgroundTintList(holder.itemView, ColorStateList.valueOf(poster == null

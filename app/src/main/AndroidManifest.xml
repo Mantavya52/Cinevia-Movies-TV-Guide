@@ -92,6 +92,9 @@
             android:name=".ui.services.SelectServicesActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.language.SelectLanguageActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.welcome.GetStartedActivity"
             android:exported="false" />
         <!-- Home: Discover / Watch Next / Settings tabs. -->
@@ -132,6 +135,15 @@
             android:name=".ui.feedback.FeedbackActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Remembers the picked app language below Android 13. -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
         <!-- Lets other apps read the banner sent by "Share with Friends". -->
         <provider
             android:name="androidx.core.content.FileProvider"

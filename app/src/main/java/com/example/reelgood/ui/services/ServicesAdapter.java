@@ -1,5 +1,6 @@
 package com.example.reelgood.ui.services;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -100,7 +101,10 @@ public class ServicesAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     }
 
     private void bindService(SelectableRowViewHolder holder, StreamingService service) {
-        holder.bindText(service.getName(), service.getDescription(),
+        Context context = holder.itemView.getContext();
+        boolean bundle = service.isFreeBundle();
+        holder.bindText(bundle ? context.getString(R.string.free_bundle_name) : service.getName(),
+                bundle ? context.getString(R.string.free_bundle_about) : service.getDescription(),
                 R.style.TextAppearance_ReelGood_RowTitle_Bold);
         holder.showBadge(service.getBadgeLabel(), service.getBadgeColor(),
                 service.getBadgeTextColor(), service.isFreeBundle());

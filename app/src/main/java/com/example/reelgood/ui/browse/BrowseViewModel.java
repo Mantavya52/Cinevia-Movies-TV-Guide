@@ -14,20 +14,18 @@ import com.example.reelgood.data.local.UserPreferences;
 import com.example.reelgood.data.model.BrowseQuery;
 import com.example.reelgood.data.model.FilterState;
 import com.example.reelgood.data.model.LibraryEntry;
-import com.example.reelgood.data.model.MediaCollection;
 import com.example.reelgood.data.model.MediaItem;
 import com.example.reelgood.data.model.PageResult;
 import com.example.reelgood.data.model.SortOption;
 import com.example.reelgood.data.repository.BrowseRepository;
 import com.example.reelgood.data.repository.LibraryRepository;
 import com.example.reelgood.data.repository.LoadCallback;
-import com.example.reelgood.data.repository.SelectionRepository;
 import com.example.reelgood.data.repository.TmdbQueries;
+import com.example.reelgood.ui.common.CollectionPosters;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -63,7 +61,7 @@ public class BrowseViewModel extends ViewModel {
     private final BrowseRepository repository = BrowseRepository.getInstance();
     private final LibraryRepository library = LibraryRepository.getInstance();
     private final MutableLiveData<State> state = new MutableLiveData<>();
-    private final MutableLiveData<Map<String, String>> genrePosters = new MutableLiveData<>();
+    private final CollectionPosters genrePosters = new CollectionPosters();
     @Nullable
     private final BrowseQuery query;
     private final boolean tracked;
@@ -88,7 +86,7 @@ public class BrowseViewModel extends ViewModel {
         } else {
             loadMore();
             if (showsGenres()) {
-                loadGenrePosters();
+                genrePosters.load(TmdbQueries.genresFor(getScope()));
             }
         }
     }
@@ -96,7 +94,7 @@ public class BrowseViewModel extends ViewModel {
     /** Poster path of the first title in each genre, by genre card id. */
     @NonNull
     public LiveData<Map<String, String>> getGenrePosters() {
-        return genrePosters;
+        return genrePosters.get();
     }
 
     @NonNull
@@ -223,42 +221,6 @@ public class BrowseViewModel extends ViewModel {
             added++;
         }
         return added;
-    }
-
-    /** Asks for each genre's own list, so the card shows the title that opens first in it. */
-    private void loadGenrePosters() {
-        String region = SelectionRepository.getInstance().getRegion();
-        Map<String, String> found = new HashMap<>();
-        for (MediaCollection genre : TmdbQueries.genresFor(getScope())) {
-            repository.loadPage(TmdbQueries.forCollection(genre, region), SortOption.DEFAULT,
-                    FilterState.any(), 1, new LoadCallback<PageResult<MediaItem>>() {
-                        @Override
-                        public void onLoaded(@NonNull PageResult<MediaItem> result) {
-                            String poster = firstPoster(result.items);
-                            if (poster != null) {
-                                found.put(genre.getId(), poster);
-                                genrePosters.setValue(new HashMap<>(found));
-                            }
-                        }
-
-                        @Override
-                        public void onFailed(@NonNull Exception error) {
-                            // The card keeps its colour.
-                            Log.w(TAG, "Genre poster failed to load", error);
-                        }
-                    });
-        }
-    }
-
-    @Nullable
-    private String firstPoster(List<MediaItem> titles) {
-        boolean showLibrary = UserPreferences.getInstance().isShowLibraryInBrowse();
-        for (MediaItem title : titles) {
-            if (title.getPosterPath() != null && (showLibrary || !isInLibrary(title))) {
-                return title.getPosterPath();
-            }
-        }
-        return null;
     }
 
     private boolean isInLibrary(MediaItem item) {
