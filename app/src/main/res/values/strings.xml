@@ -2,7 +2,6 @@
     <string name="app_name">Cinevia</string>
 
     <!-- Common -->
-    <string name="action_next">Next</string>
     <string name="action_done">Done</string>
     <string name="action_close">Close</string>
     <string name="cd_selected">Selected</string>
@@ -22,7 +21,6 @@
     <string name="intro_track_body">Queue up all the TV and movies you want to see and never worry about what to watch again!</string>
     <string name="intro_recommend_title">Recommendations, ratings &amp; more!</string>
     <string name="intro_recommend_body">Get personalized picks for what to watch or sort and filter by TMDB rating.</string>
-    <string name="intro_lets_go">Let\'s Go</string>
 
     <!-- Onboarding art labels (placeholders for brand artwork) -->
     <string name="art_showtime">SHOWTIME</string>
@@ -35,6 +33,7 @@
     <string name="art_search_query">The Avengers</string>
     <string name="art_disney_plus">Disney+</string>
     <string name="art_track_show">Rick &amp; Morty</string>
+    <string name="art_track_show_soon">Stranger Things</string>
     <string name="art_track_status">New Episode!</string>
     <string name="rating_badge">TMDB</string>
     <string name="art_rating_score">8.2</string>

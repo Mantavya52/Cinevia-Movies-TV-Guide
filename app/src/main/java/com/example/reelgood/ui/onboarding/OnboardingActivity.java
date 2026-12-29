@@ -2,7 +2,6 @@ package com.example.reelgood.ui.onboarding;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
@@ -12,22 +11,18 @@ import com.example.reelgood.R;
 import com.example.reelgood.data.local.UserPreferences;
 import com.example.reelgood.ui.base.BaseActivity;
 import com.example.reelgood.ui.common.PageIndicatorView;
-import com.example.reelgood.ui.common.ViewAnimations;
-import com.example.reelgood.ui.country.SelectCountryActivity;
 import com.example.reelgood.ui.main.MainActivity;
+import com.example.reelgood.ui.welcome.GetStartedActivity;
 
 /**
- * First screen for new users: 4 intro pages (one Fragment each) in a vertical ViewPager2.
- * Users move with the "Next" button or by swiping up/down. The last page swaps "Next" for
- * "Let's Go" (-> Select Country). Once onboarding is done it opens home directly.
+ * Shown to new users after Select Services: 4 intro pages (one Fragment each) in a vertical ViewPager2.
+ * Users move with the button or by swiping up/down. The last page opens Get Started. Once onboarding is done it opens home directly.
  */
 public class OnboardingActivity extends BaseActivity {
 
     private ViewPager2 pager;
     private OnboardingPagerAdapter adapter;
     private PageIndicatorView dots;
-    private View nextButton;
-    private View letsGoButton;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -43,11 +38,9 @@ public class OnboardingActivity extends BaseActivity {
 
         pager = findViewById(R.id.intro_pager);
         dots = findViewById(R.id.intro_dots);
-        nextButton = findViewById(R.id.intro_btn_next);
-        letsGoButton = findViewById(R.id.intro_btn_lets_go);
 
         setUpPager();
-        setUpButtons();
+        setUpButton();
         setUpBackNavigation();
     }
 
@@ -64,17 +57,18 @@ public class OnboardingActivity extends BaseActivity {
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
                 dots.onPageScrolled(position, positionOffset);
             }
-
-            @Override
-            public void onPageSelected(int position) {
-                showLastPageButtons(adapter.isLastPage(position));
-            }
         });
     }
 
-    private void setUpButtons() {
-        nextButton.setOnClickListener(v -> pager.setCurrentItem(pager.getCurrentItem() + 1, true));
-        letsGoButton.setOnClickListener(v -> startActivity(new Intent(this, SelectCountryActivity.class)));
+    private void setUpButton() {
+        findViewById(R.id.intro_button).setOnClickListener(v -> {
+            int current = pager.getCurrentItem();
+            if (adapter.isLastPage(current)) {
+                startActivity(new Intent(this, GetStartedActivity.class));
+            } else {
+                pager.setCurrentItem(current + 1, true);
+            }
+        });
     }
 
     /** Back on pages 2-4 goes to the previous page instead of closing the app. */
@@ -91,14 +85,5 @@ public class OnboardingActivity extends BaseActivity {
                 }
             }
         });
-    }
-
-    /** Cross-fades between "Next" and "Let's Go". */
-    private void showLastPageButtons(boolean lastPage) {
-        if (lastPage) {
-            ViewAnimations.crossFade(letsGoButton, nextButton);
-        } else {
-            ViewAnimations.crossFade(nextButton, letsGoButton);
-        }
     }
 }

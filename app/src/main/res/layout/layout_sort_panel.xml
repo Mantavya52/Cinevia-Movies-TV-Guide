@@ -1,32 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Sort By" panel: centred title, close button, then the options (added by SortPanelController). -->
+<!-- "Sort By" panel: title, close button, then the options (added by SortPanelController). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_panel"
+    android:background="@drawable/bg_filter_panel"
     android:orientation="vertical"
-    android:paddingBottom="@dimen/panel_padding"
     android:visibility="gone">
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/panel_header_height">
 
-        <!-- Spans from the close button's width to the close button, so it stays centred. -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/panel_close_size"
+            android:layout_marginStart="@dimen/panel_padding"
             android:layout_toStartOf="@+id/sort_close"
             android:ellipsize="end"
-            android:gravity="center"
             android:maxLines="1"
             android:text="@string/sort_title"
             android:textAppearance="@style/TextAppearance.ReelGood.PanelTitle" />
 
         <ImageButton
-            android:id="@+id/sort_close"
+            android:id="@id/sort_close"
             android:layout_width="@dimen/panel_close_size"
             android:layout_height="@dimen/panel_close_size"
             android:layout_alignParentEnd="true"
@@ -34,14 +31,17 @@
             android:layout_marginEnd="@dimen/space_xs"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/action_close"
-            android:padding="@dimen/space_m"
+            android:padding="@dimen/panel_close_padding"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_close" />
+            android:src="@drawable/ic_panel_close" />
     </RelativeLayout>
+
+    <View style="@style/Widget.ReelGood.Divider" />
 
     <LinearLayout
         android:id="@+id/sort_options"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical" />
+        android:orientation="vertical"
+        android:padding="@dimen/space_s" />
 </LinearLayout>

@@ -138,7 +138,9 @@ public class BrowseActivity extends NavActivity implements PosterAdapter.Listene
             CollectionAdapter cards = new CollectionAdapter(
                     collection -> Navigator.collection(this, collection));
             cards.submit(TmdbQueries.genresFor(viewModel.getScope()));
+            genreList.setItemAnimator(null); // Posters fade in by themselves.
             genreList.setAdapter(cards);
+            viewModel.getGenrePosters().observe(this, cards::setPosters);
         }
 
         sortButton = header.findViewById(R.id.browse_sort);

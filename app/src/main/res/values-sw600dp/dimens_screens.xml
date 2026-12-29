@@ -2,7 +2,7 @@
 <!-- Tablets: larger type and touch targets for the screens after Discover. -->
 <resources>
     <dimen name="tab_bar_height">56dp</dimen>
-    <dimen name="sort_option_height">42dp</dimen>
+    <dimen name="sort_option_height">56dp</dimen>
 
     <dimen name="action_circle">64dp</dimen>
     <dimen name="action_icon_padding">18dp</dimen>

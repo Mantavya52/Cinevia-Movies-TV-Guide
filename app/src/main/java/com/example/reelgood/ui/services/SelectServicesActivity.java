@@ -3,7 +3,7 @@ package com.example.reelgood.ui.services;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -13,22 +13,21 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.reelgood.R;
-import com.example.reelgood.data.local.UserPreferences;
 import com.example.reelgood.data.model.StreamingService;
 import com.example.reelgood.data.repository.SelectionRepository;
 import com.example.reelgood.ui.base.BaseActivity;
 import com.example.reelgood.ui.common.ServiceApps;
 import com.example.reelgood.ui.common.ToolbarController;
 import com.example.reelgood.ui.common.ViewAnimations;
-import com.example.reelgood.ui.main.MainActivity;
+import com.example.reelgood.ui.onboarding.OnboardingActivity;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 /**
- * Onboarding step 3: choose the services you have. "Done" slides up once at least one is picked;
- * it saves the picks, marks onboarding done and opens home. The close button returns to the
+ * Onboarding, after the country: choose the services you have. The button slides up once at least one is picked;
+ * it saves the picks, and opens the intro pages. The close button returns to the
  * country screen. Opened from Settings or Discover (edit mode) it starts with the saved picks,
  * and "Done" saves and goes back.
  */
@@ -38,7 +37,7 @@ public class SelectServicesActivity extends BaseActivity implements ServicesAdap
 
     private SelectServicesViewModel viewModel;
     private ServicesAdapter adapter;
-    private View doneButton;
+    private TextView doneButton;
     private boolean edit;
 
     /** Services picker opened from Settings / Discover to change the saved picks. */
@@ -64,6 +63,7 @@ public class SelectServicesActivity extends BaseActivity implements ServicesAdap
             viewModel.preselect(SelectionRepository.getInstance().getServiceIds());
         }
         doneButton = findViewById(R.id.services_done);
+        doneButton.setText(edit ? R.string.action_done : R.string.welcome_continue);
         doneButton.setOnClickListener(v -> save());
 
         setUpList();
@@ -104,7 +104,7 @@ public class SelectServicesActivity extends BaseActivity implements ServicesAdap
         }
     }
 
-    /** Saves the picks; during onboarding also finishes it and opens the home screen. */
+    /** Saves the picks; during onboarding opens the intro pages next. */
     private void save() {
         Set<String> ids = viewModel.getSelectedIds().getValue();
         SelectionRepository.getInstance().setServiceIds(ids != null ? ids : new HashSet<>());
@@ -112,9 +112,6 @@ public class SelectServicesActivity extends BaseActivity implements ServicesAdap
             finish();
             return;
         }
-        UserPreferences.getInstance().setOnboarded(true);
-        Intent intent = new Intent(this, MainActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
+        startActivity(new Intent(this, OnboardingActivity.class));
     }
 }

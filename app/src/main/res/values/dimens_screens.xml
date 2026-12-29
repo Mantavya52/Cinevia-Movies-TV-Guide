@@ -6,9 +6,11 @@
 <resources>
     <!-- Shared -->
     <dimen name="panel_radius">8dp</dimen>
-    <dimen name="panel_padding">17dp</dimen>
-    <dimen name="panel_header_height">48dp</dimen>
-    <dimen name="panel_close_size">40dp</dimen>
+    <dimen name="panel_padding">20dp</dimen>
+    <dimen name="panel_header_height">56dp</dimen>
+    <dimen name="panel_close_size">48dp</dimen>
+    <dimen name="panel_close_padding">15dp</dimen>
+    <dimen name="filter_panel_radius">16dp</dimen>
     <dimen name="text_panel_title">@dimen/type_section</dimen>
     <dimen name="status_padding">32dp</dimen>
     <dimen name="empty_text_margin_horizontal">32dp</dimen>
@@ -29,15 +31,15 @@
     <dimen name="browse_button_gap">17dp</dimen>
     <dimen name="browse_grid_margin_top">34dp</dimen>
     <dimen name="browse_grid_gap">17dp</dimen>
-    <dimen name="sort_option_height">34dp</dimen>
-    <dimen name="sort_option_indent">35dp</dimen>
-    <dimen name="text_sort_option">@dimen/type_subtitle</dimen>
+    <dimen name="sort_option_height">48dp</dimen>
+    <dimen name="text_sort_option">@dimen/type_body</dimen>
     <dimen name="filter_block_gap">20dp</dimen>
     <dimen name="filter_slider_height">48dp</dimen>
-    <dimen name="filter_type_height">36dp</dimen>
-    <dimen name="text_filter_label">@dimen/type_subtitle</dimen>
-    <dimen name="slider_track_height">5dp</dimen>
-    <dimen name="slider_thumb_radius">12dp</dimen>
+    <dimen name="filter_type_height">40dp</dimen>
+    <dimen name="filter_type_group_radius">12dp</dimen>
+    <dimen name="text_filter_label">@dimen/type_body</dimen>
+    <dimen name="slider_track_height">4dp</dimen>
+    <dimen name="slider_thumb_radius">10dp</dimen>
 
     <!-- Title details -->
     <dimen name="details_top_bar_height">56dp</dimen>

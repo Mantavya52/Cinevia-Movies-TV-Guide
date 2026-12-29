@@ -31,8 +31,8 @@
     <string name="filter_title">Filters</string>
     <string name="filter_score">TMDB Rating</string>
     <string name="filter_year">Release Year</string>
-    <string name="filter_range">%1$d - %2$d</string>
-    <string name="filter_rating_range">%1$s - %2$s</string>
+    <string name="filter_range">%1$d – %2$d</string>
+    <string name="filter_rating_range">%1$s – %2$s</string>
     <string name="filter_type_all">Movies &amp; TV</string>
     <string name="filter_type_movies">Movies</string>
     <string name="filter_type_tv">TV</string>

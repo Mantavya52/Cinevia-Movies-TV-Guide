@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Featured Collections" card: tinted box (artwork comes later) with a centred title. -->
+<!-- "Featured Collections" card: tinted box, or a see-through poster (genres), with a centred title. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="@dimen/collection_card_width"
@@ -8,6 +8,15 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="@drawable/fg_collection_split">
+
+    <ImageView
+        android:id="@+id/collection_poster"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.5"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/collection_title"

@@ -38,14 +38,7 @@
 
     <TextView
         android:id="@+id/country_done"
-        style="@style/Widget.ReelGood.Button.Primary"
-        android:layout_width="match_parent"
-        android:layout_alignParentBottom="true"
-        android:layout_marginStart="@dimen/done_button_margin_horizontal"
-        android:layout_marginEnd="@dimen/done_button_margin_horizontal"
-        android:layout_marginBottom="@dimen/done_button_margin_bottom"
+        style="@style/Widget.ReelGood.Button.Primary.Onboarding"
         android:text="@string/action_done"
-        android:fontFamily="@font/poppins_bold"
-        android:textSize="@dimen/text_welcome_button"
         android:visibility="gone" />
 </RelativeLayout>

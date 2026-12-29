@@ -8,7 +8,7 @@ import com.example.reelgood.R;
 
 import java.util.function.Supplier;
 
-/** The 13 welcome screens in order, with their texts and how many picks each one needs. */
+/** The 12 welcome screens in order, with their texts and how many picks each one needs. */
 public enum WelcomeStep {
     LANGUAGE(R.string.welcome_language_title, R.string.welcome_language_body, 1, true, LanguageFragment::new),
     GENDER(R.string.welcome_gender_title, R.string.welcome_gender_body, 1, false, GenderFragment::new),
@@ -21,8 +21,7 @@ public enum WelcomeStep {
     WATCH_TIME(R.string.welcome_when_title, R.string.welcome_when_body, 1, false, WatchTimeFragment::new),
     COMPANY(R.string.welcome_with_title, R.string.welcome_with_body, 1, true, CompanyFragment::new),
     DISCOVER(R.string.welcome_discover_title, R.string.welcome_discover_body, 0, false, DiscoverMoviesFragment::new),
-    SWIPE(R.string.welcome_swipe_title, R.string.welcome_swipe_body, 0, false, SwipeMoviesFragment::new),
-    READY(R.string.welcome_ready_title, R.string.welcome_ready_body, 0, false, GetStartedFragment::new);
+    SWIPE(R.string.welcome_swipe_title, R.string.welcome_swipe_body, 0, false, SwipeMoviesFragment::new);
 
     @StringRes
     final int title;

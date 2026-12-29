@@ -78,11 +78,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <!-- 13 welcome screens for new users, then the onboarding below. -->
+        <!-- New users: 12 welcome screens, country, services, intro pages, Get Started, then home. -->
         <activity
             android:name=".ui.welcome.WelcomeActivity"
             android:exported="false" />
-        <!-- Onboarding: intro pages -> country -> services, then home. -->
         <activity
             android:name=".ui.onboarding.OnboardingActivity"
             android:exported="false" />
@@ -91,6 +90,9 @@
             android:exported="false" />
         <activity
             android:name=".ui.services.SelectServicesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.welcome.GetStartedActivity"
             android:exported="false" />
         <!-- Home: Discover / Watch Next / Settings tabs. -->
         <activity

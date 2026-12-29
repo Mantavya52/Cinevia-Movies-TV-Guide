@@ -11,13 +11,27 @@
     </style>
 
     <style name="TextAppearance.ReelGood.SortOption" parent="">
-        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
         <item name="android:textSize">@dimen/text_sort_option</item>
-        <item name="android:textColor">@color/rg_text_primary</item>
+        <item name="android:textColor">@color/sort_option_text</item>
     </style>
 
     <style name="TextAppearance.ReelGood.FilterLabel" parent="TextAppearance.ReelGood.SortOption">
         <item name="android:textSize">@dimen/text_filter_label</item>
+        <item name="android:textColor">@color/rg_text_primary</item>
+    </style>
+
+    <!-- Pill showing the chosen range next to a filter label. -->
+    <style name="Widget.ReelGood.FilterValue" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_filter_value</item>
+        <item name="android:paddingStart">@dimen/space_m</item>
+        <item name="android:paddingEnd">@dimen/space_m</item>
+        <item name="android:paddingTop">@dimen/space_xs</item>
+        <item name="android:paddingBottom">@dimen/space_xs</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAppearance">@style/TextAppearance.ReelGood.FilterLabel</item>
     </style>
 
     <!-- Range sliders: white thumbs on a magenta / light grey track, no value bubble. -->

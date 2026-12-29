@@ -3,6 +3,7 @@ package com.example.reelgood.ui.watchnext;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -17,8 +18,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.reelgood.R;
 import com.example.reelgood.data.model.EpisodeCard;
 import com.example.reelgood.data.model.MediaItem;
+import com.example.reelgood.data.remote.TmdbImages;
 import com.example.reelgood.ui.common.DefaultPosterLookup;
 import com.example.reelgood.ui.common.GridSpacingDecoration;
+import com.example.reelgood.ui.common.Images;
 import com.example.reelgood.ui.common.Navigator;
 import com.example.reelgood.ui.common.PosterAdapter;
 import com.example.reelgood.ui.common.PosterMenu;
@@ -38,6 +41,9 @@ import java.util.List;
 public class WatchNextFragment extends Fragment implements PosterAdapter.Listener {
 
     private static final int TAB_TV = 0;
+    /** Wide TMDB pictures for the empty lists: Rick and Morty, and Stranger Things. */
+    private static final String ART_CONTINUE = "/iFOkrSrJRwE27PwbyQeYLlMJXzw.jpg";
+    private static final String ART_COMING_SOON = "/9P4IIMYY3HifqeruZq0ZZ9g7YUi.jpg";
 
     private WatchNextViewModel viewModel;
     private RecyclerView tvList;
@@ -47,6 +53,8 @@ public class WatchNextFragment extends Fragment implements PosterAdapter.Listene
     private StatusAdapter episodeStatus;
     private ViewAdapter tvEmpty;
     private TextView tvEmptyText;
+    private ImageView tvEmptyArt;
+    private TextView tvEmptyCaption;
     private SubTabsController episodeTabs;
 
     private PosterAdapter movies;
@@ -107,6 +115,10 @@ public class WatchNextFragment extends Fragment implements PosterAdapter.Listene
 
         View empty = inflater.inflate(R.layout.layout_watch_next_empty, tvList, false);
         tvEmptyText = empty.findViewById(R.id.empty_text);
+        tvEmptyArt = empty.findViewById(R.id.art_poster);
+        tvEmptyArt.setClipToOutline(true);
+        tvEmptyArt.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        tvEmptyCaption = empty.findViewById(R.id.art_caption);
         tvEmpty = new ViewAdapter(empty);
 
         cards = new EpisodeCardAdapter(card -> Navigator.details(requireContext(), card.show),
@@ -168,6 +180,13 @@ public class WatchNextFragment extends Fragment implements PosterAdapter.Listene
         tvEmpty.setVisible(empty);
         tvEmptyText.setText(comingSoon ? R.string.watch_next_empty_soon
                 : R.string.watch_next_empty_tv);
+        if (empty) {
+            tvEmptyCaption.setText(comingSoon ? R.string.art_track_show_soon
+                    : R.string.art_track_show);
+            Images.load(tvEmptyArt, TmdbImages.backdrop(
+                    comingSoon ? ART_COMING_SOON : ART_CONTINUE,
+                    getResources().getDimensionPixelSize(R.dimen.art_track_poster_width)));
+        }
     }
 
     private void renderMovies() {

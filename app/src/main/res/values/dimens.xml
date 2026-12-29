@@ -54,13 +54,10 @@
     <dimen name="button_height">44dp</dimen>
     <dimen name="button_radius">8dp</dimen>
     <dimen name="intro_button_width">129dp</dimen>
-    <dimen name="done_button_margin_horizontal">74dp</dimen>
-    <dimen name="done_button_margin_bottom">24dp</dimen>
 
     <!-- Onboarding layout -->
-    <dimen name="intro_button_margin_bottom">40dp</dimen>
     <!-- Space reserved under the intro text for the activity's button bar
-         (= button_height + intro_button_margin_bottom + gap). -->
+         (= welcome_button_height + space_xl + gap). -->
     <dimen name="intro_text_margin_bottom">112dp</dimen>
     <dimen name="intro_title_margin_end">56dp</dimen>
     <dimen name="intro_body_margin_end">100dp</dimen>

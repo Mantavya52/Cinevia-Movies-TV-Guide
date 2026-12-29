@@ -3,7 +3,7 @@ package com.example.reelgood.ui.country;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -19,7 +19,7 @@ import com.example.reelgood.ui.common.ViewAnimations;
 import com.example.reelgood.ui.services.SelectServicesActivity;
 
 /**
- * Onboarding step 2: pick a country. The magenta "Done" button slides up after a pick, saves it
+ * Onboarding, after the welcome screens: pick a country. The button slides up after a pick, saves it
  * and opens the services picker. Opened from Settings or Discover (edit mode) it starts on the
  * saved country, and "Done" saves and goes back.
  */
@@ -29,7 +29,7 @@ public class SelectCountryActivity extends BaseActivity {
 
     private SelectCountryViewModel viewModel;
     private CountryAdapter adapter;
-    private View doneButton;
+    private TextView doneButton;
 
     /** Country picker opened from Settings / Discover to change the saved country. */
     @NonNull
@@ -55,6 +55,7 @@ public class SelectCountryActivity extends BaseActivity {
             viewModel.preselect(SelectionRepository.getInstance().getCountry().getCode());
         }
         doneButton = findViewById(R.id.country_done);
+        doneButton.setText(edit ? R.string.action_done : R.string.welcome_continue);
         doneButton.setOnClickListener(v -> {
             String code = viewModel.getSelectedCode().getValue();
             if (code != null) {

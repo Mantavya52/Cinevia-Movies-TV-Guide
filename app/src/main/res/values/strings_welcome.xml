@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Texts of the 13 welcome screens. Answers are never saved, so no text promises otherwise. -->
+<!-- Texts of the welcome screens. Answers are never saved, so no text promises otherwise. -->
 <resources>
     <string name="welcome_continue">Continue</string>
     <string name="welcome_get_started">Get Started</string>
@@ -166,5 +166,5 @@
     </string-array>
 
     <string name="welcome_ready_title">Your entertainment journey starts here!</string>
-    <string name="welcome_ready_body">Next, a quick tour, then pick your country and services.</string>
+    <string name="welcome_ready_body">Everything is ready. Start exploring movies and TV shows now.</string>
 </resources>

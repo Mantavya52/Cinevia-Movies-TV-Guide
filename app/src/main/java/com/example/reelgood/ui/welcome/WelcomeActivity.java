@@ -12,10 +12,10 @@ import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.reelgood.R;
 import com.example.reelgood.ui.base.BaseActivity;
-import com.example.reelgood.ui.onboarding.OnboardingActivity;
+import com.example.reelgood.ui.country.SelectCountryActivity;
 
 /**
- * The 13 welcome screens shown to new users before the intro pages. Pages move only with the
+ * The 12 welcome screens shown to new users, followed by Select Country. Pages move only with the
  * button and the phone's back, because some need an answer first. The answers change nothing in the app.
  */
 public class WelcomeActivity extends BaseActivity {
@@ -67,14 +67,13 @@ public class WelcomeActivity extends BaseActivity {
         if (!viewModel.isComplete(step)) {
             return;
         }
-        if (step != WelcomeStep.READY) {
+        if (pager.getCurrentItem() < WelcomeStep.values().length - 1) {
             pager.setCurrentItem(pager.getCurrentItem() + 1);
             return;
         }
-        startActivity(new Intent(this, OnboardingActivity.class),
+        startActivity(new Intent(this, SelectCountryActivity.class),
                 ActivityOptions.makeCustomAnimation(this,
                         android.R.anim.fade_in, android.R.anim.fade_out).toBundle());
-        finish();
     }
 
     private WelcomeStep currentStep() {
@@ -91,8 +90,7 @@ public class WelcomeActivity extends BaseActivity {
             button.setText(getResources().getQuantityString(
                     R.plurals.welcome_pick_more, missing, missing));
         } else {
-            button.setText(step == WelcomeStep.READY
-                    ? R.string.welcome_get_started : R.string.welcome_continue);
+            button.setText(R.string.welcome_continue);
         }
     }
 }

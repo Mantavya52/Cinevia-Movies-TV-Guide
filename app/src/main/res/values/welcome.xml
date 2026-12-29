@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sizes, colours and styles used only by the 13 welcome screens. -->
+<!-- Sizes, colours and styles used only by the welcome screens. -->
 <resources>
     <color name="welcome_icon_box">#1FFFFFFF</color>
     <color name="welcome_glow">#66F0148C</color>
@@ -29,6 +29,18 @@
     <style name="TextAppearance.ReelGood.WelcomeSubtitle" parent="TextAppearance.ReelGood.RowSubtitle">
         <item name="android:textSize">@dimen/text_caption</item>
         <item name="android:textColor">@color/welcome_subtitle_text</item>
+    </style>
+
+    <!-- The big bottom button of every onboarding screen (inside a RelativeLayout). -->
+    <style name="Widget.ReelGood.Button.Primary.Onboarding">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/welcome_button_height</item>
+        <item name="android:layout_alignParentBottom">true</item>
+        <item name="android:layout_marginStart">@dimen/welcome_margin</item>
+        <item name="android:layout_marginEnd">@dimen/welcome_margin</item>
+        <item name="android:layout_marginBottom">@dimen/space_xl</item>
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:textSize">@dimen/text_welcome_button</item>
     </style>
 
     <!-- Tappable answer -->
