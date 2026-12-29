@@ -33,7 +33,7 @@
             <!-- Your Services -->
             <TextView
                 style="@style/Widget.ReelGood.SettingsHeading"
-                android:layout_marginTop="@dimen/space_s"
+                android:layout_marginTop="@dimen/space_xs"
                 android:text="@string/settings_your_services" />
 
             <TextView
@@ -86,8 +86,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="?attr/selectableItemBackground"
-                android:paddingTop="@dimen/space_xs"
-                android:paddingBottom="@dimen/space_xs"
+                android:paddingTop="@dimen/space_s"
+                android:paddingBottom="@dimen/space_s"
                 android:text="@string/settings_notifications_blocked"
                 android:textColor="@color/rg_green"
                 android:textSize="@dimen/text_settings_body"
@@ -115,6 +115,10 @@
                 style="@style/Widget.ReelGood.SettingsHeading"
                 android:text="@string/settings_account" />
 
+            <View
+                style="@style/Widget.ReelGood.Divider"
+                android:layout_marginTop="@dimen/space_m" />
+
             <include
                 android:id="@+id/settings_name"
                 layout="@layout/item_account_row" />
@@ -136,21 +140,21 @@
                 android:id="@+id/settings_share"
                 style="@style/Widget.ReelGood.Button.Secondary"
                 android:layout_width="match_parent"
-                android:layout_marginTop="@dimen/settings_section_inner_gap"
+                android:layout_marginTop="@dimen/space_m"
                 android:text="@string/settings_share_app" />
 
             <TextView
                 android:id="@+id/settings_rate"
                 style="@style/Widget.ReelGood.Button.Secondary"
                 android:layout_width="match_parent"
-                android:layout_marginTop="@dimen/space_m"
+                android:layout_marginTop="@dimen/space_l"
                 android:text="@string/settings_rate_us" />
 
             <TextView
                 android:id="@+id/settings_privacy"
                 style="@style/Widget.ReelGood.Button.Secondary"
                 android:layout_width="match_parent"
-                android:layout_marginTop="@dimen/space_m"
+                android:layout_marginTop="@dimen/space_l"
                 android:text="@string/settings_privacy_policy" />
 
             <TextView

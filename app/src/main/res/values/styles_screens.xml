@@ -144,16 +144,30 @@
         <item name="android:textColor">@color/rg_text_secondary</item>
     </style>
 
+    <!-- Grey text under a Settings row title. -->
+    <style name="TextAppearance.ReelGood.SettingRowBody" parent="TextAppearance.ReelGood.SettingBody">
+        <item name="android:textSize">@dimen/text_setting_row_body</item>
+    </style>
+
     <style name="TextAppearance.ReelGood.Account" parent="">
         <item name="android:fontFamily">@font/figtree_regular</item>
         <item name="android:textSize">@dimen/text_account</item>
         <item name="android:textColor">@color/rg_text_primary</item>
     </style>
 
-    <!-- Settings switch: small grey/green thumb on a thin track. -->
-    <style name="Widget.ReelGood.Switch" parent="">
+    <!-- Settings switch: round grey/green thumb on a thinner track (no Material 3 pill). -->
+    <style name="Widget.ReelGood.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:background">@null</item>
+        <item name="android:thumb">@drawable/bg_switch_thumb</item>
+        <item name="track">@drawable/bg_switch_track</item>
+        <item name="switchMinWidth">0dp</item>
+        <item name="switchPadding">0dp</item>
+        <item name="showText">false</item>
         <item name="thumbTint">@color/switch_thumb</item>
         <item name="trackTint">@color/switch_track</item>
     </style>
@@ -163,6 +177,7 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">@dimen/settings_section_gap</item>
+        <item name="android:layout_marginBottom">@dimen/settings_heading_margin_bottom</item>
         <item name="android:fontFamily">@font/figtree_bold</item>
         <item name="android:textSize">@dimen/text_settings_heading</item>
         <item name="android:textColor">@color/rg_text_primary</item>

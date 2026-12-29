@@ -31,6 +31,8 @@
 
     <dimen name="text_setting_title">23sp</dimen>
     <dimen name="text_setting_body">19sp</dimen>
+    <dimen name="text_setting_row_body">18sp</dimen>
+    <dimen name="text_settings_heading">30sp</dimen>
     <dimen name="text_settings_body">18sp</dimen>
     <dimen name="text_account">21sp</dimen>
     <dimen name="dropdown_width">140dp</dimen>

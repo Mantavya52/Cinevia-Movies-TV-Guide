@@ -30,6 +30,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.content.res.AppCompatResources;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.util.Consumer;
 import androidx.fragment.app.Fragment;
@@ -45,7 +46,6 @@ import com.example.reelgood.ui.common.Navigator;
 import com.example.reelgood.ui.common.ServiceBadges;
 import com.example.reelgood.ui.common.ToolbarController;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.materialswitch.MaterialSwitch;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -243,7 +243,7 @@ public class SettingsFragment extends Fragment {
                              boolean on, @NonNull Consumer<Boolean> save) {
         ((TextView) row.findViewById(R.id.setting_title)).setText(title);
         ((TextView) row.findViewById(R.id.setting_body)).setText(body);
-        MaterialSwitch toggle = row.findViewById(R.id.setting_switch);
+        SwitchCompat toggle = row.findViewById(R.id.setting_switch);
         toggle.setChecked(on);
         toggle.setContentDescription(getString(title));
         toggle.setOnCheckedChangeListener((button, checked) -> save.accept(checked));

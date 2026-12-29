@@ -1,28 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Browse setting: title and switch on one line, grey text below, divider under the row.
+     The text sits below the title (not the switch), so a title on two lines never overlaps it.
      The row is included several times, so the switches share one id: saveEnabled is off, or
      Android would restore the last switch's state into all of them. UserPreferences keeps it. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:paddingTop="@dimen/settings_row_padding_vertical">
+    android:layout_height="wrap_content">
 
-    <com.google.android.material.materialswitch.MaterialSwitch
+    <androidx.appcompat.widget.SwitchCompat
         android:id="@+id/setting_switch"
         style="@style/Widget.ReelGood.Switch"
-        android:saveEnabled="false"
         android:layout_alignParentTop="true"
-        android:layout_alignParentEnd="true" />
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="@dimen/settings_row_padding_top"
+        android:layout_marginEnd="@dimen/space_xs"
+        android:saveEnabled="false" />
 
     <TextView
         android:id="@+id/setting_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignBaseline="@id/setting_switch"
         android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="@dimen/settings_row_padding_top"
         android:layout_marginEnd="@dimen/space_m"
         android:layout_toStartOf="@id/setting_switch"
+        android:includeFontPadding="false"
         android:textAppearance="@style/TextAppearance.ReelGood.SettingTitle"
         tools:text="Make Watch Next Home" />
 
@@ -30,13 +34,16 @@
         android:id="@+id/setting_body"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/setting_switch"
+        android:layout_below="@id/setting_title"
+        android:layout_marginTop="@dimen/settings_row_text_gap"
         android:layout_marginEnd="@dimen/settings_body_margin_end"
-        android:textAppearance="@style/TextAppearance.ReelGood.SettingBody"
+        android:includeFontPadding="false"
+        android:lineSpacingMultiplier="1.08"
+        android:textAppearance="@style/TextAppearance.ReelGood.SettingRowBody"
         tools:text="When this is on, opening the app will bring you to your watch next tab instead of the discover tab" />
 
     <View
         style="@style/Widget.ReelGood.Divider"
         android:layout_below="@id/setting_body"
-        android:layout_marginTop="@dimen/settings_row_padding_vertical" />
+        android:layout_marginTop="@dimen/settings_row_padding_bottom" />
 </RelativeLayout>
