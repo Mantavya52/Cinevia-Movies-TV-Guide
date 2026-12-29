@@ -2,11 +2,12 @@
 <!-- Sizes, colours and styles used only by the 13 welcome screens. -->
 <resources>
     <color name="welcome_icon_box">#1FFFFFFF</color>
-    <color name="welcome_glow">#667500DD</color>
+    <color name="welcome_glow">#66F0148C</color>
 
     <dimen name="welcome_margin">16dp</dimen>
     <dimen name="welcome_radius">14dp</dimen>
     <dimen name="welcome_stroke">1dp</dimen>
+    <dimen name="welcome_stroke_selected">2dp</dimen>
     <dimen name="welcome_gap">12dp</dimen>
     <dimen name="welcome_button_height">52dp</dimen>
     <dimen name="welcome_icon">26dp</dimen>
@@ -18,7 +19,8 @@
     <dimen name="welcome_art_card_height">192dp</dimen>
     <dimen name="welcome_art_fan">70dp</dimen>
     <dimen name="welcome_logo">150dp</dimen>
-    <dimen name="text_welcome_title">27sp</dimen>
+    <dimen name="text_welcome_title">@dimen/type_headline</dimen>
+    <dimen name="text_welcome_button">@dimen/type_subtitle</dimen>
 
     <style name="TextAppearance.ReelGood.WelcomeTitle" parent="TextAppearance.ReelGood.IntroTitle">
         <item name="android:textSize">@dimen/text_welcome_title</item>
@@ -36,10 +38,10 @@
         <item name="android:focusable">true</item>
     </style>
 
-    <!-- Date wheels: white numbers, green lines. -->
+    <!-- Date wheels: white numbers, magenta lines. -->
     <style name="ThemeOverlay.ReelGood.DateWheel" parent="">
-        <item name="colorControlNormal">@color/rg_green</item>
-        <item name="android:colorControlNormal">@color/rg_green</item>
+        <item name="colorControlNormal">@color/rg_accent</item>
+        <item name="android:colorControlNormal">@color/rg_accent</item>
         <item name="android:textColorPrimary">@color/rg_text_primary</item>
     </style>
 </resources>

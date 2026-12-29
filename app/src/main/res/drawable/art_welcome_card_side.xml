@@ -11,7 +11,7 @@
         android:fillColor="@color/rg_card_button"
         android:pathData="M10,12h98v100h-98z" />
     <path
-        android:fillColor="@color/rg_purple_neon"
+        android:fillColor="@color/rg_accent_light"
         android:pathData="M10,126h70v8h-70z" />
     <path
         android:fillColor="@color/rg_text_tertiary"

@@ -9,24 +9,24 @@
         android:fillColor="@color/rg_background"
         android:pathData="M15,1h88a14,14 0,0 1,14 14v142a14,14 0,0 1,-14 14h-88a14,14 0,0 1,-14 -14v-142a14,14 0,0 1,14 -14z"
         android:strokeWidth="2"
-        android:strokeColor="@color/rg_green" />
+        android:strokeColor="@color/rg_accent" />
     <path android:pathData="M15,8h88a7,7 0,0 1,7 7v99h-102v-99a7,7 0,0 1,7 -7z">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:endColor="@color/rg_background"
                 android:endX="110"
                 android:endY="114"
-                android:startColor="@color/rg_purple_selected"
+                android:startColor="@color/rg_accent_orange"
                 android:startX="8"
                 android:startY="8"
                 android:type="linear" />
         </aapt:attr>
     </path>
     <path
-        android:fillColor="@color/rg_green"
+        android:fillColor="@color/rg_accent"
         android:pathData="M59,37a24,24 0,1 0,0 48a24,24 0,1 0,0 -48z" />
     <path
-        android:fillColor="@color/rg_text_on_green"
+        android:fillColor="@color/rg_text_on_accent"
         android:pathData="M52,50v22l18,-11z" />
     <path
         android:fillColor="@color/white"

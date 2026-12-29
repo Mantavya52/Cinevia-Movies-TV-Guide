@@ -1,11 +1,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Reelgood is dark-only, so day and night share the same theme. -->
     <style name="Base.Theme.ReelGood" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/rg_green</item>
-        <item name="colorOnPrimary">@color/rg_text_on_green</item>
-        <item name="colorSecondary">@color/rg_purple_selected</item>
+        <item name="colorPrimary">@color/rg_accent</item>
+        <item name="colorOnPrimary">@color/rg_text_on_accent</item>
+        <item name="colorSecondary">@color/rg_accent_orange</item>
         <item name="colorSurface">@color/rg_background</item>
         <item name="colorOnSurface">@color/rg_text_primary</item>
+        <!-- Dialogs and popup menus -->
+        <item name="colorSurfaceContainer">@color/rg_panel</item>
+        <item name="colorSurfaceContainerHigh">@color/rg_panel</item>
         <item name="android:colorBackground">@color/rg_background</item>
         <item name="android:windowBackground">@color/rg_background</item>
 
@@ -16,8 +19,8 @@
         <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
 
         <!-- App-wide font -->
-        <item name="android:fontFamily">@font/figtree</item>
-        <item name="fontFamily">@font/figtree</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
         <item name="android:textColorPrimary">@color/rg_text_primary</item>
         <item name="android:textColorSecondary">@color/rg_text_secondary</item>
     </style>

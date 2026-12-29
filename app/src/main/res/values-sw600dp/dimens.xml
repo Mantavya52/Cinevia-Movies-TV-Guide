@@ -4,13 +4,16 @@
     <dimen name="screen_margin">48dp</dimen>
     <dimen name="intro_margin">72dp</dimen>
 
-    <dimen name="text_toolbar">20sp</dimen>
-    <dimen name="text_body">20sp</dimen>
-    <dimen name="text_body_large">21sp</dimen>
-    <dimen name="text_button">20sp</dimen>
-    <dimen name="text_section_header">34sp</dimen>
-    <dimen name="text_intro_title">52sp</dimen>
-    <dimen name="text_intro_body">22sp</dimen>
+
+    <!-- Type scale -->
+    <dimen name="type_display">42sp</dimen>
+    <dimen name="type_headline">34sp</dimen>
+    <dimen name="type_screen_title">26sp</dimen>
+    <dimen name="type_section">24sp</dimen>
+    <dimen name="type_subtitle">20sp</dimen>
+    <dimen name="type_body">18sp</dimen>
+    <dimen name="type_label">16sp</dimen>
+    <dimen name="type_caption">15sp</dimen>
 
     <dimen name="toolbar_height">72dp</dimen>
     <dimen name="toolbar_icon_button">44dp</dimen>
@@ -42,55 +45,41 @@
     <dimen name="text_badge">16sp</dimen>
 
     <!-- Bottom navigation -->
-    <dimen name="text_nav_label">17sp</dimen>
 
     <!-- Discover -->
     <dimen name="search_bar_height">52dp</dimen>
     <dimen name="search_bar_margin_horizontal">56dp</dimen>
-    <dimen name="text_search_bar">21sp</dimen>
-    <dimen name="text_rail_title">28sp</dimen>
-    <dimen name="text_view_all">19sp</dimen>
-    <dimen name="text_edit">20sp</dimen>
     <dimen name="services_flag_width">44dp</dimen>
     <dimen name="services_chip_width">68dp</dimen>
     <dimen name="services_chip_height">34dp</dimen>
     <dimen name="link_row_height">64dp</dimen>
-    <dimen name="text_link_row">21sp</dimen>
 
     <dimen name="poster_card_width">180dp</dimen>
     <dimen name="poster_image_height">270dp</dimen>
-    <dimen name="poster_info_height">52dp</dimen>
+    <dimen name="poster_info_height">60dp</dimen>
     <dimen name="poster_card_gap">22dp</dimen>
     <dimen name="poster_service_badge_width">44dp</dimen>
     <dimen name="poster_service_badge_height">22dp</dimen>
     <dimen name="poster_tv_badge_width">22dp</dimen>
     <dimen name="poster_tv_badge_height">16dp</dimen>
-    <dimen name="text_poster_title">17sp</dimen>
-    <dimen name="text_poster_score">18sp</dimen>
     <dimen name="text_poster_service_badge">11sp</dimen>
     <dimen name="text_poster_tv_badge">9sp</dimen>
     <dimen name="text_rating_badge_small">10sp</dimen>
 
-    <dimen name="text_promo_title">22sp</dimen>
-    <dimen name="text_promo_body">22sp</dimen>
     <dimen name="promo_button_height">52dp</dimen>
 
     <dimen name="person_card_width">320dp</dimen>
     <dimen name="person_card_height">76dp</dimen>
     <dimen name="person_avatar_size">48dp</dimen>
-    <dimen name="text_person_name">21sp</dimen>
-    <dimen name="text_person_initials">17sp</dimen>
 
     <dimen name="showcase_logo_width">68dp</dimen>
     <dimen name="showcase_logo_height">34dp</dimen>
     <dimen name="showcase_poster_width">160dp</dimen>
     <dimen name="showcase_poster_height">240dp</dimen>
-    <dimen name="text_showcase_title">23sp</dimen>
 
     <dimen name="collection_card_width">200dp</dimen>
     <dimen name="collection_card_half_width">100dp</dimen>
     <dimen name="collection_card_height">150dp</dimen>
-    <dimen name="text_collection_title">25sp</dimen>
 
     <!-- Splash -->
     <dimen name="splash_logo_size">260dp</dimen>
@@ -98,6 +87,4 @@
     <dimen name="splash_wordmark_height">90dp</dimen>
     <dimen name="splash_hint_margin_bottom">56dp</dimen>
     <dimen name="splash_glow_radius">340dp</dimen>
-    <dimen name="text_splash_tagline">18sp</dimen>
-    <dimen name="text_splash_hint">18sp</dimen>
 </resources>

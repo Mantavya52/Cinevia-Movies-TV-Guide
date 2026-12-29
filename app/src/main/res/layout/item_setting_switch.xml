@@ -38,7 +38,7 @@
         android:layout_marginTop="@dimen/settings_row_text_gap"
         android:layout_marginEnd="@dimen/settings_body_margin_end"
         android:includeFontPadding="false"
-        android:lineSpacingMultiplier="1.08"
+        android:lineSpacingMultiplier="1.0"
         android:textAppearance="@style/TextAppearance.ReelGood.SettingRowBody"
         tools:text="When this is on, opening the app will bring you to your watch next tab instead of the discover tab" />
 

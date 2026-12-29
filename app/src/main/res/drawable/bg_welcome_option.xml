@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Welcome answer: grey card, purple when picked (same colours as the country rows). -->
+<!-- Welcome answer: grey card, only the border turns magenta when picked. -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
     android:color="#1FFFFFFF">
     <item>
@@ -8,10 +8,10 @@
             android:exitFadeDuration="@android:integer/config_shortAnimTime">
             <item android:state_selected="true">
                 <shape android:shape="rectangle">
-                    <solid android:color="@color/rg_purple_selected" />
+                    <solid android:color="@color/rg_surface" />
                     <stroke
-                        android:width="@dimen/welcome_stroke"
-                        android:color="@color/rg_purple_neon" />
+                        android:width="@dimen/welcome_stroke_selected"
+                        android:color="@color/rg_accent_light" />
                     <corners android:radius="@dimen/welcome_radius" />
                 </shape>
             </item>

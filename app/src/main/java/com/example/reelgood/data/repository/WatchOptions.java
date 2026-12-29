@@ -26,7 +26,7 @@ import java.util.Set;
  */
 public final class WatchOptions {
 
-    private static final int GENERIC_BADGE = Color.parseColor("#5B6066");
+    private static final int GENERIC_BADGE = Color.parseColor("#3A3B60");
     private static final int MAX_BADGE_CHARS = 10;
 
     private WatchOptions() {

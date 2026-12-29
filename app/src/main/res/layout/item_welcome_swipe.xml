@@ -29,14 +29,14 @@
         android:layout_margin="@dimen/space_l"
         android:alpha="0"
         android:background="@drawable/bg_welcome_stamp"
-        android:fontFamily="@font/figtree_extrabold"
+        android:fontFamily="@font/poppins_bold"
         android:importantForAccessibility="no"
         android:paddingStart="@dimen/space_m"
         android:paddingTop="@dimen/space_xs"
         android:paddingEnd="@dimen/space_m"
         android:paddingBottom="@dimen/space_xs"
         android:text="@string/welcome_swipe_yes"
-        android:textColor="@color/rg_green"
+        android:textColor="@color/rg_accent"
         android:textSize="@dimen/text_welcome_title" />
 
     <TextView
@@ -47,7 +47,7 @@
         android:layout_margin="@dimen/space_l"
         android:alpha="0"
         android:background="@drawable/bg_welcome_stamp"
-        android:fontFamily="@font/figtree_extrabold"
+        android:fontFamily="@font/poppins_bold"
         android:importantForAccessibility="no"
         android:paddingStart="@dimen/space_m"
         android:paddingTop="@dimen/space_xs"

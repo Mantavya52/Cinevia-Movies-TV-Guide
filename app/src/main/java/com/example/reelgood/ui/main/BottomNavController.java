@@ -11,7 +11,7 @@ import java.util.Map;
 
 /**
  * Wires the three tab views of {@code layout_bottom_nav}. The selected tab is marked with the
- * view's "selected" state, which turns its icon and label green (see nav_item_color).
+ * view's "selected" state, which turns its icon and label magenta (see nav_item_color).
  */
 public final class BottomNavController {
 

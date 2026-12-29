@@ -19,7 +19,7 @@ import com.example.reelgood.ui.common.ViewAnimations;
 import com.example.reelgood.ui.services.SelectServicesActivity;
 
 /**
- * Onboarding step 2: pick a country. The green "Done" button slides up after a pick, saves it
+ * Onboarding step 2: pick a country. The magenta "Done" button slides up after a pick, saves it
  * and opens the services picker. Opened from Settings or Discover (edit mode) it starts on the
  * saved country, and "Done" saves and goes back.
  */

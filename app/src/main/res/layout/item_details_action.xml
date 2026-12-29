@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    One round action under the overview (To See, Seen It, Rate It, Trailer); green when on.
+    One round action under the overview (To See, Seen It, Rate It, Trailer); magenta when on.
     The icon sits in its own circle, so it can't be a compound drawable of the label.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

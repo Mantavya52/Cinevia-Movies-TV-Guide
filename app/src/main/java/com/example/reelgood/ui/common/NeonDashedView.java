@@ -49,7 +49,7 @@ public class NeonDashedView extends View {
 
         TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.NeonDashedView);
         int color = a.getColor(R.styleable.NeonDashedView_neonColor,
-                ContextCompat.getColor(context, R.color.rg_green_neon));
+                ContextCompat.getColor(context, R.color.rg_accent_orange));
         float stroke = a.getDimension(R.styleable.NeonDashedView_neonStrokeWidth,
                 getResources().getDimension(R.dimen.neon_stroke));
         float dash = a.getDimension(R.styleable.NeonDashedView_neonDashLength,

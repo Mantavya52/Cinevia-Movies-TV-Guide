@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Bottom navigation tab: green when selected, light grey otherwise. -->
+<!-- Bottom navigation tab: magenta when selected, light grey otherwise. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="@color/rg_green" android:state_selected="true" />
+    <item android:color="@color/rg_accent" android:state_selected="true" />
     <item android:color="@color/rg_nav_inactive" />
 </selector>

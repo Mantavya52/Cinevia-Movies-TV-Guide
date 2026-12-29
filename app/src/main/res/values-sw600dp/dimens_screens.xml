@@ -1,52 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tablets: larger type and touch targets for the screens after Discover. -->
 <resources>
-    <dimen name="text_panel_title">21sp</dimen>
-    <dimen name="text_tab">27sp</dimen>
-    <dimen name="text_sub_tab">21sp</dimen>
     <dimen name="tab_bar_height">56dp</dimen>
-    <dimen name="text_sort_option">21sp</dimen>
     <dimen name="sort_option_height">42dp</dimen>
-    <dimen name="text_filter_label">21sp</dimen>
 
-    <dimen name="text_details_title">44sp</dimen>
-    <dimen name="text_details_info">21sp</dimen>
-    <dimen name="text_overview">20sp</dimen>
     <dimen name="action_circle">64dp</dimen>
     <dimen name="action_icon_padding">18dp</dimen>
     <dimen name="action_item_width">110dp</dimen>
-    <dimen name="text_action_label">19sp</dimen>
     <dimen name="play_row_height">60dp</dimen>
     <dimen name="play_logo_width">80dp</dimen>
     <dimen name="play_logo_height">40dp</dimen>
-    <dimen name="text_play_row">21sp</dimen>
-    <dimen name="text_play_offer">20sp</dimen>
 
     <dimen name="person_row_height">88dp</dimen>
     <dimen name="person_row_photo">54dp</dimen>
-    <dimen name="text_person_row_name">21sp</dimen>
-    <dimen name="text_person_row_subtitle">20sp</dimen>
     <dimen name="person_photo_size">160dp</dimen>
-    <dimen name="text_person_title">36sp</dimen>
 
-    <dimen name="text_setting_title">23sp</dimen>
-    <dimen name="text_setting_body">19sp</dimen>
-    <dimen name="text_setting_row_body">18sp</dimen>
-    <dimen name="text_settings_heading">30sp</dimen>
-    <dimen name="text_settings_body">18sp</dimen>
-    <dimen name="text_account">21sp</dimen>
     <dimen name="dropdown_width">140dp</dimen>
     <dimen name="dropdown_height">44dp</dimen>
 
     <dimen name="roulette_wheel_size">360dp</dimen>
     <dimen name="roulette_spin_margin_horizontal">200dp</dimen>
-    <dimen name="text_party_intro">24sp</dimen>
     <dimen name="swipe_card_width">300dp</dimen>
     <dimen name="swipe_button_size">80dp</dimen>
     <dimen name="text_swipe_button">34sp</dimen>
-    <dimen name="text_swipe_title">24sp</dimen>
     <dimen name="roulette_result_poster_width">200dp</dimen>
     <dimen name="roulette_result_poster_height">300dp</dimen>
-    <dimen name="text_search_field">24sp</dimen>
-    <dimen name="text_empty">21sp</dimen>
 </resources>

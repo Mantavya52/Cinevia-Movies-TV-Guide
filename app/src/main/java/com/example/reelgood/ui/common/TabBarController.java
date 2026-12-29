@@ -11,7 +11,7 @@ import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 import com.example.reelgood.R;
 
 /**
- * Two-tab bar ({@code layout_tab_bar}): selected label is white, the other grey, and the green
+ * Two-tab bar ({@code layout_tab_bar}): selected label is white, the other grey, and the magenta
  * bar slides under the selected tab.
  */
 public final class TabBarController {

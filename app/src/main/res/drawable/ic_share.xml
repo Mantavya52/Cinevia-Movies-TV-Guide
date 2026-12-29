@@ -6,7 +6,7 @@
     <path
         android:pathData="M12,15 L12,3 M7.5,7 L12,2.5 L16.5,7 M8,10 L5,10 L5,21 L19,21 L19,10 L16,10"
         android:strokeWidth="2.2"
-        android:strokeColor="@color/rg_sheet_text"
+        android:strokeColor="@color/rg_share_pill_text"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 </vector>

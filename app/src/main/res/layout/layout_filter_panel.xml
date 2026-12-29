@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     "Filters" panel: optional Movies / TV choice (Roulette, Search Party), Reelgood Score and
-    Release Year ranges, and the green "Set" button. Driven by FilterPanelController.
+    Release Year ranges, and the magenta "Set" button. Driven by FilterPanelController.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"

@@ -25,8 +25,8 @@
             android:id="@+id/party_message_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/figtree_semibold"
-            android:lineSpacingMultiplier="1.15"
+            android:fontFamily="@font/poppins_semibold"
+            android:lineSpacingMultiplier="1.0"
             android:text="@string/party_intro"
             android:textColor="@color/rg_text_primary"
             android:textSize="@dimen/text_party_intro" />
@@ -36,8 +36,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_l"
-            android:fontFamily="@font/figtree_bold"
-            android:lineSpacingMultiplier="1.15"
+            android:fontFamily="@font/poppins_semibold"
+            android:lineSpacingMultiplier="1.0"
             android:text="@string/party_intro_bold"
             android:textColor="@color/rg_text_primary"
             android:textSize="@dimen/text_party_intro" />
@@ -54,7 +54,7 @@
             android:layout_height="@dimen/party_start_height"
             android:layout_marginTop="@dimen/party_card_padding"
             android:background="@drawable/bg_translucent_button"
-            android:fontFamily="@font/figtree_bold"
+            android:fontFamily="@font/poppins_semibold"
             android:gravity="center"
             android:text="@string/party_start"
             android:textColor="@color/rg_text_primary"
@@ -66,7 +66,7 @@
             android:layout_height="@dimen/party_start_height"
             android:layout_marginTop="@dimen/space_m"
             android:background="@drawable/bg_translucent_button"
-            android:fontFamily="@font/figtree_bold"
+            android:fontFamily="@font/poppins_semibold"
             android:gravity="center"
             android:text="@string/party_new_round"
             android:textColor="@color/rg_text_primary"
@@ -92,7 +92,7 @@
             android:layout_toStartOf="@+id/party_progress"
             android:ellipsize="end"
             android:maxLines="1"
-            android:fontFamily="@font/figtree_bold"
+            android:fontFamily="@font/poppins_semibold"
             android:textColor="@color/rg_text_primary"
             android:textSize="@dimen/text_party_label"
             tools:text="You is swiping" />
@@ -133,7 +133,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_m"
                 android:ellipsize="end"
-                android:fontFamily="@font/figtree_bold"
+                android:fontFamily="@font/poppins_semibold"
                 android:maxLines="2"
                 android:textColor="@color/rg_text_primary"
                 android:textSize="@dimen/text_swipe_title"
@@ -194,7 +194,7 @@
             android:id="@+id/party_status_progress"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:indeterminateTint="@color/rg_green" />
+            android:indeterminateTint="@color/rg_accent" />
 
         <TextView
             android:id="@+id/party_status_text"

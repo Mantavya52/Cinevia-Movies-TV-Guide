@@ -31,7 +31,7 @@
                 android:layout_height="@dimen/art_connector_left_height"
                 android:layout_marginStart="@dimen/art_connector_left_x"
                 android:layout_marginTop="@dimen/art_search_chip_height"
-                app:neonColor="@color/rg_purple_neon"
+                app:neonColor="@color/rg_accent_light"
                 app:neonShape="cornerLeft" />
 
             <com.example.reelgood.ui.common.NeonDashedView
@@ -39,7 +39,7 @@
                 android:layout_height="@dimen/art_connector_right_height"
                 android:layout_marginStart="@dimen/art_connector_right_x"
                 android:layout_marginTop="@dimen/art_connector_right_y"
-                app:neonColor="@color/rg_purple_neon"
+                app:neonColor="@color/rg_accent_light"
                 app:neonShape="cornerRight" />
 
             <ImageView
@@ -71,7 +71,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/space_s"
-                    android:fontFamily="@font/figtree_medium"
+                    android:fontFamily="@font/poppins_medium"
                     android:maxLines="1"
                     android:text="@string/art_search_query"
                     android:textColor="@color/rg_text_caption"
@@ -84,7 +84,7 @@
                 android:layout_marginStart="@dimen/art_service_chip_x"
                 android:layout_marginTop="@dimen/art_service_chip_y"
                 android:background="@drawable/bg_chip_service"
-                android:fontFamily="@font/figtree_bold"
+                android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:maxLines="1"
                 android:text="@string/art_disney_plus"

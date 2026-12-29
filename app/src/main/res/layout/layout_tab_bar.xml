@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Two equal tabs over a thin grey line; a green bar slides under the selected one
+    Two equal tabs over a thin grey line; a magenta bar slides under the selected one
     (TV / Movies, TV & Movies / Cast & Crew, Swipe / Matches). Driven by TabBarController.
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"

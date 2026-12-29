@@ -45,7 +45,7 @@
         android:layout_below="@id/setting_title"
         android:layout_marginTop="@dimen/settings_row_text_gap"
         android:includeFontPadding="false"
-        android:lineSpacingMultiplier="1.08"
+        android:lineSpacingMultiplier="1.0"
         android:textAppearance="@style/TextAppearance.ReelGood.SettingRowBody"
         tools:text="Get an alert when a new episode of a show you're tracking is available to stream" />
 

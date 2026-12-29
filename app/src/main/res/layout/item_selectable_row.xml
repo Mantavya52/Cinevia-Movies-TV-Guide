@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Selectable card used by both the country list and the services list.
-    Grey card + empty circle normally; purple card + check mark when selected
+    Grey card + empty circle normally; magenta border + filled radio button when selected
     (driven by the view's "selected" state, see bg_selectable_row / selector_radio).
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -70,7 +70,7 @@
         android:layout_alignStart="@id/row_title"
         android:layout_alignEnd="@id/row_title"
         android:layout_marginTop="@dimen/space_s"
-        android:lineSpacingMultiplier="1.1"
+        android:lineSpacingMultiplier="1.0"
         android:textAppearance="@style/TextAppearance.ReelGood.RowSubtitle"
         android:visibility="gone"
         tools:text="Over 2,000 shows and movies from services like FOX, CBS, ABC, Crackle, and More. May contain ads." />

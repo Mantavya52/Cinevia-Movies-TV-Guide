@@ -54,7 +54,7 @@
             android:text="@string/welcome_not_saved"
             android:textAppearance="@style/TextAppearance.ReelGood.WelcomeSubtitle"
             app:drawableStartCompat="@drawable/ic_welcome_info"
-            app:drawableTint="@color/rg_green"
+            app:drawableTint="@color/rg_accent"
             android:visibility="gone" />
     </LinearLayout>
 </ScrollView>

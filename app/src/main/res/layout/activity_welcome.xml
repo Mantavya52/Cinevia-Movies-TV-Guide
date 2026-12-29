@@ -16,6 +16,8 @@
         android:layout_marginStart="@dimen/welcome_margin"
         android:layout_marginEnd="@dimen/welcome_margin"
         android:layout_marginBottom="@dimen/space_xl"
+        android:fontFamily="@font/poppins_bold"
+        android:textSize="@dimen/text_welcome_button"
         tools:text="@string/welcome_continue" />
 
     <androidx.viewpager2.widget.ViewPager2

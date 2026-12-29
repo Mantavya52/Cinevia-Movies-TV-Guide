@@ -3,82 +3,82 @@
     <!-- Base -->
     <color name="white">#FFFFFFFF</color>
 
-    <!-- App surfaces (sampled from the reference screenshots) -->
-    <color name="rg_background">#081118</color>
-    <color name="rg_surface">#293036</color>
-    <color name="rg_surface_button">#262D33</color>
-    <color name="rg_surface_circle">#394046</color>
+    <!-- App surfaces (the logo navy, in lighter steps) -->
+    <color name="rg_background">#0B0B1E</color>
+    <color name="rg_surface">#1E1F3A</color>
+    <color name="rg_surface_button">#1E1F3A</color>
+    <color name="rg_surface_circle">#2D2E50</color>
 
-    <!-- Brand accents -->
-    <color name="rg_green">#01DC8A</color>
-    <color name="rg_green_neon">#2FD9A0</color>
-    <color name="rg_purple_selected">#7500DD</color>
-    <color name="rg_purple_neon">#B26CF0</color>
-    <color name="rg_free_badge_start">#402DAD</color>
-    <color name="rg_free_badge_end">#AA68CA</color>
+    <!-- Brand accents (from the Cinevia logo: magenta, orange, navy) -->
+    <color name="rg_accent">#F0148C</color>
+    <color name="rg_accent_orange">#FF9A1F</color>
+    <color name="rg_accent_light">#FF4FAA</color>
+    <color name="rg_free_badge_start">#D10F7A</color>
+    <color name="rg_free_badge_end">#F26A2A</color>
     <!-- TMDB rating badge (TMDB light blue, navy text). -->
     <color name="rg_rating_badge">#01B4E4</color>
     <color name="rg_rating_badge_text">#0D253F</color>
 
     <!-- Text -->
     <color name="rg_text_primary">#FFFFFF</color>
-    <color name="rg_text_secondary">#A3A8AD</color>
-    <color name="rg_text_tertiary">#8C9197</color>
-    <color name="rg_text_on_green">#081118</color>
-    <color name="rg_text_caption">#D7DCE0</color>
+    <color name="rg_text_secondary">#A9AAC0</color>
+    <color name="rg_text_tertiary">#9091AA</color>
+    <color name="rg_text_on_accent">#FFFFFF</color>
+    <color name="rg_text_caption">#DADBE8</color>
 
     <!-- Placeholders and onboarding art -->
-    <color name="rg_poster_placeholder_top">#3B434C</color>
-    <color name="rg_poster_placeholder_bottom">#262D33</color>
-    <color name="rg_chip_overlay">#E62D3540</color>
-    <color name="rg_chip_service_overlay">#D93A4350</color>
-    <color name="rg_caption_start">#F21F3040</color>
-    <color name="rg_caption_end">#D9233B40</color>
-    <color name="rg_score_bar_start">#222F42</color>
-    <color name="rg_score_bar_end">#21423F</color>
+    <color name="rg_poster_placeholder_top">#33345A</color>
+    <color name="rg_poster_placeholder_bottom">#1E1F3A</color>
+    <color name="rg_chip_overlay">#E6232444</color>
+    <color name="rg_chip_service_overlay">#D9303256</color>
+    <color name="rg_caption_start">#F2201C3C</color>
+    <color name="rg_caption_end">#D93F1A3C</color>
+    <color name="rg_score_bar_start">#251F42</color>
+    <color name="rg_score_bar_end">#451F3A</color>
 
     <!-- Discover (sampled from the reference screenshots) -->
-    <color name="rg_line">#394046</color>
-    <color name="rg_text_soft">#E2E3E7</color>
-    <color name="rg_nav_inactive">#CFD0D4</color>
-    <color name="rg_card_button">#40474D</color>
-    <color name="rg_person_card">#54595F</color>
-    <color name="rg_showcase_card">#30373D</color>
-    <color name="rg_poster_loading">#ACB0B3</color>
-    <color name="rg_poster_info">#5B6066</color>
-    <color name="rg_tv_badge">#E6081118</color>
+    <color name="rg_line">#33345A</color>
+    <color name="rg_text_soft">#E4E4EF</color>
+    <color name="rg_nav_inactive">#B7B8CC</color>
+    <color name="rg_card_button">#34355C</color>
+    <color name="rg_person_card">#2A2B4D</color>
+    <color name="rg_showcase_card">#20213F</color>
+    <color name="rg_poster_loading">#3A3B60</color>
+    <color name="rg_poster_info">#2A2B4D</color>
+    <color name="rg_tv_badge">#E60B0B1E</color>
     <color name="rg_collection_shade">#26000000</color>
-    <color name="rg_avatar_start">#2B5DB8</color>
-    <color name="rg_avatar_end">#7A3D9E</color>
+    <color name="rg_avatar_start">#B80F6C</color>
+    <color name="rg_avatar_end">#E0762A</color>
 
     <!-- Neon artwork on the Search Party / Roulette cards -->
-    <color name="rg_neon_green_glow">#19C487</color>
-    <color name="rg_neon_green_core">#A8FFDF</color>
-    <color name="rg_neon_purple_glow">#9B45E6</color>
-    <color name="rg_neon_purple_core">#E2C2FF</color>
-    <color name="rg_neon_purple_fill">#E6CCFF</color>
-    <color name="rg_neon_purple_dot">#5A0FA8</color>
+    <color name="rg_neon_orange_glow">#FF9A1F</color>
+    <color name="rg_neon_orange_core">#FFE3B8</color>
+    <color name="rg_neon_pink_glow">#F0148C</color>
+    <color name="rg_neon_pink_core">#FFC2E1</color>
+    <color name="rg_neon_pink_fill">#FFD0E8</color>
+    <color name="rg_neon_pink_dot">#8E0A52</color>
 
     <!-- Screens after Discover (sampled from the reference screenshots) -->
-    <color name="rg_panel">#474644</color>
+    <color name="rg_panel">#262748</color>
     <!-- Stacked choice buttons on the notification panel dialog. -->
-    <color name="rg_panel_button">#5D5C5A</color>
-    <color name="rg_sheet">#CECFD1</color>
-    <color name="rg_sheet_divider">#808388</color>
-    <color name="rg_sheet_text">#081118</color>
-    <color name="rg_sheet_text_secondary">#3A4047</color>
-    <color name="rg_dropdown">#42494F</color>
-    <color name="rg_input_line">#DEE3E6</color>
-    <color name="rg_slider_inactive">#DADADA</color>
-    <color name="rg_tab_line">#3A3F45</color>
-    <color name="rg_share_pill">#E9EBEA</color>
-    <color name="rg_switch_thumb_off">#B9B9B9</color>
-    <color name="rg_switch_track_off">#54595F</color>
-    <color name="rg_switch_thumb_on">#00D885</color>
-    <color name="rg_switch_track_on">#064E3A</color>
-    <color name="rg_party_start">#079563</color>
-    <color name="rg_party_center">#2E4C8A</color>
-    <color name="rg_party_end">#6B1FB5</color>
+    <color name="rg_panel_button">#393A63</color>
+    <color name="rg_sheet">#17182F</color>
+    <color name="rg_sheet_divider">#33345A</color>
+    <color name="rg_sheet_text">#FFFFFF</color>
+    <color name="rg_sheet_text_secondary">#A9AAC0</color>
+    <color name="rg_dropdown">#2D2E52</color>
+    <color name="rg_input_line">#C9CAE0</color>
+    <color name="rg_slider_inactive">#45466E</color>
+    <color name="rg_tab_line">#2D2E50</color>
+    <color name="rg_share_pill">#F0F0F7</color>
+    <color name="rg_share_pill_text">#0B0B1E</color>
+    <color name="rg_switch_thumb_off">#B9BACF</color>
+    <color name="rg_switch_track_off">#3D3E66</color>
+    <color name="rg_switch_thumb_on">#F0148C</color>
+    <color name="rg_switch_track_on">#5E1145</color>
+    <color name="rg_party_start">#D9661A</color>
+    <color name="rg_party_center">#B8126F</color>
+    <color name="rg_party_end">#43166B</color>
     <color name="rg_translucent_button">#33FFFFFF</color>
     <color name="rg_dislike">#E25A5A</color>
     <!-- Behind the full-screen trailer, same as YouTube's own black bars. -->
@@ -90,4 +90,8 @@
     <color name="cinevia_maroon">#33041F</color>
     <color name="cinevia_magenta">#F0148C</color>
     <color name="cinevia_orange">#FF9A1F</color>
+    <!-- Main buttons: the logo gradient, a little deeper so white text stays readable. -->
+    <color name="cinevia_button_start">#E0127F</color>
+    <color name="cinevia_button_end">#F5602A</color>
+    <color name="cinevia_button_disabled">#6B2350</color>
 </resources>

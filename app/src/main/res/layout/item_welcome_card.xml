@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Half-width answer: icon in a soft square, title below, check in the corner. -->
+<!-- Half-width answer: icon in a soft square, title below, radio button in the corner. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/Widget.ReelGood.WelcomeOption"

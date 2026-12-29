@@ -85,7 +85,7 @@
                 android:layout_marginTop="@dimen/search_intro_margin_top"
                 android:layout_marginEnd="@dimen/screen_margin"
                 android:gravity="center"
-                android:lineSpacingMultiplier="1.15"
+                android:lineSpacingMultiplier="1.0"
                 android:text="@string/search_intro_titles"
                 android:textColor="@color/rg_text_primary"
                 android:textSize="@dimen/text_search_intro" />

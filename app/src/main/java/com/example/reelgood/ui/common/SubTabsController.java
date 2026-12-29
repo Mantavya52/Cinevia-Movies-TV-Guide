@@ -9,7 +9,7 @@ import androidx.annotation.StringRes;
 import com.example.reelgood.R;
 
 /**
- * Small text tabs with a green underline under the selected one ({@code layout_sub_tabs}):
+ * Small text tabs with a magenta underline under the selected one ({@code layout_sub_tabs}):
  * "Continue Watching / Coming Soon", "To See / Seen It".
  */
 public final class SubTabsController {

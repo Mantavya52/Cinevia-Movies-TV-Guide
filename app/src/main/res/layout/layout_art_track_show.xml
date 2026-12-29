@@ -31,7 +31,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/figtree_semibold"
+            android:fontFamily="@font/poppins_semibold"
             android:maxLines="1"
             android:text="@string/art_track_show"
             android:textColor="@color/rg_text_caption"
@@ -40,10 +40,10 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/figtree_medium"
+            android:fontFamily="@font/poppins_medium"
             android:maxLines="1"
             android:text="@string/art_track_status"
-            android:textColor="@color/rg_green_neon"
+            android:textColor="@color/rg_accent_orange"
             android:textSize="@dimen/text_caption" />
     </LinearLayout>
 </RelativeLayout>

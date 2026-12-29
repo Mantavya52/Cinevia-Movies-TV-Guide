@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Green CTA with a subtle pressed state. -->
+<!-- Main button: the logo's magenta to orange gradient, with a subtle pressed state. -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="#33081118">
+    android:color="#33FFFFFF">
     <item>
         <selector>
             <item android:state_enabled="false">
                 <shape android:shape="rectangle">
-                    <solid android:color="#047851" />
+                    <solid android:color="@color/cinevia_button_disabled" />
                     <corners android:radius="@dimen/button_radius" />
                 </shape>
             </item>
             <item>
                 <shape android:shape="rectangle">
-                    <solid android:color="@color/rg_green" />
+                    <gradient
+                        android:angle="0"
+                        android:endColor="@color/cinevia_button_end"
+                        android:startColor="@color/cinevia_button_start" />
                     <corners android:radius="@dimen/button_radius" />
                 </shape>
             </item>

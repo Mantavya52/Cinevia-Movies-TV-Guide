@@ -42,7 +42,7 @@
 
                 <TextView
                     style="@style/Widget.ReelGood.ArtLogo"
-                    android:fontFamily="@font/figtree_bold"
+                    android:fontFamily="@font/poppins_semibold"
                     android:text="@string/art_prime_video"
                     android:textColor="#45ABDB"
                     android:textSize="@dimen/art_logo_prime" />

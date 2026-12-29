@@ -1,4 +1,4 @@
-<!-- Green check next to the current "Sort By" option. -->
+<!-- Magenta check next to the current "Sort By" option. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="18dp"
     android:height="18dp"
@@ -7,7 +7,7 @@
     <path
         android:pathData="M4.5,12.5 L9.5,17.5 L19.5,6.5"
         android:strokeWidth="3"
-        android:strokeColor="@color/rg_green"
+        android:strokeColor="@color/rg_accent"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 </vector>

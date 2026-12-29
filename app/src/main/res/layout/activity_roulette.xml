@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Roulette: Filters (type, score, year) on top, the neon wheel in the middle and the green
+    Roulette: Filters (type, score, year) on top, the neon wheel in the middle and the magenta
     "Spin" button at the bottom. The pick replaces the wheel with its poster card.
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -103,7 +103,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_l"
-                        android:fontFamily="@font/figtree_bold"
+                        android:fontFamily="@font/poppins_semibold"
                         android:gravity="center"
                         android:maxLines="2"
                         android:textColor="@color/rg_text_primary"

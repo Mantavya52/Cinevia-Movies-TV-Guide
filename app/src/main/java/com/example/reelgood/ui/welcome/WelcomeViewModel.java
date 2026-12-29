@@ -80,8 +80,15 @@ public class WelcomeViewModel extends ViewModel {
         }
     }
 
+    /** Pages with a question start with their first answer picked. */
     @NonNull
     private Set<Integer> picksOf(@NonNull WelcomeStep step) {
-        return picks.computeIfAbsent(step, key -> new HashSet<>());
+        return picks.computeIfAbsent(step, key -> {
+            Set<Integer> start = new HashSet<>();
+            if (key.minPicks > 0) {
+                start.add(0);
+            }
+            return start;
+        });
     }
 }

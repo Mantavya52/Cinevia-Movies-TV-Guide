@@ -12,5 +12,4 @@
     <dimen name="welcome_art_card_height">274dp</dimen>
     <dimen name="welcome_art_fan">110dp</dimen>
     <dimen name="welcome_logo">220dp</dimen>
-    <dimen name="text_welcome_title">38sp</dimen>
 </resources>

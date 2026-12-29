@@ -67,7 +67,7 @@ public class SelectableRowViewHolder extends RecyclerView.ViewHolder {
         ServiceBadges.apply(badge, label, background, textColor, gradient, R.drawable.bg_logo_badge);
     }
 
-    /** Selected state drives the purple card + check mark via drawable selectors. */
+    /** Selected state drives the magenta border + radio button via drawable selectors. */
     public void setChecked(boolean checked) {
         itemView.setSelected(checked);
         itemView.setContentDescription(title.getText() + ", " + itemView.getContext().getString(

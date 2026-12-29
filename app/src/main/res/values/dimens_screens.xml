@@ -9,7 +9,7 @@
     <dimen name="panel_padding">17dp</dimen>
     <dimen name="panel_header_height">48dp</dimen>
     <dimen name="panel_close_size">40dp</dimen>
-    <dimen name="text_panel_title">18sp</dimen>
+    <dimen name="text_panel_title">@dimen/type_section</dimen>
     <dimen name="status_padding">32dp</dimen>
     <dimen name="empty_text_margin_horizontal">32dp</dimen>
 
@@ -17,11 +17,11 @@
     <dimen name="tab_bar_height">46dp</dimen>
     <dimen name="tab_line_height">2dp</dimen>
     <dimen name="tab_indicator_height">5dp</dimen>
-    <dimen name="text_tab">23sp</dimen>
+    <dimen name="text_tab">@dimen/type_subtitle</dimen>
     <dimen name="sub_tab_gap">40dp</dimen>
     <dimen name="sub_tab_underline">3dp</dimen>
     <dimen name="sub_tab_underline_gap">6dp</dimen>
-    <dimen name="text_sub_tab">18sp</dimen>
+    <dimen name="text_sub_tab">@dimen/type_subtitle</dimen>
 
     <!-- Browse lists -->
     <dimen name="browse_header_top">12dp</dimen>
@@ -31,64 +31,64 @@
     <dimen name="browse_grid_gap">17dp</dimen>
     <dimen name="sort_option_height">34dp</dimen>
     <dimen name="sort_option_indent">35dp</dimen>
-    <dimen name="text_sort_option">18sp</dimen>
+    <dimen name="text_sort_option">@dimen/type_subtitle</dimen>
     <dimen name="filter_block_gap">20dp</dimen>
     <dimen name="filter_slider_height">48dp</dimen>
     <dimen name="filter_type_height">36dp</dimen>
-    <dimen name="text_filter_label">18sp</dimen>
+    <dimen name="text_filter_label">@dimen/type_subtitle</dimen>
     <dimen name="slider_track_height">5dp</dimen>
     <dimen name="slider_thumb_radius">12dp</dimen>
 
     <!-- Title details -->
     <dimen name="details_top_bar_height">56dp</dimen>
-    <dimen name="text_details_title">32sp</dimen>
+    <dimen name="text_details_title">@dimen/type_headline</dimen>
     <dimen name="details_scores_margin_top">8dp</dimen>
-    <dimen name="text_details_rating">17sp</dimen>
+    <dimen name="text_details_rating">@dimen/type_subtitle</dimen>
     <dimen name="details_rating_badge_text">11sp</dimen>
     <dimen name="details_info_margin_top">10dp</dimen>
-    <dimen name="text_details_info">18sp</dimen>
+    <dimen name="text_details_info">@dimen/type_body</dimen>
     <dimen name="cert_min_width">35dp</dimen>
     <dimen name="cert_height">27dp</dimen>
     <dimen name="cert_stroke">1dp</dimen>
-    <dimen name="text_cert">16sp</dimen>
+    <dimen name="text_cert">@dimen/type_label</dimen>
     <dimen name="details_info_gap">14dp</dimen>
     <dimen name="details_overview_margin_top">30dp</dimen>
-    <dimen name="text_overview">17sp</dimen>
+    <dimen name="text_overview">@dimen/type_body</dimen>
     <dimen name="details_actions_margin_top">18dp</dimen>
     <dimen name="action_circle">52dp</dimen>
     <dimen name="action_icon_padding">14dp</dimen>
     <dimen name="action_item_width">82dp</dimen>
     <dimen name="action_label_gap">8dp</dimen>
-    <dimen name="text_action_label">16sp</dimen>
+    <dimen name="text_action_label">@dimen/type_label</dimen>
     <dimen name="details_play_margin_top">28dp</dimen>
     <dimen name="play_row_height">50dp</dimen>
     <dimen name="play_row_gap">9dp</dimen>
     <dimen name="play_row_radius">6dp</dimen>
     <dimen name="play_logo_width">64dp</dimen>
     <dimen name="play_logo_height">34dp</dimen>
-    <dimen name="text_play_row">18sp</dimen>
-    <dimen name="text_play_offer">17sp</dimen>
-    <dimen name="text_credit">13sp</dimen>
+    <dimen name="text_play_row">@dimen/type_subtitle</dimen>
+    <dimen name="text_play_offer">@dimen/type_body</dimen>
+    <dimen name="text_credit">@dimen/type_caption</dimen>
     <dimen name="share_pill_height">34dp</dimen>
     <dimen name="share_pill_padding">14dp</dimen>
     <dimen name="share_icon_gap">6dp</dimen>
-    <dimen name="text_share">17sp</dimen>
+    <dimen name="text_share">@dimen/type_body</dimen>
     <dimen name="info_icon_size">20dp</dimen>
     <dimen name="season_row_height">56dp</dimen>
-    <dimen name="text_season_title">18sp</dimen>
-    <dimen name="text_season_meta">15sp</dimen>
+    <dimen name="text_season_title">@dimen/type_subtitle</dimen>
+    <dimen name="text_season_meta">@dimen/type_label</dimen>
     <dimen name="details_bottom_space">48dp</dimen>
 
     <!-- People rows (cast & crew, search) -->
     <dimen name="person_row_height">77dp</dimen>
     <dimen name="person_row_photo">43dp</dimen>
     <dimen name="person_row_text_gap">20dp</dimen>
-    <dimen name="text_person_row_name">18sp</dimen>
-    <dimen name="text_person_row_subtitle">18sp</dimen>
+    <dimen name="text_person_row_name">@dimen/type_subtitle</dimen>
+    <dimen name="text_person_row_subtitle">@dimen/type_body</dimen>
 
     <!-- Person page -->
     <dimen name="person_photo_size">120dp</dimen>
-    <dimen name="text_person_title">28sp</dimen>
+    <dimen name="text_person_title">@dimen/type_headline</dimen>
     <dimen name="text_person_initials_large">36sp</dimen>
 
     <!-- Bottom sheet: All Options to Play -->
@@ -97,46 +97,46 @@
     <dimen name="sheet_row_height">85dp</dimen>
     <dimen name="sheet_logo_width">90dp</dimen>
     <dimen name="sheet_logo_height">44dp</dimen>
-    <dimen name="text_sheet_title">20sp</dimen>
-    <dimen name="text_sheet_name">20sp</dimen>
-    <dimen name="text_sheet_offer">17sp</dimen>
+    <dimen name="text_sheet_title">@dimen/type_section</dimen>
+    <dimen name="text_sheet_name">@dimen/type_subtitle</dimen>
+    <dimen name="text_sheet_offer">@dimen/type_body</dimen>
 
     <!-- Episodes -->
     <dimen name="episode_row_min_height">64dp</dimen>
     <dimen name="episode_check_size">36dp</dimen>
-    <dimen name="text_episode_title">17sp</dimen>
-    <dimen name="text_episode_meta">14sp</dimen>
+    <dimen name="text_episode_title">@dimen/type_subtitle</dimen>
+    <dimen name="text_episode_meta">@dimen/type_label</dimen>
     <dimen name="episode_card_thumb_width">64dp</dimen>
     <dimen name="episode_card_thumb_height">96dp</dimen>
     <dimen name="episode_card_gap">12dp</dimen>
 
     <!-- Search -->
-    <dimen name="text_search_field">20sp</dimen>
+    <dimen name="text_search_field">@dimen/type_subtitle</dimen>
     <dimen name="search_field_margin_start">14dp</dimen>
-    <dimen name="text_search_intro">18sp</dimen>
+    <dimen name="text_search_intro">@dimen/type_body</dimen>
     <dimen name="search_intro_margin_top">24dp</dimen>
 
     <!-- Watch Next -->
     <dimen name="all_tracked_height">53dp</dimen>
-    <dimen name="text_all_tracked">18sp</dimen>
+    <dimen name="text_all_tracked">@dimen/type_subtitle</dimen>
     <dimen name="watch_next_title_margin_top">28dp</dimen>
     <dimen name="watch_next_sub_tabs_margin_top">20dp</dimen>
     <dimen name="empty_art_margin_top">28dp</dimen>
-    <dimen name="text_empty">18sp</dimen>
+    <dimen name="text_empty">@dimen/type_body</dimen>
 
     <!-- Settings -->
     <dimen name="settings_body_margin_top">4dp</dimen>
     <dimen name="settings_section_gap">48dp</dimen>
     <dimen name="settings_section_inner_gap">24dp</dimen>
     <dimen name="settings_body_margin_end">36dp</dimen>
-    <dimen name="text_settings_heading">25sp</dimen>
+    <dimen name="text_settings_heading">@dimen/type_section</dimen>
     <dimen name="choice_padding">16dp</dimen>
     <dimen name="choice_dialog_inset">16dp</dimen>
     <dimen name="choice_button_height">38dp</dimen>
     <dimen name="choice_button_gap">16dp</dimen>
-    <dimen name="text_choice_title">12sp</dimen>
-    <dimen name="text_choice_button">14sp</dimen>
-    <dimen name="text_settings_body">15sp</dimen>
+    <dimen name="text_choice_title">@dimen/type_label</dimen>
+    <dimen name="text_choice_button">@dimen/type_body</dimen>
+    <dimen name="text_settings_body">@dimen/type_label</dimen>
     <dimen name="settings_heading_margin_bottom">10dp</dimen>
     <dimen name="settings_row_padding_top">13dp</dimen>
     <dimen name="settings_row_padding_bottom">10dp</dimen>
@@ -145,18 +145,19 @@
     <dimen name="switch_thumb_size">22dp</dimen>
     <dimen name="switch_track_inset_vertical">3dp</dimen>
     <dimen name="switch_track_inset_horizontal">4dp</dimen>
-    <dimen name="text_setting_title">19sp</dimen>
-    <dimen name="text_setting_body">16sp</dimen>
-    <dimen name="text_setting_row_body">15sp</dimen>
+    <dimen name="text_setting_title">@dimen/type_subtitle</dimen>
+    <dimen name="text_setting_body">@dimen/type_body</dimen>
+    <dimen name="text_setting_row_body">@dimen/type_label</dimen>
+    <dimen name="text_settings_button">@dimen/type_subtitle</dimen>
     <dimen name="dropdown_width">111dp</dimen>
     <dimen name="dropdown_height">35dp</dimen>
     <dimen name="dropdown_radius">4dp</dimen>
-    <dimen name="text_dropdown">16sp</dimen>
+    <dimen name="text_dropdown">@dimen/type_body</dimen>
     <dimen name="account_row_height">60dp</dimen>
-    <dimen name="text_account">18sp</dimen>
+    <dimen name="text_account">@dimen/type_body</dimen>
     <dimen name="account_flag_width">34dp</dimen>
     <dimen name="account_value_max_width">250dp</dimen>
-    <dimen name="text_footer">15sp</dimen>
+    <dimen name="text_footer">@dimen/type_caption</dimen>
 
     <!-- Send Feedback -->
     <dimen name="feedback_row_height">93dp</dimen>
@@ -164,8 +165,8 @@
     <dimen name="feedback_box_height">185dp</dimen>
     <dimen name="feedback_helper_margin_top">70dp</dimen>
     <dimen name="feedback_submit_margin_top">50dp</dimen>
-    <dimen name="text_feedback_label">16sp</dimen>
-    <dimen name="text_feedback_input">17sp</dimen>
+    <dimen name="text_feedback_label">@dimen/type_body</dimen>
+    <dimen name="text_feedback_input">@dimen/type_body</dimen>
 
     <!-- Roulette -->
     <dimen name="roulette_wheel_size">244dp</dimen>
@@ -173,19 +174,19 @@
     <dimen name="roulette_spin_margin_bottom">24dp</dimen>
     <dimen name="roulette_result_poster_width">150dp</dimen>
     <dimen name="roulette_result_poster_height">225dp</dimen>
-    <dimen name="text_roulette_title">22sp</dimen>
+    <dimen name="text_roulette_title">@dimen/type_section</dimen>
 
     <!-- Search Party -->
     <dimen name="party_section_gap">17dp</dimen>
-    <dimen name="text_party_label">18sp</dimen>
+    <dimen name="text_party_label">@dimen/type_subtitle</dimen>
     <dimen name="party_card_padding">28dp</dimen>
     <dimen name="party_card_min_height">420dp</dimen>
-    <dimen name="text_party_intro">20sp</dimen>
+    <dimen name="text_party_intro">@dimen/type_section</dimen>
     <dimen name="party_start_height">52dp</dimen>
     <dimen name="swipe_card_radius">12dp</dimen>
     <dimen name="swipe_button_size">64dp</dimen>
     <dimen name="text_swipe_button">28sp</dimen>
-    <dimen name="text_swipe_title">20sp</dimen>
+    <dimen name="text_swipe_title">@dimen/type_section</dimen>
     <dimen name="swipe_card_width">220dp</dimen>
     <dimen name="swipe_button_gap">40dp</dimen>
     <dimen name="empty_text_margin_top">40dp</dimen>

@@ -66,7 +66,7 @@ public final class Notifications {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_UPDATES)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setColor(ContextCompat.getColor(context, R.color.rg_green))
+                .setColor(ContextCompat.getColor(context, R.color.rg_accent))
                 .setContentTitle(title)
                 .setContentText(text)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(text))

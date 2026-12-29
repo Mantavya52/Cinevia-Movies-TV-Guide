@@ -13,7 +13,7 @@
         android:layout_gravity="center_horizontal"
         android:numStars="5"
         android:progressBackgroundTint="@color/rg_text_tertiary"
-        android:progressTint="@color/rg_green"
-        android:secondaryProgressTint="@color/rg_green"
+        android:progressTint="@color/rg_accent"
+        android:secondaryProgressTint="@color/rg_accent"
         android:stepSize="1" />
 </FrameLayout>

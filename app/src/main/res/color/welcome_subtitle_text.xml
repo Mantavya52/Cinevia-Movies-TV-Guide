@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lighter on the purple card so it stays readable. -->
+<!-- A little lighter on the picked card. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:color="@color/rg_text_soft" android:state_selected="true" />
     <item android:color="@color/rg_text_secondary" />

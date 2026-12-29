@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Details action icons (To See, Seen It...): green once the action is on. -->
+<!-- Details action icons (To See, Seen It...): magenta once the action is on. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="@color/rg_green" android:state_activated="true" />
+    <item android:color="@color/rg_accent" android:state_activated="true" />
     <item android:color="@color/rg_text_primary" />
 </selector>

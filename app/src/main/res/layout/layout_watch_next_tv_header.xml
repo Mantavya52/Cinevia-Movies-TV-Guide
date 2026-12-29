@@ -41,7 +41,7 @@
             android:layout_marginStart="@dimen/space_m"
             android:layout_toStartOf="@id/watch_next_all_tracked_chevron"
             android:layout_toEndOf="@id/watch_next_all_tracked_icon"
-            android:fontFamily="@font/figtree_bold"
+            android:fontFamily="@font/poppins_semibold"
             android:text="@string/watch_next_all_tracked"
             android:textColor="@color/rg_text_primary"
             android:textSize="@dimen/text_all_tracked" />

@@ -276,7 +276,7 @@ public class SettingsFragment extends Fragment {
         TextView text = row.findViewById(R.id.account_value);
         boolean empty = TextUtils.isEmpty(value);
         text.setText(empty ? getString(R.string.settings_not_set) : value);
-        text.setTextColor(requireContext().getColor(empty ? R.color.rg_green
+        text.setTextColor(requireContext().getColor(empty ? R.color.rg_accent
                 : R.color.rg_text_primary));
     }
 

@@ -12,14 +12,14 @@
         android:id="@+id/status_progress"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:indeterminateTint="@color/rg_green" />
+        android:indeterminateTint="@color/rg_accent" />
 
     <TextView
         android:id="@+id/status_message"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:lineSpacingMultiplier="1.15"
+        android:lineSpacingMultiplier="1.0"
         android:textAppearance="@style/TextAppearance.ReelGood.Empty"
         tools:text="No results! Adjust your filter settings." />
 

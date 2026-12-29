@@ -13,7 +13,7 @@ import com.example.reelgood.data.model.StreamingService;
 
 /**
  * Draws a service's placeholder logo on a TextView: its label on a box tinted with the
- * brand colour, or the purple gradient box for the "FREE" bundle.
+ * brand colour, or the magenta gradient box for the "FREE" bundle.
  */
 public final class ServiceBadges {
 

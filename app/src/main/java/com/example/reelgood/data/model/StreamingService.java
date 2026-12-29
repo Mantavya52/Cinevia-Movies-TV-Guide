@@ -69,7 +69,7 @@ public final class StreamingService {
         return badgeTextColor;
     }
 
-    /** The "FREE" bundle uses a purple gradient badge instead of a flat colour. */
+    /** The "FREE" bundle uses a magenta gradient badge instead of a flat colour. */
     public boolean isFreeBundle() {
         return freeBundle;
     }

@@ -29,7 +29,7 @@
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
             android:layout_toStartOf="@id/sheet_close"
-            android:fontFamily="@font/figtree_regular"
+            android:fontFamily="@font/poppins_regular"
             android:text="@string/details_all_options_title"
             android:textColor="@color/rg_sheet_text"
             android:textSize="@dimen/text_sheet_title" />
