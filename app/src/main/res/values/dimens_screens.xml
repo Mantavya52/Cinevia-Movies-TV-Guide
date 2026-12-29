@@ -3,7 +3,7 @@
     Sizes for the screens after Discover (browse, details, search, Watch Next, Settings,
     Roulette, Search Party, feedback). Measured from the 1080px reference screenshots (/2.625).
 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Shared -->
     <dimen name="panel_radius">8dp</dimen>
     <dimen name="panel_padding">20dp</dimen>
@@ -34,12 +34,15 @@
     <dimen name="sort_option_height">48dp</dimen>
     <dimen name="text_sort_option">@dimen/type_body</dimen>
     <dimen name="filter_block_gap">20dp</dimen>
-    <dimen name="filter_slider_height">48dp</dimen>
+    <dimen name="filter_slider_height">36dp</dimen>
+    <!-- The slider ignores layout_height and uses this library size, so it is overridden. -->
+    <dimen name="mtrl_slider_widget_height" tools:ignore="UnusedResources" tools:override="true">@dimen/filter_slider_height</dimen>
     <dimen name="filter_type_height">40dp</dimen>
     <dimen name="filter_type_group_radius">12dp</dimen>
     <dimen name="text_filter_label">@dimen/type_body</dimen>
-    <dimen name="slider_track_height">4dp</dimen>
-    <dimen name="slider_thumb_radius">10dp</dimen>
+    <dimen name="slider_track_height">8dp</dimen>
+    <dimen name="slider_thumb_width">8dp</dimen>
+    <dimen name="slider_thumb_height">24dp</dimen>
 
     <!-- Title details -->
     <dimen name="details_top_bar_height">56dp</dimen>

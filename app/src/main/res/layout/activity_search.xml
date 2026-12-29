@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Search: close button and an underlined field, "TV & Movies" / "Cast & Crew" tabs, then
+    Search: back button and an underlined field, "TV & Movies" / "Cast & Crew" tabs, then
     results. With nothing typed it shows a hint and the Search Party / Roulette cards.
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -21,8 +21,8 @@
             style="@style/Widget.ReelGood.CircleIconButton"
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
-            android:contentDescription="@string/action_close"
-            android:src="@drawable/ic_close" />
+            android:contentDescription="@string/action_back"
+            android:src="@drawable/ic_back" />
 
         <EditText
             android:id="@+id/search_field"

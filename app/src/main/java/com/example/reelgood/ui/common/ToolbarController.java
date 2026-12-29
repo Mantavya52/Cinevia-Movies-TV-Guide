@@ -43,7 +43,7 @@ public final class ToolbarController {
         return this;
     }
 
-    /** Shows the round button on the left (e.g. close or back). */
+    /** Shows the round button on the left (normally back). */
     public ToolbarController setNavigation(@DrawableRes int iconRes,
                                            @StringRes int contentDescriptionRes,
                                            @NonNull View.OnClickListener onClick) {

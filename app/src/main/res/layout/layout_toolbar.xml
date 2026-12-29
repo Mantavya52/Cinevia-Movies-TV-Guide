@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Reusable top bar: optional round nav button (close / back) on the left,
+    Reusable top bar: optional round back button on the left,
     centred title, optional action icon on the right. Configure it via ToolbarController.
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -16,8 +16,8 @@
         style="@style/Widget.ReelGood.CircleIconButton"
         android:layout_alignParentStart="true"
         android:layout_centerVertical="true"
-        android:contentDescription="@string/action_close"
-        android:src="@drawable/ic_close"
+        android:contentDescription="@string/action_back"
+        android:src="@drawable/ic_back"
         android:visibility="gone" />
 
     <TextView

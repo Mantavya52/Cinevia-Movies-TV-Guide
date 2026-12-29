@@ -4,11 +4,15 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.browser.customtabs.CustomTabColorSchemeParams;
 import androidx.browser.customtabs.CustomTabsClient;
 import androidx.browser.customtabs.CustomTabsIntent;
@@ -33,6 +37,8 @@ import com.example.reelgood.ui.roulette.RouletteActivity;
 import com.example.reelgood.ui.search.SearchActivity;
 import com.example.reelgood.ui.services.SelectServicesActivity;
 import com.example.reelgood.ui.trailer.TrailerActivity;
+
+import java.util.Objects;
 
 /** One place that opens every screen, so taps behave the same wherever they happen. */
 public final class Navigator {
@@ -98,7 +104,7 @@ public final class Navigator {
         context.startActivity(TrailerActivity.intent(context, youtubeKey));
     }
 
-    /** Shows a web page on top of the app, in its colours; Close returns to the same screen. */
+    /** Shows a web page on top of the app, in its colours; Back returns to the same screen. */
     public static void webPage(@NonNull Context context, @NonNull String url,
                                @NonNull String what) {
         String browser = CustomTabsClient.getPackageName(context, null);
@@ -114,6 +120,7 @@ public final class Navigator {
                         .setNavigationBarColor(background)
                         .build())
                 .setShowTitle(true)
+                .setCloseButtonIcon(backIcon(context))
                 .build();
         page.intent.setPackage(browser);
         try {
@@ -121,6 +128,18 @@ public final class Navigator {
         } catch (ActivityNotFoundException e) {
             openUrl(context, url, what);
         }
+    }
+
+    /** The back arrow as a bitmap, the only form the browser accepts for its close button. */
+    @NonNull
+    private static Bitmap backIcon(@NonNull Context context) {
+        Drawable icon = Objects.requireNonNull(
+                AppCompatResources.getDrawable(context, R.drawable.ic_back));
+        Bitmap bitmap = Bitmap.createBitmap(icon.getIntrinsicWidth(), icon.getIntrinsicHeight(),
+                Bitmap.Config.ARGB_8888);
+        icon.setBounds(0, 0, bitmap.getWidth(), bitmap.getHeight());
+        icon.draw(new Canvas(bitmap));
+        return bitmap;
     }
 
     /** Opens a web page or app link; shows a short message when nothing can open it. */

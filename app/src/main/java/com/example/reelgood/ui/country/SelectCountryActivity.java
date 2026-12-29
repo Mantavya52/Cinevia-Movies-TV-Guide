@@ -15,11 +15,10 @@ import com.example.reelgood.R;
 import com.example.reelgood.data.repository.SelectionRepository;
 import com.example.reelgood.ui.base.BaseActivity;
 import com.example.reelgood.ui.common.ToolbarController;
-import com.example.reelgood.ui.common.ViewAnimations;
 import com.example.reelgood.ui.services.SelectServicesActivity;
 
 /**
- * Onboarding, after the welcome screens: pick a country. The button slides up after a pick, saves it
+ * Onboarding, after the welcome screens: pick a country (the USA is picked at first). The button saves it
  * and opens the services picker. Opened from Settings or Discover (edit mode) it starts on the
  * saved country, and "Done" saves and goes back.
  */
@@ -29,7 +28,6 @@ public class SelectCountryActivity extends BaseActivity {
 
     private SelectCountryViewModel viewModel;
     private CountryAdapter adapter;
-    private TextView doneButton;
 
     /** Country picker opened from Settings / Discover to change the saved country. */
     @NonNull
@@ -51,10 +49,9 @@ public class SelectCountryActivity extends BaseActivity {
         }
 
         viewModel = new ViewModelProvider(this).get(SelectCountryViewModel.class);
-        if (edit) {
-            viewModel.preselect(SelectionRepository.getInstance().getCountry().getCode());
-        }
-        doneButton = findViewById(R.id.country_done);
+        // The saved country; the USA for new users.
+        viewModel.preselect(SelectionRepository.getInstance().getCountry().getCode());
+        TextView doneButton = findViewById(R.id.country_done);
         doneButton.setText(edit ? R.string.action_done : R.string.welcome_continue);
         doneButton.setOnClickListener(v -> {
             String code = viewModel.getSelectedCode().getValue();
@@ -69,7 +66,7 @@ public class SelectCountryActivity extends BaseActivity {
         });
 
         setUpList();
-        viewModel.getSelectedCode().observe(this, this::render);
+        viewModel.getSelectedCode().observe(this, adapter::setSelectedCode);
     }
 
     private void setUpList() {
@@ -77,12 +74,5 @@ public class SelectCountryActivity extends BaseActivity {
         list.setLayoutManager(new LinearLayoutManager(this));
         adapter = new CountryAdapter(viewModel.getCountries(), viewModel::select);
         list.setAdapter(adapter);
-    }
-
-    private void render(@Nullable String selectedCode) {
-        adapter.setSelectedCode(selectedCode);
-        if (selectedCode != null) {
-            ViewAnimations.slideUpIn(doneButton);
-        }
     }
 }

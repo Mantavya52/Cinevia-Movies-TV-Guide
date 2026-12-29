@@ -77,7 +77,7 @@
         <item name="android:lineSpacingMultiplier">1.0</item>
     </style>
 
-    <!-- Intro body, pinned above the activity's button bar. -->
+    <!-- Intro body, pinned to the bottom of the page. -->
     <style name="Widget.ReelGood.IntroBody" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

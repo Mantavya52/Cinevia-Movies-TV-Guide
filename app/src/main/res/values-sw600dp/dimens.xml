@@ -22,7 +22,7 @@
     <dimen name="button_height">56dp</dimen>
     <dimen name="intro_button_width">180dp</dimen>
 
-    <dimen name="intro_text_margin_bottom">132dp</dimen>
+    <dimen name="intro_text_margin_bottom">44dp</dimen>
     <dimen name="intro_title_margin_end">120dp</dimen>
     <dimen name="intro_body_margin_end">200dp</dimen>
     <dimen name="intro_body_margin_top">28dp</dimen>

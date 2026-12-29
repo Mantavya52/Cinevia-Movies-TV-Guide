@@ -3,7 +3,6 @@
 
     <!-- Common -->
     <string name="action_done">Done</string>
-    <string name="action_close">Close</string>
     <string name="cd_selected">Selected</string>
     <string name="cd_not_selected">Not selected</string>
 

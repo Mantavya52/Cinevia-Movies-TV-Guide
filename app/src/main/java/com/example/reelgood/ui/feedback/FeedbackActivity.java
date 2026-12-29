@@ -37,7 +37,7 @@ public class FeedbackActivity extends BaseActivity {
         applySystemBarPadding(findViewById(R.id.feedback_root));
         new ToolbarController(findViewById(R.id.feedback_toolbar))
                 .setTitle(R.string.feedback_title)
-                .setNavigation(R.drawable.ic_close, R.string.action_close, v -> finish());
+                .setNavigation(R.drawable.ic_back, R.string.action_back, v -> finish());
 
         name = findViewById(R.id.feedback_name);
         email = findViewById(R.id.feedback_email);

@@ -27,7 +27,7 @@ public class SelectCountryViewModel extends ViewModel {
         return selectedCode;
     }
 
-    /** Starts on the saved country (edit mode); ignored once something is picked. */
+    /** Starts on the saved country; ignored once something is picked. */
     public void preselect(@NonNull String code) {
         if (selectedCode.getValue() == null) {
             selectedCode.setValue(code);

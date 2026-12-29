@@ -56,9 +56,8 @@
     <dimen name="intro_button_width">129dp</dimen>
 
     <!-- Onboarding layout -->
-    <!-- Space reserved under the intro text for the activity's button bar
-         (= welcome_button_height + space_xl + gap). -->
-    <dimen name="intro_text_margin_bottom">112dp</dimen>
+    <!-- Gap under the intro text; the button bar is below the pages. -->
+    <dimen name="intro_text_margin_bottom">24dp</dimen>
     <dimen name="intro_title_margin_end">56dp</dimen>
     <dimen name="intro_body_margin_end">100dp</dimen>
     <dimen name="intro_body_margin_top">18dp</dimen>

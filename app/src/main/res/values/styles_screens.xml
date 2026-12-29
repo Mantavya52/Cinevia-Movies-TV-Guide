@@ -34,7 +34,7 @@
         <item name="android:textAppearance">@style/TextAppearance.ReelGood.FilterLabel</item>
     </style>
 
-    <!-- Range sliders: white thumbs on a magenta / light grey track, no value bubble. -->
+    <!-- Range sliders: short, thick white handles on a magenta / light grey track, no value bubble. -->
     <style name="Widget.ReelGood.RangeSlider" parent="Widget.MaterialComponents.Slider">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">@dimen/filter_slider_height</item>
@@ -45,7 +45,8 @@
         <item name="labelBehavior">gone</item>
         <item name="tickVisible">false</item>
         <item name="trackHeight">@dimen/slider_track_height</item>
-        <item name="thumbRadius">@dimen/slider_thumb_radius</item>
+        <item name="thumbWidth">@dimen/slider_thumb_width</item>
+        <item name="thumbHeight">@dimen/slider_thumb_height</item>
     </style>
 
     <!-- Movies & TV / Movies / TV choice -->

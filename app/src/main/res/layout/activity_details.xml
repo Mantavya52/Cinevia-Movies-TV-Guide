@@ -2,7 +2,7 @@
 <!--
     Title details: title, IMDb + Reelgood scores, age rating, genres, year / length, overview,
     To See / Seen It / Rate It / Trailer, where to play it, seasons, related rows, the score
-    ring, cast & crew and Send Feedback. Close and Share float over the scrolling page.
+    ring, cast & crew and Send Feedback. Back and Share float over the scrolling page.
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -280,7 +280,7 @@
             android:visibility="gone" />
     </LinearLayout>
 
-    <!-- Close (left) and Share (right) stay put while the page scrolls under them -->
+    <!-- Back (left) and Share (right) stay put while the page scrolls under them -->
     <LinearLayout
         android:id="@+id/details_top_bar"
         android:layout_width="match_parent"
@@ -294,8 +294,8 @@
         <ImageButton
             android:id="@+id/details_close"
             style="@style/Widget.ReelGood.CircleIconButton"
-            android:contentDescription="@string/action_close"
-            android:src="@drawable/ic_close" />
+            android:contentDescription="@string/action_back"
+            android:src="@drawable/ic_back" />
 
         <Space
             android:layout_width="0dp"

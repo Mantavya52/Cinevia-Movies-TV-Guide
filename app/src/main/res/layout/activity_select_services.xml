@@ -19,17 +19,18 @@
         android:id="@+id/services_list"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_above="@+id/services_done"
         android:layout_below="@id/toolbar"
+        android:layout_marginBottom="@dimen/space_m"
         android:clipToPadding="false"
         android:overScrollMode="never"
         android:paddingStart="@dimen/screen_margin"
         android:paddingEnd="@dimen/screen_margin"
-        android:paddingBottom="@dimen/list_bottom_space"
+        android:paddingBottom="@dimen/space_m"
         tools:listitem="@layout/item_selectable_row" />
 
     <TextView
         android:id="@+id/services_done"
         style="@style/Widget.ReelGood.Button.Primary.Onboarding"
-        android:text="@string/action_done"
-        android:visibility="gone" />
+        tools:text="@string/welcome_continue" />
 </RelativeLayout>

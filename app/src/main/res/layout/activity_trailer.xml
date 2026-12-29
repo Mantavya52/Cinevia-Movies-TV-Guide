@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Full-screen trailer. Close sits beside the video, not on top of it: YouTube doesn't allow
+    Full-screen trailer. Back sits beside the video, not on top of it: YouTube doesn't allow
     anything to cover its player.
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -17,8 +17,8 @@
         android:layout_marginStart="@dimen/screen_margin"
         android:layout_marginTop="@dimen/space_m"
         android:layout_marginEnd="@dimen/screen_margin"
-        android:contentDescription="@string/action_close"
-        android:src="@drawable/ic_close" />
+        android:contentDescription="@string/action_back"
+        android:src="@drawable/ic_back" />
 
     <WebView
         android:id="@+id/trailer_player"

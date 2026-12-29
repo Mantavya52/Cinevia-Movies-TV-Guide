@@ -45,36 +45,4 @@ public final class ViewAnimations {
                 .withEndAction(() -> view.setVisibility(View.INVISIBLE))
                 .start();
     }
-
-    /** Slides a bottom button up into view (used by the "Done" buttons). */
-    public static void slideUpIn(@NonNull View view) {
-        if (view.getVisibility() == View.VISIBLE) {
-            return;
-        }
-        view.animate().cancel();
-        view.setVisibility(View.VISIBLE);
-        view.setAlpha(0f);
-        view.setTranslationY(view.getResources().getDisplayMetrics().density * 48f);
-        view.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .setDuration(DURATION_MEDIUM)
-                .setInterpolator(new FastOutSlowInInterpolator())
-                .start();
-    }
-
-    /** Reverse of {@link #slideUpIn(View)}. */
-    public static void slideDownOut(@NonNull View view) {
-        if (view.getVisibility() != View.VISIBLE) {
-            return;
-        }
-        view.animate().cancel();
-        view.animate()
-                .alpha(0f)
-                .translationY(view.getResources().getDisplayMetrics().density * 48f)
-                .setDuration(DURATION_SHORT)
-                .setInterpolator(new FastOutSlowInInterpolator())
-                .withEndAction(() -> view.setVisibility(View.GONE))
-                .start();
-    }
 }

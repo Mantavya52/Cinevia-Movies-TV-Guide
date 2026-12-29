@@ -18,7 +18,6 @@ import com.example.reelgood.data.repository.SelectionRepository;
 import com.example.reelgood.ui.base.BaseActivity;
 import com.example.reelgood.ui.common.ServiceApps;
 import com.example.reelgood.ui.common.ToolbarController;
-import com.example.reelgood.ui.common.ViewAnimations;
 import com.example.reelgood.ui.onboarding.OnboardingActivity;
 
 import java.util.HashSet;
@@ -26,8 +25,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Onboarding, after the country: choose the services you have. The button slides up once at least one is picked;
- * it saves the picks, and opens the intro pages. The close button returns to the
+ * Onboarding, after the country: choose the services you have. The button works once at least one is picked;
+ * it saves the picks, and opens the intro pages. The back button returns to the
  * country screen. Opened from Settings or Discover (edit mode) it starts with the saved picks,
  * and "Done" saves and goes back.
  */
@@ -55,15 +54,13 @@ public class SelectServicesActivity extends BaseActivity implements ServicesAdap
 
         new ToolbarController(findViewById(R.id.toolbar))
                 .setTitle(R.string.select_services_title)
-                .setNavigation(edit ? R.drawable.ic_back : R.drawable.ic_close,
-                        edit ? R.string.action_back : R.string.action_close, v -> finish());
+                .setNavigation(R.drawable.ic_back, R.string.action_back, v -> finish());
 
         viewModel = new ViewModelProvider(this).get(SelectServicesViewModel.class);
         if (edit) {
             viewModel.preselect(SelectionRepository.getInstance().getServiceIds());
         }
         doneButton = findViewById(R.id.services_done);
-        doneButton.setText(edit ? R.string.action_done : R.string.welcome_continue);
         doneButton.setOnClickListener(v -> save());
 
         setUpList();
@@ -97,10 +94,13 @@ public class SelectServicesActivity extends BaseActivity implements ServicesAdap
 
     private void render(@NonNull Set<String> selectedIds) {
         adapter.setSelectedIds(selectedIds);
-        if (selectedIds.isEmpty()) {
-            ViewAnimations.slideDownOut(doneButton);
+        doneButton.setEnabled(!selectedIds.isEmpty());
+        if (edit) {
+            doneButton.setText(R.string.action_done);
+        } else if (selectedIds.isEmpty()) {
+            doneButton.setText(getResources().getQuantityString(R.plurals.welcome_pick_more, 1, 1));
         } else {
-            ViewAnimations.slideUpIn(doneButton);
+            doneButton.setText(R.string.welcome_continue);
         }
     }
 

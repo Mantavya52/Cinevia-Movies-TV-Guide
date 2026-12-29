@@ -19,11 +19,11 @@ public final class CountryRepository {
     private static CountryRepository instance;
 
     private final List<Country> countries = Collections.unmodifiableList(Arrays.asList(
+            new Country("US", "United States of America", R.drawable.flag_us),
             new Country("AU", "Australia", R.drawable.flag_au),
             new Country("CA", "Canada", R.drawable.flag_ca),
             new Country("NZ", "New Zealand", R.drawable.flag_nz),
-            new Country("GB", "United Kingdom", R.drawable.flag_gb),
-            new Country("US", "United States of America", R.drawable.flag_us)
+            new Country("GB", "United Kingdom", R.drawable.flag_gb)
     ));
 
     private CountryRepository() {
