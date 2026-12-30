@@ -3,6 +3,7 @@ package com.example.reelgood.ui.base;
 import android.Manifest;
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -38,6 +39,16 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
+    }
+
+    /**
+     * Opens this screen again for {@code intent}. Activities are singleTask, so opening another
+     * title, person or list reuses the open screen, which would keep showing the old content.
+     * Call from {@link #onNewIntent(Intent)}.
+     */
+    protected void reopen(@NonNull Intent intent) {
+        finish();
+        startActivity(new Intent(intent).setFlags(0));
     }
 
     /**

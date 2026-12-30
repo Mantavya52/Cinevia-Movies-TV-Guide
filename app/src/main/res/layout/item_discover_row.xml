@@ -43,6 +43,5 @@
         android:layout_marginTop="@dimen/discover_header_gap"
         android:clipToPadding="false"
         android:overScrollMode="never"
-        android:paddingStart="@dimen/screen_margin"
-        android:paddingEnd="@dimen/screen_margin" />
+        android:paddingHorizontal="@dimen/screen_margin" />
 </RelativeLayout>

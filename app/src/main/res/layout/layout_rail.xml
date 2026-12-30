@@ -28,6 +28,6 @@
         android:clipToPadding="false"
         android:nestedScrollingEnabled="false"
         android:overScrollMode="never"
-        android:paddingStart="@dimen/screen_margin"
-        android:paddingEnd="@dimen/screen_margin" />
+        android:paddingHorizontal="@dimen/screen_margin"
+        android:scrollbars="none" />
 </RelativeLayout>

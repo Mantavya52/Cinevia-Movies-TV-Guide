@@ -27,7 +27,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@id/party_bottom_nav"
-        android:layout_below="@id/party_toolbar">
+        android:layout_below="@id/party_toolbar"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -149,7 +150,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:nestedScrollingEnabled="false"
-                    android:paddingTop="@dimen/browse_grid_gap" />
+                    android:paddingTop="@dimen/browse_grid_gap"
+                    android:scrollbars="none" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

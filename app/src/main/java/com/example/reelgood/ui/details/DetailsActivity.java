@@ -88,6 +88,12 @@ public class DetailsActivity extends BaseActivity implements PosterAdapter.Liste
     }
 
     @Override
+    protected void onNewIntent(@NonNull Intent intent) {
+        super.onNewIntent(intent);
+        reopen(intent);
+    }
+
+    @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         MediaItem item = ItemExtras.get(getIntent().getExtras());

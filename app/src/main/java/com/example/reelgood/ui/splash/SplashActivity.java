@@ -64,6 +64,11 @@ public class SplashActivity extends BaseActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Launcher tapped while the app is already open: go back to the screen the user left.
+        if (!isTaskRoot()) {
+            finish();
+            return;
+        }
         setContentView(R.layout.activity_splash);
         applySystemBarPadding(findViewById(R.id.splash_content));
 

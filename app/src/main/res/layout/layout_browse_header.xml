@@ -24,8 +24,7 @@
         android:clipToPadding="false"
         android:nestedScrollingEnabled="false"
         android:overScrollMode="never"
-        android:paddingStart="@dimen/screen_margin"
-        android:paddingEnd="@dimen/screen_margin" />
+        android:paddingHorizontal="@dimen/screen_margin" />
 
     <TextView
         android:id="@+id/browse_sort"
@@ -41,9 +40,8 @@
         layout="@layout/layout_sort_panel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/screen_margin"
-        android:layout_marginTop="@dimen/browse_sort_margin_top"
-        android:layout_marginEnd="@dimen/screen_margin" />
+        android:layout_marginHorizontal="@dimen/screen_margin"
+        android:layout_marginTop="@dimen/browse_sort_margin_top"/>
 
     <TextView
         android:id="@+id/browse_filters"
