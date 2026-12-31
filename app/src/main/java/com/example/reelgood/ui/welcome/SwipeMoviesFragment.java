@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -11,24 +12,22 @@ import androidx.annotation.Nullable;
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 
 import com.example.reelgood.R;
-import com.example.reelgood.data.remote.TmdbImages;
-import com.example.reelgood.ui.common.Images;
 
 /**
- * Welcome screen 12: drag movie cards right (yes) or left (no), or use the thumbs. The cards
+ * Welcome screen 12: drag movie ideas right (yes) or left (no), or use the thumbs. The cards
  * start over after the last one. Two card views take turns being on top.
  */
 public class SwipeMoviesFragment extends BaseWelcomeFragment {
 
-    /** TMDB posters, same order as R.array.welcome_swipe_movies. */
-    private static final String[] POSTERS = {
-            "/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg",
-            "/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
-            "/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg",
-            "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
-            "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-            "/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
-            "/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
+    /** Same order as R.array.welcome_swipe_ideas. */
+    private static final int[] ICONS = {
+            R.drawable.ic_welcome_rocket,
+            R.drawable.ic_welcome_question,
+            R.drawable.ic_welcome_heart,
+            R.drawable.ic_welcome_moon,
+            R.drawable.ic_welcome_bolt,
+            R.drawable.ic_welcome_smile,
+            R.drawable.ic_welcome_mountain,
     };
 
     private static final float MAX_TILT = 16f;
@@ -71,7 +70,7 @@ public class SwipeMoviesFragment extends BaseWelcomeFragment {
         prepareCards();
     }
 
-    /** Front card takes touches; the next movie waits behind it, a little smaller. */
+    /** Front card takes touches; the next idea waits behind it, a little smaller. */
     @SuppressLint("ClickableViewAccessibility") // The thumb buttons do the same without dragging.
     private void prepareCards() {
         front.setOnTouchListener((card, event) -> onDrag(event));
@@ -85,12 +84,11 @@ public class SwipeMoviesFragment extends BaseWelcomeFragment {
     }
 
     private void bind(@NonNull View card, int position) {
-        String[] names = getResources().getStringArray(R.array.welcome_swipe_movies);
-        int index = position % POSTERS.length;
-        card.setContentDescription(names[index]);
-        ((TextView) card.findViewById(R.id.swipe_name)).setText(names[index]);
-        Images.load(card.findViewById(R.id.swipe_poster), TmdbImages.poster(POSTERS[index],
-                getResources().getDimensionPixelSize(R.dimen.swipe_card_width)));
+        String[] ideas = getResources().getStringArray(R.array.welcome_swipe_ideas);
+        int index = position % ICONS.length;
+        card.setContentDescription(ideas[index]);
+        ((TextView) card.findViewById(R.id.swipe_name)).setText(ideas[index]);
+        ((ImageView) card.findViewById(R.id.swipe_icon)).setImageResource(ICONS[index]);
     }
 
     private boolean onDrag(@NonNull MotionEvent event) {

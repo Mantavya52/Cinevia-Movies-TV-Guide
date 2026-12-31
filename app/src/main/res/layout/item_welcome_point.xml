@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Short line with an icon, under the text of a card fan page. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/space_m"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    tools:ignore="UseCompoundDrawables">
+
+    <ImageView
+        android:id="@+id/welcome_point_icon"
+        android:layout_width="@dimen/welcome_point_icon_box"
+        android:layout_height="@dimen/welcome_point_icon_box"
+        android:background="@drawable/bg_welcome_icon"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/space_s"
+        app:tint="@color/rg_accent_orange"
+        tools:src="@drawable/ic_welcome_fire" />
+
+    <TextView
+        android:id="@+id/welcome_point_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_m"
+        android:layout_weight="1"
+        android:textAppearance="@style/TextAppearance.ReelGood.RowTitle"
+        android:textSize="@dimen/text_body"
+        tools:text="See what everyone is watching right now" />
+</LinearLayout>

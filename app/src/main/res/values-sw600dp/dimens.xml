@@ -2,8 +2,6 @@
 <!-- Tablets: wider margins keep content readable, text scales up. -->
 <resources>
     <dimen name="screen_margin">48dp</dimen>
-    <dimen name="intro_margin">72dp</dimen>
-
 
     <!-- Type scale -->
     <dimen name="type_display">42sp</dimen>
@@ -21,15 +19,6 @@
 
     <dimen name="button_height">56dp</dimen>
     <dimen name="intro_button_width">180dp</dimen>
-
-    <dimen name="intro_text_margin_bottom">44dp</dimen>
-    <dimen name="intro_title_margin_end">120dp</dimen>
-    <dimen name="intro_body_margin_end">200dp</dimen>
-    <dimen name="intro_body_margin_top">28dp</dimen>
-    <dimen name="intro_dot_size">16dp</dimen>
-    <dimen name="intro_dot_gap">20dp</dimen>
-    <dimen name="intro_dots_margin_end">32dp</dimen>
-    <dimen name="intro_dots_margin_bottom">44dp</dimen>
 
     <dimen name="row_padding_vertical">22dp</dimen>
     <dimen name="row_padding_start">24dp</dimen>

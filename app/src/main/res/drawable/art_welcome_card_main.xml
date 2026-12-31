@@ -1,4 +1,4 @@
-<!-- Front movie card with a play button. -->
+<!-- Front movie card ; the icon on its circle comes from the page. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="118dp"
@@ -25,9 +25,6 @@
     <path
         android:fillColor="@color/rg_accent"
         android:pathData="M59,37a24,24 0,1 0,0 48a24,24 0,1 0,0 -48z" />
-    <path
-        android:fillColor="@color/rg_text_on_accent"
-        android:pathData="M52,50v22l18,-11z" />
     <path
         android:fillColor="@color/white"
         android:pathData="M16,128h72v8h-72z" />

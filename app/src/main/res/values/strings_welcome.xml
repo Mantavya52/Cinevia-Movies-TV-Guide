@@ -7,45 +7,53 @@
         <item quantity="one">Pick %1$d to continue</item>
         <item quantity="other">Pick %1$d to continue</item>
     </plurals>
-    <string name="welcome_not_saved">Just to say hello. Your answer is not saved or shared.</string>
 
     <string name="welcome_language_title">Choose Your Language</string>
     <string name="welcome_language_body">All menus, buttons and labels will appear in this language.</string>
 
-    <string name="welcome_gender_title">Choose your gender</string>
-    <string name="welcome_gender_body">Select one option.</string>
-    <string name="welcome_genders_1">Female</string>
-    <string name="welcome_genders_2">Male</string>
-    <string name="welcome_genders_3">Non-binary</string>
-    <string name="welcome_genders_4">Prefer not to say</string>
-    <string-array name="welcome_genders" translatable="false">
-        <item>@string/welcome_genders_1</item>
-        <item>@string/welcome_genders_2</item>
-        <item>@string/welcome_genders_3</item>
-        <item>@string/welcome_genders_4</item>
+    <string name="welcome_kinds_title">What kind of movies do you love?</string>
+    <string name="welcome_kinds_body">Tap all the ones you like.</string>
+    <string name="welcome_kinds_1">Superheroes</string>
+    <string name="welcome_kinds_2">True stories</string>
+    <string name="welcome_kinds_3">Space adventures</string>
+    <string name="welcome_kinds_4">Love stories</string>
+    <string name="welcome_kinds_5">Heists and cops</string>
+    <string name="welcome_kinds_6">Fairy tales</string>
+    <string-array name="welcome_kinds" translatable="false">
+        <item>@string/welcome_kinds_1</item>
+        <item>@string/welcome_kinds_2</item>
+        <item>@string/welcome_kinds_3</item>
+        <item>@string/welcome_kinds_4</item>
+        <item>@string/welcome_kinds_5</item>
+        <item>@string/welcome_kinds_6</item>
     </string-array>
 
-    <string name="welcome_birth_title">Your birth date</string>
-    <string name="welcome_birth_body">Scroll the wheels to set it.</string>
-    <string name="welcome_birth_month">Month</string>
-    <string name="welcome_birth_day">Day</string>
-    <string name="welcome_birth_year">Year</string>
+    <string name="welcome_era_title">Pick your movie era</string>
+    <string name="welcome_era_body">Which years have the best movies?</string>
+    <string name="welcome_eras_1" translatable="false">2020+</string>
+    <string name="welcome_eras_2" translatable="false">2010–2019</string>
+    <string name="welcome_eras_3" translatable="false">2000–2009</string>
+    <string name="welcome_eras_4" translatable="false">1980–1999</string>
+    <string name="welcome_eras_5">Old classics</string>
+    <string-array name="welcome_eras" translatable="false">
+        <item>@string/welcome_eras_1</item>
+        <item>@string/welcome_eras_2</item>
+        <item>@string/welcome_eras_3</item>
+        <item>@string/welcome_eras_4</item>
+        <item>@string/welcome_eras_5</item>
+    </string-array>
 
-    <string name="welcome_age_title">Select your age range</string>
-    <string name="welcome_age_body">Which group are you in?</string>
-    <string name="welcome_ages_1">Under 18</string>
-    <string name="welcome_ages_2" translatable="false">18–24</string>
-    <string name="welcome_ages_3" translatable="false">25–34</string>
-    <string name="welcome_ages_4" translatable="false">35–44</string>
-    <string name="welcome_ages_5" translatable="false">45–54</string>
-    <string name="welcome_ages_6" translatable="false">55+</string>
-    <string-array name="welcome_ages" translatable="false">
-        <item>@string/welcome_ages_1</item>
-        <item>@string/welcome_ages_2</item>
-        <item>@string/welcome_ages_3</item>
-        <item>@string/welcome_ages_4</item>
-        <item>@string/welcome_ages_5</item>
-        <item>@string/welcome_ages_6</item>
+    <string name="welcome_mood_title">What should a good movie do?</string>
+    <string name="welcome_mood_body">Pick your favorite feeling.</string>
+    <string name="welcome_moods_1">Make me laugh</string>
+    <string name="welcome_moods_2">Scare me</string>
+    <string name="welcome_moods_3">Make me cry</string>
+    <string name="welcome_moods_4">Amaze me</string>
+    <string-array name="welcome_moods" translatable="false">
+        <item>@string/welcome_moods_1</item>
+        <item>@string/welcome_moods_2</item>
+        <item>@string/welcome_moods_3</item>
+        <item>@string/welcome_moods_4</item>
     </string-array>
 
     <string name="welcome_type_title">What do you watch most?</string>
@@ -99,27 +107,27 @@
         <item>@string/welcome_devices_4</item>
     </string-array>
 
-    <string name="welcome_find_title">How do you find something to watch?</string>
-    <string name="welcome_find_body">Pick the one you do most.</string>
-    <string name="welcome_finds_1">I search for it</string>
-    <string name="welcome_finds_2">Friends tell me</string>
-    <string name="welcome_finds_3">What\'s trending</string>
-    <string name="welcome_finds_4">Surprise me</string>
-    <string-array name="welcome_finds" translatable="false">
-        <item>@string/welcome_finds_1</item>
-        <item>@string/welcome_finds_2</item>
-        <item>@string/welcome_finds_3</item>
-        <item>@string/welcome_finds_4</item>
+    <string name="welcome_length_title">How long should a movie be?</string>
+    <string name="welcome_length_body">Pick the length you enjoy most.</string>
+    <string name="welcome_lengths_1">Under 90 minutes</string>
+    <string name="welcome_lengths_2">About 2 hours</string>
+    <string name="welcome_lengths_3">Over 2 hours</string>
+    <string name="welcome_lengths_4">Any length</string>
+    <string-array name="welcome_lengths" translatable="false">
+        <item>@string/welcome_lengths_1</item>
+        <item>@string/welcome_lengths_2</item>
+        <item>@string/welcome_lengths_3</item>
+        <item>@string/welcome_lengths_4</item>
     </string-array>
-    <string name="welcome_finds_about_1">I already know the title</string>
-    <string name="welcome_finds_about_2">I trust their taste</string>
-    <string name="welcome_finds_about_3">I watch what everyone is watching</string>
-    <string name="welcome_finds_about_4">I leave it to luck</string>
-    <string-array name="welcome_finds_about" translatable="false">
-        <item>@string/welcome_finds_about_1</item>
-        <item>@string/welcome_finds_about_2</item>
-        <item>@string/welcome_finds_about_3</item>
-        <item>@string/welcome_finds_about_4</item>
+    <string name="welcome_lengths_about_1">Short and sweet</string>
+    <string name="welcome_lengths_about_2">Just right for an evening</string>
+    <string name="welcome_lengths_about_3">Big, epic stories</string>
+    <string name="welcome_lengths_about_4">If it\'s good, I stay</string>
+    <string-array name="welcome_lengths_about" translatable="false">
+        <item>@string/welcome_lengths_about_1</item>
+        <item>@string/welcome_lengths_about_2</item>
+        <item>@string/welcome_lengths_about_3</item>
+        <item>@string/welcome_lengths_about_4</item>
     </string-array>
 
     <string name="welcome_when_title">When do you usually watch?</string>
@@ -150,6 +158,14 @@
 
     <string name="welcome_discover_title">Discover movies</string>
     <string name="welcome_discover_body">Explore movies and TV shows across genres and services. Tap the cards to shuffle them.</string>
+    <string name="welcome_discover_points_1">See what everyone is watching right now</string>
+    <string name="welcome_discover_points_2">Find where to stream, rent or buy</string>
+    <string name="welcome_discover_points_3">Save movies and shows for later</string>
+    <string-array name="welcome_discover_points" translatable="false">
+        <item>@string/welcome_discover_points_1</item>
+        <item>@string/welcome_discover_points_2</item>
+        <item>@string/welcome_discover_points_3</item>
+    </string-array>
     <string name="cd_welcome_cards">Shuffle the movie cards</string>
 
     <string name="welcome_swipe_title">Would you watch it?</string>
@@ -157,14 +173,21 @@
     <string name="welcome_swipe_yes">YES</string>
     <string name="welcome_swipe_no">NO</string>
     <string name="welcome_swipe_liked">Liked: %1$d</string>
-    <string-array name="welcome_swipe_movies" translatable="false">
-        <item>Avengers: Endgame</item>
-        <item>Inception</item>
-        <item>Coco</item>
-        <item>The Dark Knight</item>
-        <item>Interstellar</item>
-        <item>Toy Story</item>
-        <item>The Matrix</item>
+    <string name="welcome_swipe_ideas_1">A crew lost in deep space</string>
+    <string name="welcome_swipe_ideas_2">A detective with one last case</string>
+    <string name="welcome_swipe_ideas_3">Two strangers fall in love on a train</string>
+    <string name="welcome_swipe_ideas_4">An old house with a dark secret</string>
+    <string name="welcome_swipe_ideas_5">The perfect bank robbery goes wrong</string>
+    <string name="welcome_swipe_ideas_6">A wedding where nothing goes to plan</string>
+    <string name="welcome_swipe_ideas_7">A journey to a hidden kingdom</string>
+    <string-array name="welcome_swipe_ideas" translatable="false">
+        <item>@string/welcome_swipe_ideas_1</item>
+        <item>@string/welcome_swipe_ideas_2</item>
+        <item>@string/welcome_swipe_ideas_3</item>
+        <item>@string/welcome_swipe_ideas_4</item>
+        <item>@string/welcome_swipe_ideas_5</item>
+        <item>@string/welcome_swipe_ideas_6</item>
+        <item>@string/welcome_swipe_ideas_7</item>
     </string-array>
 
     <string name="welcome_ready_title">Your entertainment journey starts here!</string>

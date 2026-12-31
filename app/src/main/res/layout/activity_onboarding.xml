@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Onboarding host. The 4 intro pages are Fragments inside a vertical ViewPager2.
-    The pages slide above the bottom button, which stays fixed. The dots sit over the pages.
+    Onboarding host. The 4 intro pages are Fragments inside a ViewPager2, sliding sideways.
+    The button below them stays fixed while the pages slide.
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -16,20 +16,12 @@
         android:layout_height="match_parent"
         android:layout_above="@+id/intro_button"
         android:layout_alignParentTop="true"
+        android:layout_marginTop="@dimen/space_xl"
         android:layout_marginBottom="@dimen/space_m"
-        android:orientation="vertical" />
+        android:orientation="horizontal" />
 
     <TextView
         android:id="@+id/intro_button"
         style="@style/Widget.ReelGood.Button.Primary.Onboarding"
         android:text="@string/welcome_continue" />
-
-    <com.example.reelgood.ui.common.PageIndicatorView
-        android:id="@+id/intro_dots"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_above="@id/intro_button"
-        android:layout_alignParentEnd="true"
-        android:layout_marginEnd="@dimen/intro_dots_margin_end"
-        android:layout_marginBottom="@dimen/intro_dots_margin_bottom" />
 </RelativeLayout>

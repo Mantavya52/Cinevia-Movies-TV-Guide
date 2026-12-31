@@ -1,25 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One movie card. The name sits behind the poster, so it shows when there is no internet. -->
+<!-- One movie idea: big icon and one line about the story. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_swipe_card">
+    android:background="@drawable/bg_welcome_idea">
 
-    <TextView
-        android:id="@+id/swipe_name"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
         android:padding="@dimen/space_l"
-        android:textAppearance="@style/TextAppearance.ReelGood.WelcomeTitle" />
+        tools:ignore="UseCompoundDrawables">
 
-    <ImageView
-        android:id="@+id/swipe_poster"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:importantForAccessibility="no"
-        android:scaleType="centerCrop" />
+        <ImageView
+            android:id="@+id/swipe_icon"
+            android:layout_width="@dimen/welcome_idea_icon_box"
+            android:layout_height="@dimen/welcome_idea_icon_box"
+            android:background="@drawable/bg_welcome_icon"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/space_l"
+            app:tint="@color/rg_accent_orange"
+            tools:src="@drawable/ic_welcome_rocket" />
+
+        <TextView
+            android:id="@+id/swipe_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.ReelGood.WelcomeTitle"
+            android:textSize="@dimen/text_welcome_idea"
+            tools:text="A crew lost in deep space" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/swipe_yes"

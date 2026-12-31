@@ -14,29 +14,50 @@
     <!-- Onboarding intro -->
     <string name="intro_services_title">One app.\nEvery service.</string>
     <string name="intro_services_body">Browse, search, and play TV &amp; Movies from Netflix, Hulu, HBO, Amazon Prime and 50 others.</string>
+    <string name="intro_services_points_1">All your services in one place</string>
+    <string name="intro_services_points_2">Search once, not in every app</string>
+    <string name="intro_services_points_3">Free and paid services together</string>
+    <string-array name="intro_services_points" translatable="false">
+        <item>@string/intro_services_points_1</item>
+        <item>@string/intro_services_points_2</item>
+        <item>@string/intro_services_points_3</item>
+    </string-array>
     <string name="intro_search_title">Know where to watch everything.</string>
-    <string name="intro_search_body">Search for over 120,000 TV shows and movies to see where they are available.</string>
+    <string name="intro_search_body">How do you like to watch?</string>
     <string name="intro_track_title">Keep track of your shows &amp; movies.</string>
     <string name="intro_track_body">Queue up all the TV and movies you want to see and never worry about what to watch again!</string>
+    <string name="intro_track_points_1">Mark the episodes you have seen</string>
+    <string name="intro_track_points_2">Get an alert for new episodes</string>
+    <string name="intro_track_points_3">Always know what to watch next</string>
+    <string-array name="intro_track_points" translatable="false">
+        <item>@string/intro_track_points_1</item>
+        <item>@string/intro_track_points_2</item>
+        <item>@string/intro_track_points_3</item>
+    </string-array>
     <string name="intro_recommend_title">Recommendations, ratings &amp; more!</string>
-    <string name="intro_recommend_body">Get personalized picks for what to watch or sort and filter by TMDB rating.</string>
+    <string name="intro_recommend_body">What makes you press play?</string>
+    <string-array name="intro_ways" translatable="false">
+        <item>@string/offer_subscription</item>
+        <item>@string/offer_free</item>
+        <item>@string/offer_rent</item>
+        <item>@string/offer_buy</item>
+    </string-array>
+    <string name="intro_reasons_1">A high rating</string>
+    <string name="intro_reasons_2">A great trailer</string>
+    <string name="intro_reasons_3">My favorite actors</string>
+    <string name="intro_reasons_4">A friend\'s tip</string>
+    <string-array name="intro_reasons" translatable="false">
+        <item>@string/intro_reasons_1</item>
+        <item>@string/intro_reasons_2</item>
+        <item>@string/intro_reasons_3</item>
+        <item>@string/intro_reasons_4</item>
+    </string-array>
 
-    <!-- Onboarding art labels (placeholders for brand artwork) -->
-    <string name="art_showtime" translatable="false">SHOWTIME</string>
-    <string name="art_prime_video" translatable="false">prime video</string>
-    <string name="art_starz" translatable="false">STARZ</string>
-    <string name="art_hbo" translatable="false">HBO</string>
-    <string name="art_netflix" translatable="false">NETFLIX</string>
-    <string name="art_hulu" translatable="false">hulu</string>
-    <string name="art_and_more">&amp; MORE</string>
-    <string name="art_search_query" translatable="false">The Avengers</string>
-    <string name="art_disney_plus" translatable="false">Disney+</string>
+    <!-- Watch Next empty state art -->
     <string name="art_track_show" translatable="false">Rick &amp; Morty</string>
     <string name="art_track_show_soon" translatable="false">Stranger Things</string>
     <string name="art_track_status">New Episode!</string>
     <string name="rating_badge" translatable="false">TMDB</string>
-    <string name="art_rating_score" translatable="false">8.2</string>
-    <string name="art_rating_suffix" translatable="false">/10</string>
 
     <!-- Select country -->
     <string name="select_country_title">Select Country</string>

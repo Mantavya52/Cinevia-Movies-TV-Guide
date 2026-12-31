@@ -5,7 +5,6 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import java.time.LocalDate;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashSet;
@@ -19,11 +18,8 @@ import java.util.Set;
  */
 public class WelcomeViewModel extends ViewModel {
 
-    private static final LocalDate START_DATE = LocalDate.of(2000, 1, 1);
-
     private final Map<WelcomeStep, Set<Integer>> picks = new EnumMap<>(WelcomeStep.class);
     private final MutableLiveData<Integer> changes = new MutableLiveData<>(0);
-    private LocalDate birthDate = START_DATE;
     private int swipedCount;
     private int likedCount;
 
@@ -66,15 +62,6 @@ public class WelcomeViewModel extends ViewModel {
 
     boolean isComplete(@NonNull WelcomeStep step) {
         return countPicks(step) >= step.minPicks;
-    }
-
-    @NonNull
-    LocalDate getBirthDate() {
-        return birthDate;
-    }
-
-    void setBirthDate(@NonNull LocalDate date) {
-        birthDate = date;
     }
 
     int getSwipedCount() {

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Discover movies": a fan of cards that shuffles when tapped. -->
+<!-- A fan of cards that shuffles when tapped, a text and optional short lines (added in code). -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -39,13 +40,28 @@
                 android:importantForAccessibility="no"
                 android:src="@drawable/art_welcome_card_side" />
 
-            <ImageView
+            <FrameLayout
                 android:id="@+id/discover_card_main"
                 android:layout_width="@dimen/welcome_art_card_width"
                 android:layout_height="@dimen/welcome_art_card_height"
-                android:layout_gravity="center"
-                android:importantForAccessibility="no"
-                android:src="@drawable/art_welcome_card_main" />
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/art_welcome_card_main" />
+
+                <ImageView
+                    android:id="@+id/discover_card_icon"
+                    android:layout_width="@dimen/welcome_icon"
+                    android:layout_height="@dimen/welcome_icon"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="@dimen/welcome_art_icon_top"
+                    android:importantForAccessibility="no"
+                    app:tint="@color/white"
+                    tools:src="@drawable/ic_welcome_tv" />
+            </FrameLayout>
         </FrameLayout>
 
         <TextView
@@ -67,5 +83,12 @@
             android:gravity="center"
             android:textAppearance="@style/TextAppearance.ReelGood.IntroBody"
             tools:text="@string/welcome_genres_body" />
+
+        <LinearLayout
+            android:id="@+id/welcome_points"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:orientation="vertical" />
     </LinearLayout>
 </ScrollView>

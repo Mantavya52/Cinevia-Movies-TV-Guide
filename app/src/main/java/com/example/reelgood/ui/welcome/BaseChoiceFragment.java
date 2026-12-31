@@ -62,17 +62,11 @@ public abstract class BaseChoiceFragment extends BaseWelcomeFragment {
 
     protected abstract int getColumns();
 
-    /** Text of the card under the answers, null for none. */
-    @Nullable
-    protected CharSequence getInfo() {
-        return null;
-    }
-
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         addOptions(view.findViewById(R.id.welcome_options));
-        viewModel.getChanges().observe(getViewLifecycleOwner(), version -> render(view));
+        viewModel.getChanges().observe(getViewLifecycleOwner(), version -> render());
     }
 
     private void addOptions(@NonNull ViewGroup parent) {
@@ -150,14 +144,10 @@ public abstract class BaseChoiceFragment extends BaseWelcomeFragment {
         }
     }
 
-    private void render(@NonNull View root) {
+    private void render() {
         for (int i = 0; i < options.size(); i++) {
             options.get(i).setSelected(viewModel.isPicked(getStep(), i));
         }
-        CharSequence text = getInfo();
-        TextView info = root.findViewById(R.id.welcome_info);
-        info.setVisibility(text == null ? View.GONE : View.VISIBLE);
-        info.setText(text);
     }
 
     private static void bounce(@NonNull View view) {

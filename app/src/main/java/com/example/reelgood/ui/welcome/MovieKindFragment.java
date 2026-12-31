@@ -4,30 +4,30 @@ import androidx.annotation.NonNull;
 
 import com.example.reelgood.R;
 
-/** Welcome screen 4: age range. */
-public class AgeRangeFragment extends BaseChoiceFragment {
+/** Welcome screen 2: kinds of movies the user loves. */
+public class MovieKindFragment extends BaseChoiceFragment {
 
     @NonNull
     @Override
     protected WelcomeStep getStep() {
-        return WelcomeStep.AGE_RANGE;
+        return WelcomeStep.KINDS;
     }
 
     @Override
     protected int getTitles() {
-        return R.array.welcome_ages;
+        return R.array.welcome_kinds;
     }
 
     @NonNull
     @Override
     protected int[] getIcons() {
         return new int[]{
-                R.drawable.ic_welcome_sparkle,
-                R.drawable.ic_welcome_rocket,
                 R.drawable.ic_welcome_bolt,
-                R.drawable.ic_welcome_fire,
-                R.drawable.ic_welcome_sun,
+                R.drawable.ic_welcome_book,
+                R.drawable.ic_welcome_rocket,
                 R.drawable.ic_welcome_heart,
+                R.drawable.ic_welcome_gavel,
+                R.drawable.ic_welcome_sparkle,
         };
     }
 

@@ -13,14 +13,18 @@
     <dimen name="welcome_icon">26dp</dimen>
     <dimen name="welcome_icon_box_size">52dp</dimen>
     <dimen name="welcome_card_padding">18dp</dimen>
-    <dimen name="welcome_date_height">190dp</dimen>
     <dimen name="welcome_art_height">280dp</dimen>
     <dimen name="welcome_art_card_width">132dp</dimen>
     <dimen name="welcome_art_card_height">192dp</dimen>
     <dimen name="welcome_art_fan">70dp</dimen>
+    <!-- Centres the icon on the circle of the front card -->
+    <dimen name="welcome_art_icon_top">55dp</dimen>
+    <dimen name="welcome_point_icon_box">40dp</dimen>
+    <dimen name="welcome_idea_icon_box">88dp</dimen>
     <dimen name="welcome_logo">150dp</dimen>
     <dimen name="text_welcome_title">@dimen/type_headline</dimen>
     <dimen name="text_welcome_button">@dimen/type_subtitle</dimen>
+    <dimen name="text_welcome_idea">@dimen/type_screen_title</dimen>
 
     <style name="TextAppearance.ReelGood.WelcomeTitle" parent="TextAppearance.ReelGood.IntroTitle">
         <item name="android:textSize">@dimen/text_welcome_title</item>
@@ -48,12 +52,4 @@
         <item name="android:background">@drawable/bg_welcome_option</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
-    </style>
-
-    <!-- Date wheels: white numbers, magenta lines. -->
-    <style name="ThemeOverlay.ReelGood.DateWheel" parent="">
-        <item name="colorControlNormal">@color/rg_accent</item>
-        <item name="android:colorControlNormal">@color/rg_accent</item>
-        <item name="android:textColorPrimary">@color/rg_text_primary</item>
-    </style>
-</resources>
+    </style></resources>

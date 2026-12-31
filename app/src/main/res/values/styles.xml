@@ -65,40 +65,6 @@
 
     <!-- ───── Text widgets (appearance + line spacing + layout) ───── -->
 
-    <!-- Intro headline, sits directly above the body text. -->
-    <style name="Widget.ReelGood.IntroTitle" parent="">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_above">@id/intro_body</item>
-        <item name="android:layout_marginStart">@dimen/intro_margin</item>
-        <item name="android:layout_marginEnd">@dimen/intro_title_margin_end</item>
-        <item name="android:layout_marginBottom">@dimen/intro_body_margin_top</item>
-        <item name="android:textAppearance">@style/TextAppearance.ReelGood.IntroTitle</item>
-        <item name="android:lineSpacingMultiplier">1.0</item>
-    </style>
-
-    <!-- Intro body, pinned to the bottom of the page. -->
-    <style name="Widget.ReelGood.IntroBody" parent="">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_alignParentBottom">true</item>
-        <item name="android:layout_marginStart">@dimen/intro_margin</item>
-        <item name="android:layout_marginEnd">@dimen/intro_body_margin_end</item>
-        <item name="android:layout_marginBottom">@dimen/intro_text_margin_bottom</item>
-        <item name="android:textAppearance">@style/TextAppearance.ReelGood.IntroBody</item>
-        <item name="android:lineSpacingMultiplier">1.0</item>
-    </style>
-
-    <!-- Free space above the headline; the artwork is centred inside it. -->
-    <style name="Widget.ReelGood.IntroArtArea" parent="">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">match_parent</item>
-        <item name="android:layout_above">@id/intro_title</item>
-        <item name="android:layout_alignParentTop">true</item>
-        <item name="android:clipChildren">false</item>
-        <item name="android:clipToPadding">false</item>
-    </style>
-
     <!-- Grey explanatory paragraph under a toolbar. -->
     <style name="Widget.ReelGood.Description" parent="">
         <item name="android:layout_width">match_parent</item>
@@ -185,38 +151,6 @@
         <item name="android:paddingEnd">@dimen/badge_rating_padding_h</item>
         <item name="android:paddingTop">@dimen/badge_rating_padding_v</item>
         <item name="android:paddingBottom">@dimen/badge_rating_padding_v</item>
-    </style>
-
-    <!-- Text-based stand-in for a brand logo in the onboarding art -->
-    <style name="Widget.ReelGood.ArtLogo" parent="">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/poppins_bold</item>
-        <item name="android:includeFontPadding">false</item>
-        <item name="android:maxLines">1</item>
-        <item name="android:textColor">@color/white</item>
-    </style>
-
-    <!-- Condensed variant (Netflix / Showtime style wordmarks) -->
-    <style name="Widget.ReelGood.ArtLogo.Condensed">
-        <item name="android:fontFamily">sans-serif-condensed</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">-0.02</item>
-    </style>
-
-    <!-- Big score number in the onboarding score bar -->
-    <style name="Widget.ReelGood.ScoreValue" parent="">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/poppins_semibold</item>
-        <item name="android:textSize">@dimen/art_score_value</item>
-        <item name="android:textColor">@color/rg_text_caption</item>
-        <item name="android:includeFontPadding">false</item>
-    </style>
-
-    <style name="Widget.ReelGood.ScoreSuffix" parent="Widget.ReelGood.ScoreValue">
-        <item name="android:fontFamily">@font/poppins_medium</item>
-        <item name="android:textSize">@dimen/art_score_suffix</item>
     </style>
 
     <!-- Poster placeholder until real artwork is supplied -->

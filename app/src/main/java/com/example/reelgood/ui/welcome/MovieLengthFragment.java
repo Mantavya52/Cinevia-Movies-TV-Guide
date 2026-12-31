@@ -4,23 +4,23 @@ import androidx.annotation.NonNull;
 
 import com.example.reelgood.R;
 
-/** Welcome screen 8: how the user finds titles. */
-public class FindTitlesFragment extends BaseChoiceFragment {
+/** Welcome screen 8: how long a movie should be. */
+public class MovieLengthFragment extends BaseChoiceFragment {
 
     @NonNull
     @Override
     protected WelcomeStep getStep() {
-        return WelcomeStep.FIND;
+        return WelcomeStep.LENGTH;
     }
 
     @Override
     protected int getTitles() {
-        return R.array.welcome_finds;
+        return R.array.welcome_lengths;
     }
 
     @Override
     protected int getSubtitles() {
-        return R.array.welcome_finds_about;
+        return R.array.welcome_lengths_about;
     }
 
     @Override

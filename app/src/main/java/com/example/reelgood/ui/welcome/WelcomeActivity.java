@@ -48,7 +48,7 @@ public class WelcomeActivity extends BaseActivity {
         button.setOnClickListener(v -> goNext());
 
         pager.setUserInputEnabled(false);
-        pager.setAdapter(new WelcomePagerAdapter(this));
+        pager.setAdapter(new WelcomePagerAdapter(this, WelcomeStep.WELCOME));
         pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {
@@ -77,7 +77,7 @@ public class WelcomeActivity extends BaseActivity {
             AppLanguage.apply(this, viewModel.firstPick(step));
             return;
         }
-        if (pager.getCurrentItem() < WelcomeStep.values().length - 1) {
+        if (pager.getCurrentItem() < WelcomeStep.WELCOME.size() - 1) {
             pager.setCurrentItem(pager.getCurrentItem() + 1);
             return;
         }
@@ -87,7 +87,7 @@ public class WelcomeActivity extends BaseActivity {
     }
 
     private WelcomeStep currentStep() {
-        return WelcomeStep.values()[pager.getCurrentItem()];
+        return WelcomeStep.WELCOME.get(pager.getCurrentItem());
     }
 
     /** Button and back handling for the current page and its answers. */

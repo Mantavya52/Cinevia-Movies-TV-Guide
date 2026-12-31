@@ -29,12 +29,8 @@
     <!-- Placeholders and onboarding art -->
     <color name="rg_poster_placeholder_top">#33345A</color>
     <color name="rg_poster_placeholder_bottom">#1E1F3A</color>
-    <color name="rg_chip_overlay">#E6232444</color>
-    <color name="rg_chip_service_overlay">#D9303256</color>
     <color name="rg_caption_start">#F2201C3C</color>
     <color name="rg_caption_end">#D93F1A3C</color>
-    <color name="rg_score_bar_start">#251F42</color>
-    <color name="rg_score_bar_end">#451F3A</color>
 
     <!-- Discover (sampled from the reference screenshots) -->
     <color name="rg_line">#33345A</color>

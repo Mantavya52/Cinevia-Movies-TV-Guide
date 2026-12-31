@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Question page: title, text, answers (added in code) and an optional info card. -->
+<!-- Question page: title, text and answers (added in code). -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -41,20 +40,5 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xl" />
-
-        <TextView
-            android:id="@+id/welcome_info"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/welcome_gap"
-            android:background="@drawable/bg_welcome_info"
-            android:drawablePadding="@dimen/space_m"
-            android:gravity="center_vertical"
-            android:padding="@dimen/space_l"
-            android:text="@string/welcome_not_saved"
-            android:textAppearance="@style/TextAppearance.ReelGood.WelcomeSubtitle"
-            app:drawableStartCompat="@drawable/ic_welcome_info"
-            app:drawableTint="@color/rg_accent"
-            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>
